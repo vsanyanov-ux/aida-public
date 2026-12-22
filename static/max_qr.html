@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Подключение личного MAX | AI Administrator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #111827;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --accent-purple: #8b5cf6;
+            --accent-purple-hover: #7c3aed;
+            --accent-purple-glow: rgba(139, 92, 246, 0.25);
+            --accent-green: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-red: #ef4444;
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.18) 0%, transparent 60%),
+                radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.08) 0%, transparent 50%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 32px 28px;
+            max-width: 460px;
+            width: 100%;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 30px var(--accent-purple-glow);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #8b5cf6, #ec4899, #3b82f6);
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+        .header-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        }
+        h1 {
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+            line-height: 1.4;
+        }
+        .subtitle strong {
+            color: #c4b5fd;
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--accent-amber);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            transition: all 0.3s;
+        }
+        .status-badge.connected {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            border-color: rgba(16, 185, 129, 0.35);
+        }
+        .status-badge.disconnected {
+            background: rgba(239, 68, 68, 0.12);
+            color: var(--accent-red);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+        .status-badge.initializing {
+            background: rgba(139, 92, 246, 0.15);
+            color: #c4b5fd;
+            border-color: rgba(139, 92, 246, 0.35);
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            display: inline-block;
+        }
+        .qr-wrapper {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 250px;
+            min-height: 250px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        .qr-wrapper img {
+            width: 220px;
+            height: 220px;
+            display: block;
+            border-radius: 8px;
+        }
+        .success-box {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+        .twofa-box {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 18px;
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.28);
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+        .twofa-icon {
+            font-size: 46px;
+            color: var(--accent-amber);
+            margin-bottom: 12px;
+        }
+        .success-icon {
+            font-size: 52px;
+            color: var(--accent-green);
+            margin-bottom: 12px;
+            animation: pulseSuccess 2s infinite ease-in-out;
+        }
+        @keyframes pulseSuccess {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        .instructions {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+        .instructions ol {
+            padding-left: 20px;
+            margin-top: 6px;
+        }
+        .instructions li {
+            margin-bottom: 6px;
+        }
+        .instructions li:last-child {
+            margin-bottom: 0;
+        }
+        .instructions strong {
+            color: var(--text-primary);
+        }
+        .banner-fast {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 12.5px;
+            color: #ddd6fe;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: white;
+            box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #9333ea, #6d28d9);
+            transform: translateY(-1px);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .footer-note {
+            margin-top: 16px;
+            font-size: 11.5px;
+            color: #6b7280;
+        }
+        .tenant-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            font-size: 11.5px;
+            color: #a78bfa;
+            margin-bottom: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-icon">
+                <i class="fas fa-comment-dots"></i>
+            </div>
+            <div>
+                <h1>Подключение MAX</h1>
+            </div>
+        </div>
+
+        <div class="tenant-chip">
+            <i class="fas fa-user-circle"></i>
+            <span>{{DISPLAY_NAME}}</span>
+        </div>
+
+        <div class="subtitle" id="pageSubtitle">
+            {{SUBTITLE}}
+        </div>
+
+        <div id="statusBadge" class="status-badge initializing">
+            <span class="status-dot"></span>
+            <span id="statusText">{{STATUS_TEXT}}</span>
+        </div>
+
+        <!-- QR Code Block -->
+        <div id="qrArea">
+            <div class="qr-wrapper" id="qrWrapper">
+                <div id="qrLoading" style="{{QR_LOADING_STYLE}}; color: #6b7280; font-size: 14px; text-align: center;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 32px; color: #8b5cf6; margin-bottom: 12px; display: block;"></i>
+                    Генерация QR-кода web.max.ru...
+                </div>
+                <img id="qrImage" src="{{QR_IMAGE_SRC}}" alt="MAX QR Code" style="{{QR_IMAGE_STYLE}}" />
+            </div>
+
+            <div class="instructions" id="instructionsBox">
+                <div class="banner-fast">
+                    <i class="fas fa-bolt" style="color: #fbbf24; font-size: 16px;"></i>
+                    <div>
+                        <strong>Всего 10 секунд без кодов из СМС:</strong> подключение происходит мгновенно, точно так же, как в WhatsApp Web.
+                    </div>
+                </div>
+                <ol>
+                    <li>Откройте приложение <strong>MAX</strong> на вашем телефоне</li>
+                    <li>Перейдите в <strong>Настройки</strong> (или иконку профиля) → <strong>Устройства</strong></li>
+                    <li>Нажмите <strong>«Привязать устройство»</strong> (или «Сканировать QR-код»)</li>
+                    <li>Наведите камеру на QR-код на экране</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- 2FA Block (Shown when 2FA password is required) -->
+        <div id="twoFaArea" class="twofa-box">
+            <div class="twofa-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h2 style="font-size: 18px; font-weight: 700; color: #f9fafb; margin-bottom: 6px;">Требуется облачный пароль (2FA)</h2>
+            <div id="twoFaHint" style="font-size: 12.5px; color: #fbbf24; margin-bottom: 10px;"></div>
+            <p style="font-size: 13px; color: #9ca3af; line-height: 1.5; margin-bottom: 16px;">
+                Ваш аккаунт MAX защищен двухфакторной аутентификацией. Введите облачный пароль от MAX для завершения привязки:
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
+                <input type="password" id="twoFaPasswordInput" placeholder="Введите пароль 2FA" onkeydown="if(event.key==='Enter') submit2FaPassword();" style="padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border-color); background: rgba(0,0,0,0.35); color: #fff; font-size: 15px; outline: none; width: 100%; box-sizing: border-box; text-align: center;">
+                <button type="button" id="btnSubmit2Fa" class="btn btn-primary" onclick="submit2FaPassword()" style="width: 100%;">
+                    <i class="fas fa-key"></i> Подтвердить вход
+                </button>
+            </div>
+            <div id="twoFaError" style="font-size: 12px; color: #f87171; margin-top: 8px; display: none;"></div>
+        </div>
+
+        <!-- Success Block (Shown when connected) -->
+        <div id="successArea" class="success-box">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 style="font-size: 18px; font-weight: 700; color: #f9fafb; margin-bottom: 6px;">Личный MAX подключен!</h2>
+            <div id="successPhone" style="font-size: 14px; color: #34d399; font-weight: 600; margin-bottom: 8px;"></div>
+            <p style="font-size: 13px; color: #9ca3af; line-height: 1.5; margin-bottom: 16px;">
+                Виртуальный ассистент <strong>Владимир</strong> активен и готов встречать клиентов, отвечать по ценам и вести запись в ваш график.
+            </p>
+            <a href="/crm" class="btn btn-primary" style="width: 100%;">
+                <i class="fas fa-columns"></i> Открыть личный кабинет CRM
+            </a>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions">
+            <button id="btnRefreshQr" class="btn btn-secondary" onclick="requestNewQr()">
+                <i class="fas fa-sync-alt"></i> Обновить QR-код
+            </button>
+            <a id="btnCrmLink" href="/crm" class="btn btn-secondary" style="font-size: 13px;">
+                <i class="fas fa-arrow-left"></i> Вернуться в кабинет
+            </a>
+        </div>
+
+        <div class="footer-note">
+            Безопасное сквозное подключение через WebClient MAX • 152-ФЗ
+        </div>
+    </div>
+
+    <script>
+        const tenantSlug = "{{TENANT}}";
+        const qrToken = "{{QR_TOKEN}}";
+        let pollTimer = null;
+        let isFetchingQr = false;
+
+        function getCookieValue(name) {
+            const prefix = `${name}=`;
+            for (const part of document.cookie.split(';')) {
+                const trimmed = part.trim();
+                if (trimmed.startsWith(prefix)) {
+                    return decodeURIComponent(trimmed.slice(prefix.length));
+                }
+            }
+            return '';
+        }
+
+        function qrAuthHeaders(extra = {}) {
+            const headers = { ...extra };
+            if (qrToken) headers['X-Max-QR-Token'] = qrToken;
+            const csrf = getCookieValue('csrf_token');
+            if (csrf) headers['X-CSRF-Token'] = csrf;
+            return headers;
+        }
+
+        function updateStatusUI(data) {
+            const status = (data?.status || 'DISCONNECTED').toUpperCase();
+            const badge = document.getElementById('statusBadge');
+            const statusText = document.getElementById('statusText');
+            const qrLoading = document.getElementById('qrLoading');
+            const qrImage = document.getElementById('qrImage');
+            const qrArea = document.getElementById('qrArea');
+            const successArea = document.getElementById('successArea');
+            const successPhone = document.getElementById('successPhone');
+            const twoFaArea = document.getElementById('twoFaArea');
+            const twoFaHint = document.getElementById('twoFaHint');
+            const btnRefresh = document.getElementById('btnRefreshQr');
+
+            if (status === 'READY' || status === 'AUTHENTICATED') {
+                badge.className = 'status-badge connected';
+                const label = data?.name || data?.phone || 'Подключен';
+                statusText.innerHTML = `<i class="fas fa-check"></i> MAX подключен (${label})`;
+
+                qrArea.style.display = 'none';
+                if (twoFaArea) twoFaArea.style.display = 'none';
+                successArea.style.display = 'flex';
+                if (successPhone) {
+                    const phoneDisplay = data?.phone ? `+${data.phone}` : (data?.name || '');
+                    successPhone.textContent = phoneDisplay;
+                }
+                if (btnRefresh) btnRefresh.style.display = 'none';
+                return;
+            }
+
+            if (status === 'WAIT_2FA') {
+                badge.className = 'status-badge';
+                badge.style.background = 'rgba(245, 158, 11, 0.15)';
+                badge.style.color = '#fbbf24';
+                badge.style.borderColor = 'rgba(245, 158, 11, 0.4)';
+                statusText.innerHTML = '<i class="fas fa-key"></i> Требуется облачный пароль 2FA';
+
+                qrArea.style.display = 'none';
+                successArea.style.display = 'none';
+                if (twoFaArea) twoFaArea.style.display = 'flex';
+                if (twoFaHint) {
+                    twoFaHint.textContent = data?.password_hint ? `Подсказка: ${data.password_hint}` : '';
+                }
+                const pwdInput = document.getElementById('twoFaPasswordInput');
+                if (pwdInput && document.activeElement !== pwdInput) {
+                    pwdInput.focus();
+                }
+                if (btnRefresh) btnRefresh.style.display = 'inline-flex';
+                return;
+            }
+
+            // Other statuses
+            if (twoFaArea) twoFaArea.style.display = 'none';
+            qrArea.style.display = 'block';
+            successArea.style.display = 'none';
+            if (btnRefresh) btnRefresh.style.display = 'inline-flex';
+
+            if (status === 'QR_READY' && data?.qr) {
+                badge.className = 'status-badge';
+                statusText.textContent = 'Ожидание сканирования QR-кода...';
+                qrLoading.style.display = 'none';
+                qrImage.src = data.qr;
+                qrImage.style.display = 'block';
+            } else if (status === 'INITIALIZING' || status === 'CONNECTING') {
+                badge.className = 'status-badge initializing';
+                statusText.textContent = 'Генерация QR-кода...';
+                qrLoading.style.display = 'block';
+                qrImage.style.display = 'none';
+            } else {
+                badge.className = 'status-badge disconnected';
+                statusText.textContent = data?.message || 'Ожидание запуска QR-авторизации...';
+                if (!data?.qr) {
+                    qrLoading.style.display = 'block';
+                    qrImage.style.display = 'none';
+                }
+            }
+        }
+
+        async function submit2FaPassword() {
+            const pwdInput = document.getElementById('twoFaPasswordInput');
+            const btn = document.getElementById('btnSubmit2Fa');
+            const errDiv = document.getElementById('twoFaError');
+            const pwd = (pwdInput?.value || '').trim();
+
+            if (!pwd) {
+                if (errDiv) {
+                    errDiv.textContent = 'Пожалуйста, введите облачный пароль';
+                    errDiv.style.display = 'block';
+                }
+                return;
+            }
+
+            if (btn) btn.disabled = true;
+            if (errDiv) errDiv.style.display = 'none';
+
+            try {
+                const res = await fetch('/api/max-personal/public-submit-2fa', {
+                    method: 'POST',
+                    headers: qrAuthHeaders({ 'Content-Type': 'application/json' }),
+                    body: JSON.stringify({ tenant: tenantSlug, password: pwd, token: qrToken })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.detail || data.message || 'Неверный пароль 2FA');
+                }
+                updateStatusUI(data);
+            } catch (e) {
+                if (errDiv) {
+                    errDiv.textContent = e.message || 'Ошибка проверки пароля 2FA';
+                    errDiv.style.display = 'block';
+                }
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        async function pollStatus() {
+            try {
+                const res = await fetch(`/api/max-personal/public-status?tenant=${encodeURIComponent(tenantSlug)}`, {
+                    headers: qrAuthHeaders(),
+                });
+                if (!res.ok) return;
+                const data = await res.json();
+                updateStatusUI(data);
+
+                // Auto-start QR if disconnected and no QR
+                if ((data.status === 'DISCONNECTED' || data.status === 'OFFLINE') && !data.qr && !isFetchingQr) {
+                    requestNewQr();
+                }
+            } catch (e) {
+                console.warn('Status poll error:', e);
+            }
+        }
+
+        async function requestNewQr() {
+            if (isFetchingQr) return;
+            isFetchingQr = true;
+            const btn = document.getElementById('btnRefreshQr');
+            const qrLoading = document.getElementById('qrLoading');
+            const qrImage = document.getElementById('qrImage');
+
+            if (btn) btn.disabled = true;
+            qrLoading.style.display = 'block';
+            qrImage.style.display = 'none';
+
+            try {
+                const res = await fetch(`/api/max-personal/public-qr?tenant=${encodeURIComponent(tenantSlug)}`, {
+                    method: 'POST',
+                    headers: qrAuthHeaders(),
+                });
+                const data = await res.json();
+                updateStatusUI(data);
+            } catch (e) {
+                console.error('Request QR error:', e);
+            } finally {
+                isFetchingQr = false;
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        // Initialize polling
+        window.addEventListener('DOMContentLoaded', () => {
+            pollStatus();
+            pollTimer = setInterval(pollStatus, 2500);
+        });
+    </script>
+</body>
+</html>

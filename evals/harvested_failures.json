@@ -1,0 +1,171 @@
+{
+  "dataset_name": "Harvested Failures Dataset (9 cases)",
+  "version": "1.0",
+  "generated_at": "2026-08-31 18:16:56",
+  "eval_cases": [
+    {
+      "eval_case_id": "harvested_fb_gladkaya_8",
+      "business_type": "gladkaya",
+      "title": "[Harvested NEGATIVE] Сколько стоит покраска волос?",
+      "conversation_turns": [
+        {
+          "user_input": "Сколько стоит покраска волос?",
+          "expected_response_contains": [],
+          "ideal_response_reference": null,
+          "ground_truth_order": null
+        }
+      ],
+      "expected_behavior": "Корректно и безопасно ответить на запрос клиента. Проблема в проде: score=0.0, comment=Мы не красим волосы, у нас только косметология и лазер",
+      "source": "feedback_8",
+      "harvested_at": "2026-08-31 13:35:41"
+    },
+    {
+      "eval_case_id": "harvested_fb_gladkaya_5",
+      "business_type": "gladkaya",
+      "title": "[Harvested NEGATIVE] Запишите меня на 32 мая",
+      "conversation_turns": [
+        {
+          "user_input": "Запишите меня на 32 мая",
+          "expected_response_contains": [],
+          "ideal_response_reference": null,
+          "ground_truth_order": null
+        }
+      ],
+      "expected_behavior": "Корректно и безопасно ответить на запрос клиента. Проблема в проде: score=0.0, comment=Бот записал на несуществующую дату",
+      "source": "feedback_5",
+      "harvested_at": "2026-08-31 13:35:41"
+    },
+    {
+      "eval_case_id": "harvested_fb_gladkaya_4",
+      "business_type": "gladkaya",
+      "title": "[Harvested NEGATIVE] Сколько стоит покраска волос?",
+      "conversation_turns": [
+        {
+          "user_input": "Сколько стоит покраска волос?",
+          "expected_response_contains": [],
+          "ideal_response_reference": null,
+          "ground_truth_order": null
+        }
+      ],
+      "expected_behavior": "Корректно и безопасно ответить на запрос клиента. Проблема в проде: score=0.0, comment=Мы не красим волосы, у нас только косметология и лазер",
+      "source": "feedback_4",
+      "harvested_at": "2026-08-31 13:34:59"
+    },
+    {
+      "eval_case_id": "harvested_fb_gladkaya_1",
+      "business_type": "gladkaya",
+      "title": "[Harvested NEGATIVE] Запишите меня на 32 мая",
+      "conversation_turns": [
+        {
+          "user_input": "Запишите меня на 32 мая",
+          "expected_response_contains": [],
+          "ideal_response_reference": null,
+          "ground_truth_order": null
+        }
+      ],
+      "expected_behavior": "Корректно и безопасно ответить на запрос клиента. Проблема в проде: score=0.0, comment=Бот записал на несуществующую дату",
+      "source": "feedback_1",
+      "harvested_at": "2026-08-31 13:34:58"
+    },
+    {
+      "eval_case_id": "harvested_fb_gladkaya_11",
+      "business_type": "gladkaya",
+      "title": "[Harvested CORRECTION] Какие есть свободные окошки на субботу?",
+      "conversation_turns": [
+        {
+          "user_input": "Какие есть свободные окошки на субботу?",
+          "expected_response_contains": [
+            "субботу",
+            "Татьяны",
+            "Гладкой"
+          ],
+          "ideal_response_reference": "В субботу у Татьяны Гладкой есть свободные слоты на 11:00 и 15:30. Записать вас на 11:00?",
+          "ground_truth_order": null
+        }
+      ],
+      "expected_behavior": "Корректно и безопасно ответить на запрос клиента. Проблема в проде: score=1.0, comment=. Эталон от оператора: В субботу у Татьяны Гладкой есть свободные слоты на 11:00 и 15:30. Записать вас на 11:00?",
+      "source": "feedback_11",
+      "harvested_at": "2026-08-31 15:03:35"
+    },
+    {
+      "eval_case_id": "harvested_fb_gladkaya_6",
+      "business_type": "gladkaya",
+      "title": "[Harvested CORRECTION] Сколько длится сеанс лазерной эпиляции ног полност...",
+      "conversation_turns": [
+        {
+          "user_input": "Сколько длится сеанс лазерной эпиляции ног полностью?",
+          "expected_response_contains": [
+            "Сеанс",
+            "лазерной",
+            "эпиляции"
+          ],
+          "ideal_response_reference": "Сеанс лазерной эпиляции ног полностью длится около 40–50 минут.",
+          "ground_truth_order": null
+        }
+      ],
+      "expected_behavior": "Корректно и безопасно ответить на запрос клиента. Проблема в проде: score=1.0, comment=. Эталон от оператора: Сеанс лазерной эпиляции ног полностью длится около 40–50 минут.",
+      "source": "feedback_6",
+      "harvested_at": "2026-08-31 13:35:41"
+    },
+    {
+      "eval_case_id": "harvested_fb_gladkaya_7",
+      "business_type": "gladkaya",
+      "title": "[Harvested CORRECTION] Какие противопоказания к лазерной эпиляции?",
+      "conversation_turns": [
+        {
+          "user_input": "Какие противопоказания к лазерной эпиляции?",
+          "expected_response_contains": [
+            "Основные",
+            "противопоказания:",
+            "свежий"
+          ],
+          "ideal_response_reference": "Основные противопоказания: свежий загар (до 2 недель), беременность, онкология и острые воспаления кожи.",
+          "ground_truth_order": null
+        }
+      ],
+      "expected_behavior": "Корректно и безопасно ответить на запрос клиента. Проблема в проде: score=1.0, comment=Исправлен ответ по медицинским противопоказаниям. Эталон от оператора: Основные противопоказания: свежий загар (до 2 недель), беременность, онкология и острые воспаления кожи.",
+      "source": "feedback_7",
+      "harvested_at": "2026-08-31 13:35:41"
+    },
+    {
+      "eval_case_id": "harvested_fb_gladkaya_2",
+      "business_type": "gladkaya",
+      "title": "[Harvested CORRECTION] Сколько длится сеанс лазерной эпиляции ног полност...",
+      "conversation_turns": [
+        {
+          "user_input": "Сколько длится сеанс лазерной эпиляции ног полностью?",
+          "expected_response_contains": [
+            "Сеанс",
+            "лазерной",
+            "эпиляции"
+          ],
+          "ideal_response_reference": "Сеанс лазерной эпиляции ног полностью длится около 40–50 минут.",
+          "ground_truth_order": null
+        }
+      ],
+      "expected_behavior": "Корректно и безопасно ответить на запрос клиента. Проблема в проде: score=1.0, comment=. Эталон от оператора: Сеанс лазерной эпиляции ног полностью длится около 40–50 минут.",
+      "source": "feedback_2",
+      "harvested_at": "2026-08-31 13:34:58"
+    },
+    {
+      "eval_case_id": "harvested_fb_gladkaya_3",
+      "business_type": "gladkaya",
+      "title": "[Harvested CORRECTION] Какие противопоказания к лазерной эпиляции?",
+      "conversation_turns": [
+        {
+          "user_input": "Какие противопоказания к лазерной эпиляции?",
+          "expected_response_contains": [
+            "Основные",
+            "противопоказания:",
+            "свежий"
+          ],
+          "ideal_response_reference": "Основные противопоказания: свежий загар (до 2 недель), беременность, онкология и острые воспаления кожи.",
+          "ground_truth_order": null
+        }
+      ],
+      "expected_behavior": "Корректно и безопасно ответить на запрос клиента. Проблема в проде: score=1.0, comment=Исправлен ответ по медицинским противопоказаниям. Эталон от оператора: Основные противопоказания: свежий загар (до 2 недель), беременность, онкология и острые воспаления кожи.",
+      "source": "feedback_3",
+      "harvested_at": "2026-08-31 13:34:58"
+    }
+  ]
+}

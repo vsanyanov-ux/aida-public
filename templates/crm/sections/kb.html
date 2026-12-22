@@ -1,0 +1,220 @@
+        <!-- ==================================================================== -->
+        <!-- SECTION 8: AI BRAIN & KNOWLEDGE BASE MODULE (4 ENTITIES + SANDBOX)   -->
+        <!-- ==================================================================== -->
+        <div id="section-kb" class="view-section">
+            <!-- Header with sub-tabs & actions -->
+            <div class="kb-header-card">
+                <div class="kb-header-title">
+                    <div class="kb-header-badge"><i class="fas fa-brain"></i></div>
+                    <div>
+                        <h2>Мозг и поведение ИИ-администратора</h2>
+                        <p>Личность и стиль, ограничения и акции (Guardrails &amp; Promo), база знаний и сценарии работы ассистента</p>
+                    </div>
+                </div>
+                <div class="kb-header-actions" style="flex: 1;">
+                    <div class="sub-tabs" id="kbSubTabs" style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem;">
+                        <button class="sub-tab active" data-subtab="persona" onclick="switchKbSubTab('persona', this)">
+                            <i class="fas fa-user-astronaut"></i> Личность и стиль
+                        </button>
+                        <button class="sub-tab" data-subtab="regulations" onclick="switchKbSubTab('regulations', this)">
+                            <i class="fas fa-shield-alt"></i> Ограничения и акции
+                        </button>
+                        <button class="sub-tab" data-subtab="files" onclick="switchKbSubTab('files', this)">
+                            <i class="fas fa-book"></i> База знаний
+                        </button>
+                        <button class="sub-tab" data-subtab="skills" onclick="switchKbSubTab('skills', this)">
+                            <i class="fas fa-bolt"></i> Навыки
+                        </button>
+                        <button class="sub-tab" data-subtab="playground" onclick="switchKbSubTab('playground', this)" style="margin-left: auto; border: 1px solid rgba(139, 92, 246, 0.35);">
+                            <i class="fas fa-flask"></i> Песочница
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subtab 1: Persona & Tone (System Prompt) -->
+            <div id="kb-subtab-persona" class="kb-subtab-content active">
+                <div class="kb-reg-controls" style="margin-bottom: 1rem;">
+                    <div style="font-size: 13px; color: var(--text-muted);">
+                        Системный промпт — роль, характер, приветствие и тон общения ассистента («Кто я и каким тоном пишу?»).
+                    </div>
+                </div>
+                <div class="kb-files-editor-pane" style="min-height: 460px;">
+                    <div class="kb-editor-toolbar">
+                        <div class="kb-editor-file-info">
+                            <span id="kb-persona-filename" class="kb-filename-badge">Загрузка системного промпта...</span>
+                            <span id="kb-persona-size" class="kb-filesize-badge"></span>
+                        </div>
+                        <div class="kb-editor-actions">
+                            <button class="btn-secondary" onclick="reloadPersonaPrompt()">
+                                <i class="fas fa-undo"></i> Сбросить
+                            </button>
+                            <button class="btn-primary" id="kb-save-persona-btn" onclick="savePersonaPrompt()">
+                                <i class="fas fa-save"></i> Сохранить личность и стиль
+                            </button>
+                        </div>
+                    </div>
+                    <textarea id="kb-persona-editor" class="kb-code-editor" placeholder="Загрузка системного промпта..."></textarea>
+                </div>
+            </div>
+
+            <!-- Subtab 2: Guardrails / Restrictions -->
+            <div id="kb-subtab-regulations" class="kb-subtab-content" style="display: none;">
+                <div class="kb-reg-controls">
+                    <div class="kb-filter-chips">
+                        <button class="kb-chip active" onclick="filterRegulations('all', this)">Все (<span id="kb-count-all">0</span>)</button>
+                        <button class="kb-chip" onclick="filterRegulations('critical', this)">🛑 Запреты (<span id="kb-count-critical">0</span>)</button>
+                        <button class="kb-chip" onclick="filterRegulations('booking', this)">📅 Правила записи (<span id="kb-count-booking">0</span>)</button>
+                        <button class="kb-chip" onclick="filterRegulations('promo', this)">🔥 Акции (<span id="kb-count-promo">0</span>)</button>
+                        <button class="kb-chip" id="kb-chip-sop" style="display: none;" onclick="filterRegulations('sop', this)">🎯 Скрипты продаж (<span id="kb-count-sop">0</span>)</button>
+                    </div>
+                    <button class="btn-primary" onclick="openCreateRegulationModal()">
+                        <i class="fas fa-plus"></i> Добавить правило / акцию
+                    </button>
+                </div>
+                <div id="kb-regulations-grid" class="kb-regulations-grid">
+                    <div style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem;">
+                        <i class="fas fa-spinner fa-spin" style="font-size: 24px; margin-bottom: 8px;"></i>
+                        <p>Загрузка ограничений...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subtab 3: Knowledge Base Files & Inline Search Check (RAG) -->
+            <div id="kb-subtab-files" class="kb-subtab-content" style="display: none;">
+                <div class="kb-reg-controls" style="margin-bottom: 1rem;">
+                    <div style="font-size: 13px; color: var(--text-muted);">
+                        Прайс-листы, услуги, противопоказания и адреса («Сколько стоит, какие услуги и противопоказания?»).
+                    </div>
+                    <button class="btn-secondary" id="kb-rag-toggle-btn" onclick="toggleKbRagPanel()">
+                        <i class="fas fa-search"></i> Проверка поиска (RAG)
+                    </button>
+                </div>
+
+                <!-- Collapsible Search Check (RAG Inspector) -->
+                <div id="kb-rag-panel" class="kb-rag-inline-panel" style="display: none;">
+                    <div class="kb-rag-search-bar">
+                        <input type="text" id="kb-rag-input" placeholder="Введите фразу клиента (например: «можно ли пилинг при беременности?» или «сколько стоит чистка»)..." onkeydown="if(event.key==='Enter') runRagSearch()" />
+                        <button class="btn-primary" onclick="runRagSearch()">
+                            <i class="fas fa-search"></i> Проверить поиск
+                        </button>
+                    </div>
+                    <p class="kb-rag-hint">Показывает, какие фрагменты базы знаний и с какой релевантностью (BM25 Score) находит ассистент по вопросу клиента.</p>
+                    <div id="kb-rag-results" class="kb-rag-results">
+                        <div class="kb-rag-empty">Введите вопрос для проверки поиска по базе знаний</div>
+                    </div>
+                </div>
+
+                <div class="kb-files-layout">
+                    <!-- Left: File List -->
+                    <div class="kb-files-sidebar">
+                        <div class="kb-sidebar-header">
+                            <h4><i class="fas fa-folder"></i> Файлы базы знаний</h4>
+                            <button class="btn-icon-refresh" onclick="loadKbFiles()" title="Обновить список">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                        <div id="kb-files-list" class="kb-files-list">
+                            <div style="padding: 1rem; color: var(--text-muted); font-size: 13px;">Загрузка файлов...</div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Editor -->
+                    <div class="kb-files-editor-pane">
+                        <div class="kb-editor-toolbar">
+                            <div class="kb-editor-file-info">
+                                <span id="kb-current-filename" class="kb-filename-badge">Выберите файл...</span>
+                                <span id="kb-current-file-size" class="kb-filesize-badge"></span>
+                            </div>
+                            <div class="kb-editor-actions">
+                                <button class="btn-secondary" onclick="reloadCurrentKbFile()">
+                                    <i class="fas fa-undo"></i> Сбросить
+                                </button>
+                                <button class="btn-primary" id="kb-save-file-btn" onclick="saveCurrentKbFile()">
+                                    <i class="fas fa-save"></i> Сохранить и переиндексировать RAG
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="kb-file-editor" class="kb-code-editor" placeholder="Выберите файл слева для редактирования..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subtab 4: Skills -->
+            <div id="kb-subtab-skills" class="kb-subtab-content" style="display: none;">
+                <div class="kb-reg-controls" style="margin-bottom: 1rem;">
+                    <div style="font-size: 13px; color: var(--text-muted);">
+                        Пошаговые сценарии и ветки диалога под конкретную задачу (активируются при запуске рассылки или по триггеру <code>active_skill</code>).
+                    </div>
+                    <button class="btn-primary" onclick="openCreateSkillModal()">
+                        <i class="fas fa-plus"></i> Добавить навык
+                    </button>
+                </div>
+                <div id="kb-skills-grid" class="kb-regulations-grid">
+                    <div style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 3rem;">
+                        <i class="fas fa-spinner fa-spin" style="font-size: 24px; margin-bottom: 8px;"></i>
+                        <p>Загрузка навыков...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subtab 5: Interactive Playground (Verification Tool) -->
+            <div id="kb-subtab-playground" class="kb-subtab-content" style="display: none;">
+                <div id="kb-playground-layout" class="kb-playground-layout debug-off">
+                    <!-- Left: Mini Chat -->
+                    <div class="kb-playground-chat">
+                        <div class="kb-chat-header">
+                            <div class="kb-chat-avatar"><i class="fas fa-robot"></i></div>
+                            <div>
+                                <strong>Кира (Тестовая сессия)</strong>
+                                <div class="kb-chat-status"><span class="dot-online"></span> Готова к проверке</div>
+                            </div>
+                            <button class="btn-secondary btn-sm-xray" id="kb-xray-toggle-btn" onclick="togglePlaygroundDebug()" title="Показать детали ответа: ограничения и фрагменты БЗ">
+                                <i class="fas fa-microscope"></i> Рентген ответа
+                            </button>
+                            <button class="btn-sm-reset" onclick="resetPlaygroundChat()" title="Очистить диалог" style="margin-left: 4px;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        <div id="kb-chat-messages" class="kb-chat-body">
+                            <div class="kb-chat-bubble bot">
+                                Здравствуйте! Я Кира, виртуальный администратор. Напишите любой тестовый запрос (например: «Хочу на пилинг, но я кормлю грудью» или «Запишите на воскресенье»), чтобы проверить личность, ограничения и базу знаний.
+                            </div>
+                        </div>
+                        <div class="kb-chat-input-area">
+                            <input type="text" id="kb-chat-input" placeholder="Напишите сообщение Кире..." onkeydown="if(event.key==='Enter') sendPlaygroundMessage()" />
+                            <button class="btn-primary" onclick="sendPlaygroundMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Live Inspection (X-Ray) -->
+                    <div class="kb-playground-inspector">
+                        <h4><i class="fas fa-microscope"></i> Рентген ответа (Отладка / RAG)</h4>
+                        <div id="kb-sim-metrics" class="kb-sim-metrics">
+                            <div class="sim-metric">
+                                <span class="label">Задержка</span>
+                                <span class="val" id="sim-metric-latency">—</span>
+                            </div>
+                            <div class="sim-metric">
+                                <span class="label">Ограничений</span>
+                                <span class="val" id="sim-metric-rules">—</span>
+                            </div>
+                            <div class="sim-metric">
+                                <span class="label">Заказ сформирован</span>
+                                <span class="val" id="sim-metric-order">—</span>
+                            </div>
+                        </div>
+                        <h5 style="margin-top: 1rem; margin-bottom: 0.5rem; font-size: 13px; color: var(--text-muted);">Найдено в Базе знаний (RAG):</h5>
+                        <div id="kb-sim-rag-chunks" class="kb-sim-chunks">
+                            <div class="text-muted" style="font-size: 12px;">Фрагменты появятся после отправки сообщения</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+            </div> <!-- /crm-content-container -->
+        </div> <!-- /crm-main-area -->
+    </div> <!-- /crm-app-layout -->
+

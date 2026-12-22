@@ -1,0 +1,188 @@
+    <!-- SERVICE ADD / EDIT MODAL                                             -->
+    <!-- ==================================================================== -->
+    <div class="modal-overlay" id="serviceModal">
+        <div class="modal" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 id="serviceModalTitle"><i class="fas fa-spa" style="color: var(--accent-pink);"></i> Услуга</h2>
+                <button class="btn-close" onclick="closeServiceModal()">✕</button>
+            </div>
+            <form id="serviceForm" onsubmit="handleSaveService(event)">
+                <input type="hidden" id="srv_id">
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 0.75rem; margin-bottom: 1rem;">
+                    <div class="form-group">
+                        <label>Название процедуры</label>
+                        <input type="text" id="srv_name" required placeholder="Например: Пилинг BioRePeel">
+                    </div>
+                    <div class="form-group">
+                        <label>Категория</label>
+                        <input type="text" id="srv_category" required placeholder="Пилинги и уходы">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem;">
+                    <div class="form-group">
+                        <label>Стоимость / от (₽)</label>
+                        <input type="number" id="srv_price" required min="0" step="100" placeholder="4000">
+                    </div>
+                    <div class="form-group">
+                        <label>Стоимость до (₽, опц.)</label>
+                        <input type="number" id="srv_price_max" min="0" step="100" placeholder="17000">
+                    </div>
+                    <div class="form-group">
+                        <label>Длительность (минут)</label>
+                        <input type="number" id="srv_duration" required min="15" step="5" value="60">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Описание процедуры</label>
+                    <textarea id="srv_description" rows="2" placeholder="Краткое описание протокола..." style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.88rem; font-family: inherit; resize: vertical;"></textarea>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Показания к процедуре</label>
+                    <textarea id="srv_indications" rows="2" placeholder="Черные точки, расширенные поры, тусклый цвет лица..." style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.88rem; font-family: inherit; resize: vertical;"></textarea>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1.25rem;">
+                    <label>Противопоказания</label>
+                    <textarea id="srv_contraindications" rows="2" placeholder="Поврежденный барьер, беременность (для ретинола)..." style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.88rem; font-family: inherit; resize: vertical;"></textarea>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+                    <button type="button" class="btn-secondary" onclick="closeServiceModal()">Отмена</button>
+                    <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Сохранить услугу</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- COSMETIC ITEM ADD / EDIT MODAL                                       -->
+    <!-- ==================================================================== -->
+    <div class="modal-overlay" id="cosmeticItemModal">
+        <div class="modal" style="max-width: 650px;">
+            <div class="modal-header">
+                <h2 id="cosmeticItemModalTitle"><i class="fas fa-pump-soap" style="color: var(--accent-purple);"></i> Косметическое средство</h2>
+                <button class="btn-close" onclick="closeCosmeticItemModal()">✕</button>
+            </div>
+            <form id="cosmeticItemForm" onsubmit="handleSaveCosmeticItem(event)">
+                <input type="hidden" id="ci_id">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem;">
+                    <div class="form-group">
+                        <label>Бренд</label>
+                        <input type="text" id="ci_brand" required placeholder="AIVA Cosmetics / Angiopharm / M.AKLIVE">
+                    </div>
+                    <div class="form-group">
+                        <label>Тип средства</label>
+                        <select id="ci_type" style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.88rem;">
+                            <option value="cream">Крем</option>
+                            <option value="serum">Сыворотка</option>
+                            <option value="toner">Тонер / Лосьон</option>
+                            <option value="cleanser">Очищение / Пенка</option>
+                            <option value="spf">Солнцезащитный крем (SPF)</option>
+                            <option value="mask">Маска</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Полное коммерческое название</label>
+                    <input type="text" id="ci_name" required placeholder="AIVA Balance Serum Azeloglicina 20%">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem;">
+                    <div class="form-group">
+                        <label>Объем</label>
+                        <input type="text" id="ci_volume" placeholder="30 мл / 50 мл">
+                    </div>
+                    <div class="form-group">
+                        <label>Стоимость (₽)</label>
+                        <input type="number" id="ci_price" required min="0" step="50" placeholder="2890">
+                    </div>
+                    <div class="form-group">
+                        <label>Хватает на (дней)</label>
+                        <input type="number" id="ci_lifecycle" required min="10" max="180" value="45">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Активные компоненты</label>
+                    <input type="text" id="ci_active_ingredients" placeholder="Азелоглицин 20%, Ниацинамид, Цинк PCA, Церамиды">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Для каких типов кожи / проблем</label>
+                    <input type="text" id="ci_skin_types" placeholder="Розацеа, Реактивная, Акне, Чувствительная">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Ссылка или путь к фото препарата</label>
+                    <input type="text" id="ci_image_url" placeholder="https://example.com/product.webp">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1.25rem;">
+                    <label>Описание и протокол применения</label>
+                    <textarea id="ci_description" rows="2" placeholder="Наносить утром и вечером под базовый крем..." style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.88rem; font-family: inherit; resize: vertical;"></textarea>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+                    <button type="button" class="btn-secondary" onclick="closeCosmeticItemModal()">Отмена</button>
+                    <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Сохранить препарат</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- SELL COSMETIC TO CLIENT MODAL                                        -->
+    <!-- ==================================================================== -->
+    <div class="modal-overlay" id="sellCosmeticModal">
+        <div class="modal" style="max-width: 550px;">
+            <div class="modal-header">
+                <h2><i class="fas fa-shopping-bag" style="color: var(--accent-green);"></i> Оформить продажу косметики</h2>
+                <button class="btn-close" onclick="closeSellCosmeticModal()">✕</button>
+            </div>
+            <form id="sellCosmeticForm" onsubmit="handleSellCosmeticSubmit(event)">
+                <input type="hidden" id="sc_client_id">
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Клиент</label>
+                    <input type="text" id="sc_client_name" required placeholder="ФИО клиента" list="sellClientsDatalist" oninput="autoFillSellClientPhone(this.value)">
+                    <datalist id="sellClientsDatalist"></datalist>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Телефон клиента</label>
+                    <input type="text" id="sc_client_phone" required placeholder="+7 (999) 000-00-00">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Выбранное средство</label>
+                    <input type="text" id="sc_product_name" required placeholder="Название препарата">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem;">
+                    <div class="form-group">
+                        <label>Сумма продажи (₽)</label>
+                        <input type="number" id="sc_price" required min="0" step="50" placeholder="2890">
+                    </div>
+                    <div class="form-group">
+                        <label>Период расхода (дней)</label>
+                        <input type="number" id="sc_lifecycle" required min="10" max="180" value="45">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1.25rem;">
+                    <label>Дата покупки</label>
+                    <input type="date" id="sc_date" required>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+                    <button type="button" class="btn-secondary" onclick="closeSellCosmeticModal()">Отмена</button>
+                    <button type="submit" class="btn-primary" style="background: linear-gradient(135deg, #10b981, #059669);"><i class="fas fa-check-circle"></i> Зафиксировать продажу</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================================================================== -->

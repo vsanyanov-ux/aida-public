@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Администратор: Архитектура замкнутого цикла PDCA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0f1d;
+            --bg-card: rgba(255, 255, 255, 0.04);
+            --border-card: rgba(255, 255, 255, 0.08);
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --accent-purple: #9d4edd;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-pink: #ec4899;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-main);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .presentation-container {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .slide {
+            position: absolute;
+            width: 90%;
+            max-width: 1200px;
+            height: 80vh;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 24px;
+            padding: 48px;
+            backdrop-filter: blur(20px);
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.95) translateY(20px);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+        }
+
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border-card);
+            padding-bottom: 16px;
+        }
+
+        .slide-badge {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+        }
+
+        .slide-title {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-top: 8px;
+        }
+
+        .slide-subtitle {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            gap: 24px;
+        }
+
+        .col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 20px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .card p, .card li {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .card ul {
+            padding-left: 20px;
+        }
+
+        /* Controls */
+        .controls {
+            height: 70px;
+            background: rgba(10, 15, 29, 0.8);
+            border-top: 1px solid var(--border-card);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-card);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--accent-blue);
+            color: #000;
+        }
+
+        .progress-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: var(--accent-cyan);
+            width: 28px;
+            border-radius: 10px;
+        }
+
+        .highlight-cyan { color: var(--accent-cyan); }
+        .highlight-green { color: var(--accent-green); }
+        .highlight-orange { color: var(--accent-orange); }
+        .highlight-purple { color: var(--accent-purple); }
+
+        .stat-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0, 242, 254, 0.05);
+            border: 1px dashed rgba(0, 242, 254, 0.3);
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--accent-cyan);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-container">
+
+        <!-- SLIDE 1: Title -->
+        <div class="slide active" id="slide-1">
+            <div class="slide-header">
+                <div>
+                    <span class="slide-badge">Архитектурный прорыв</span>
+                    <h1 class="slide-title">AI-Администратор для Косметологии</h1>
+                    <p class="slide-subtitle">Замкнутый цикл PDCA, Двухуровневый контроль качества & Автономная CRM</p>
+                </div>
+            </div>
+            <div class="slide-content" style="align-items: center;">
+                <div class="col">
+                    <div class="card" style="border-left: 4px solid var(--accent-cyan);">
+                        <div class="card-title">💡 От теории к работающему бизнесу</div>
+                        <p>Мы все знаем теорию ИИ-агентов (PDCA, Few-Shot, RAG, Tool Calling). Но соединить их в бесперебойный, коммерческий продукт — редчайшее инженерное достижение.</p>
+                    </div>
+                    <div class="card" style="border-left: 4px solid var(--accent-purple);">
+                        <div class="card-title">👑 Главное новшество</div>
+                        <p>Бизнес больше не зависит от программиста. Заказчица обучает своего ИИ в CRM-кабинете за 10 секунд, а инженерный контур следит за миллисекундами и токенами.</p>
+                    </div>
+                </div>
+                <div class="col" style="flex: 0.8;">
+                    <div class="stat-box">
+                        <div class="stat-value">24/7</div>
+                        <div class="stat-label">Автономная запись пациентов</div>
+                    </div>
+                    <div class="stat-box" style="margin-top: 16px; background: rgba(16, 185, 129, 0.05); border-color: rgba(16, 185, 129, 0.3);">
+                        <div class="stat-value" style="color: var(--accent-green);">&lt; 10 сек</div>
+                        <div class="stat-label">Внедрение нового эталонного ответа</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: Problem -->
+        <div class="slide" id="slide-2">
+            <div class="slide-header">
+                <div>
+                    <span class="slide-badge" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border-color: rgba(239, 68, 68, 0.3);">Боль индустрии</span>
+                    <h1 class="slide-title">Почему 90% чат-ботов умирают через месяц?</h1>
+                    <p class="slide-subtitle">Разрыв между программистами и владельцами клиник</p>
+                </div>
+            </div>
+            <div class="slide-content">
+                <div class="col">
+                    <div class="card" style="border-top: 3px solid #ef4444;">
+                        <div class="card-title">❌ «Глухой телефон»</div>
+                        <p>Врач-косметолог видит, что бот ошибся в нюансах пилинга при куперозе. Но чтобы это исправить, нужно писать ТЗ разработчику, ждать 3 дня и платить за правку промпта.</p>
+                    </div>
+                    <div class="card" style="border-top: 3px solid #f59e0b;">
+                        <div class="card-title">❌ Черный ящик без метрик</div>
+                        <p>Никто не знает, почему бот отвечает по 20 секунд, почему растут счета за токены и на каком шаге ломается диалог.</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card" style="border-top: 3px solid #a855f7;">
+                        <div class="card-title">❌ Изолированность от процессов</div>
+                        <p>Обычный бот просто отвечает текстом. Он не видит реальные окна в календаре, не отправляет напоминания за 24 часа и забывает предложить повторный крем через 30 дней.</p>
+                    </div>
+                    <div class="card" style="background: rgba(239, 68, 68, 0.05);">
+                        <div class="card-title" style="color: #ef4444;">Итог</div>
+                        <p>Владелица клиники устает от жалоб, разочаровывается в технологиях и отключает бота.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: PDCA -->
+        <div class="slide" id="slide-3">
+            <div class="slide-header">
+                <div>
+                    <span class="slide-badge">Инженерный эталон</span>
+                    <h1 class="slide-title">Замкнутый цикл PDCA в действии</h1>
+                    <p class="slide-subtitle">Непрерывное совершенствование без перекомпиляции кода</p>
+                </div>
+            </div>
+            <div class="slide-content">
+                <div class="col">
+                    <div class="card" style="border-left: 4px solid var(--accent-cyan);">
+                        <div class="card-title highlight-cyan">1. PLAN (План)</div>
+                        <p>База знаний клиники (RAG), прейскурант, регламенты процедур, расписание мастеров и проверенные Few-Shot примеры.</p>
+                    </div>
+                    <div class="card" style="border-left: 4px solid var(--accent-green);">
+                        <div class="card-title highlight-green">2. DO (Действие)</div>
+                        <p>Агентный движок ADK ведет живой диалог, проверяет свободные слоты, бронирует время и отправляет напоминания.</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card" style="border-left: 4px solid var(--accent-orange);">
+                        <div class="card-title highlight-orange">3. CHECK (Проверка)</div>
+                        <p>Двухуровневый аудит: Arize Phoenix фиксирует латентность/токены, а заказчица в CRM видит качество диалогов.</p>
+                    </div>
+                    <div class="card" style="border-left: 4px solid var(--accent-pink);">
+                        <div class="card-title highlight-pink">4. ACT (Корректировка)</div>
+                        <p>Кнопка «Исправить ответ» в CRM за 10 секунд превращает ошибку в вечный эталон (Dynamic Few-Shot) для всех будущих бесед!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: Dual-Loop -->
+        <div class="slide" id="slide-4">
+            <div class="slide-header">
+                <div>
+                    <span class="slide-badge">Архитектурная жемчужина</span>
+                    <h1 class="slide-title">Двухуровневый контроль (Dual-Loop QA)</h1>
+                    <p class="slide-subtitle">Разделение инженерного SRE и экспертного бизнес-контура</p>
+                </div>
+            </div>
+            <div class="slide-content">
+                <div class="col">
+                    <div class="card" style="background: rgba(0, 242, 254, 0.03); border: 1px solid rgba(0, 242, 254, 0.3);">
+                        <div class="card-title highlight-cyan">⚙️ УРОВЕНЬ 1: Инженерный (SRE)</div>
+                        <ul>
+                            <li><strong>Инструмент:</strong> Arize Phoenix & OpenTelemetry</li>
+                            <li><strong>Фокус:</strong> Latency (TTFT, P95), расход токенов, сбои LLM-провайдеров, Tool errors.</li>
+                            <li><strong>Реакция:</strong> Оптимизация промптов, кэширование эмбеддингов, включение Multi-LLM Fallbacks.</li>
+                            <li><strong>Результат:</strong> Система быстрая, дешевая и не падает.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card" style="background: rgba(157, 78, 221, 0.03); border: 1px solid rgba(157, 78, 221, 0.3);">
+                        <div class="card-title highlight-purple">👑 УРОВЕНЬ 2: Экспертный (Бизнес)</div>
+                        <ul>
+                            <li><strong>Инструмент:</strong> Личный кабинет CRM & Quality Flywheel</li>
+                            <li><strong>Фокус:</strong> Медицинская точность, Tone of Voice, отработка возражений, закрытие на запись.</li>
+                            <li><strong>Реакция:</strong> Ввод эталонной реплики в 1 клик → мгновенное попадание в Few-Shot базу.</li>
+                            <li><strong>Результат:</strong> Бот продает как старший косметолог-эксперт.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: CRM & Calendar -->
+        <div class="slide" id="slide-5">
+            <div class="slide-header">
+                <div>
+                    <span class="slide-badge">Полная экосистема</span>
+                    <h1 class="slide-title">Календарь, CRM и Омниканальность</h1>
+                    <p class="slide-subtitle">Единый центр управления студией косметологии</p>
+                </div>
+            </div>
+            <div class="slide-content">
+                <div class="col">
+                    <div class="card">
+                        <div class="card-title">📅 Интерактивный календарь</div>
+                        <p>Сетка расписания с разбивкой по мастерам, статусам записей (Подтверждена, Ожидает, Завершена) и мгновенной синхронизацией с ботом.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">💬 Live Chat & Перехват</div>
+                        <p>Возможность читать диалоги в реальном времени и нажать кнопку «Перехватить диалог», если владелица хочет ответить лично.</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card">
+                        <div class="card-title">🌐 Омниканальный шлюз</div>
+                        <p>Единая логика для Telegram, WhatsApp, MaxBot (SMS) и голосовой телефонии. Пациент пишет куда удобно — данные идут в единую базу.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">👥 База пациентов с историей</div>
+                        <p>Полная карта клиента: пройденные процедуры, купленная косметика, противопоказания и LTV.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: Background Demons -->
+        <div class="slide" id="slide-6">
+            <div class="slide-header">
+                <div>
+                    <span class="slide-badge">Автономный маркетинг</span>
+                    <h1 class="slide-title">Фоновые демоны увеличения LTV</h1>
+                    <p class="slide-subtitle">Бот возвращает клиентов и продает косметику 24/7</p>
+                </div>
+            </div>
+            <div class="slide-content">
+                <div class="col">
+                    <div class="card" style="border-left: 4px solid var(--accent-orange);">
+                        <div class="card-title highlight-orange">⏰ Демон напоминаний за 24 часа</div>
+                        <p>Каждые 15 минут проверяет график. Отправляет вежливое напоминание с кнопками «Подтверждаю» или «Перенести». Снижает No-Show (неявки) на 75%!</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card" style="border-left: 4px solid var(--accent-green);">
+                        <div class="card-title highlight-green">🧴 Жизненный цикл косметики (30–45 дней)</div>
+                        <p>Клиент купил домашний уход? Бот запоминает дату и через 35 дней заботливо спрашивает: <em>«Анна, сыворотка подходит к концу, отложить вам новую баночку?»</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: Scaling & Pitch -->
+        <div class="slide" id="slide-7">
+            <div class="slide-header">
+                <div>
+                    <span class="slide-badge">Бизнес-оффер</span>
+                    <h1 class="slide-title">Масштабирование на другие клиники</h1>
+                    <p class="slide-subtitle">Готовый продукт под ключ с мгновенным онбордингом</p>
+                </div>
+            </div>
+            <div class="slide-content">
+                <div class="col">
+                    <div class="card" style="border-top: 3px solid var(--accent-cyan);">
+                        <div class="card-title">🚀 Готов к масштабированию</div>
+                        <p>Multi-Tenant архитектура позволяет подключить новый косметологический кабинет за 1 рабочий день без изменения ядра системы.</p>
+                    </div>
+                    <div class="card" style="border-top: 3px solid var(--accent-green);">
+                        <div class="card-title">💎 Ценностное предложение</div>
+                        <p><strong>Для владельцев клиник:</strong> «Администратор, который не спит, не увольняется, увеличивает доходимость до 90% и учится вашим правилам за 10 секунд».</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="stat-box" style="padding: 30px;">
+                        <div class="stat-value" style="font-size: 50px;">100%</div>
+                        <div class="stat-label" style="font-size: 16px; font-weight: 600; color: #fff;">Проверенная надежность</div>
+                        <p style="margin-top: 10px; font-size: 13px; color: var(--text-muted);">Система прошла боевое тестирование на реальных записях и стресс-тестах.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Controls Bar -->
+    <div class="controls">
+        <button class="btn" id="prevBtn" onclick="prevSlide()">← Назад</button>
+        <div class="progress-dots" id="dotsContainer"></div>
+        <button class="btn" id="nextBtn" onclick="nextSlide()">Вперед →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('dotsContainer');
+
+        slides.forEach((_, idx) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (idx === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(idx));
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.dot');
+
+        function updateSlide() {
+            slides.forEach((slide, idx) => {
+                slide.classList.toggle('active', idx === currentSlide);
+            });
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        function goToSlide(idx) {
+            currentSlide = idx;
+            updateSlide();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+        <!-- ==================================================================== -->
+        <!-- SECTION 5: CALL-TO-CHAT BRIDGE (МОСТ ЗВОНКИ ➡️ ЧАТ)                 -->
+        <!-- ==================================================================== -->
+        <div id="section-telephony" class="view-section">
+            <!-- Header Controls Panel -->
+            <div class="controls-panel" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                <div>
+                    <h2 style="font-size: 1.3rem; font-family: 'Outfit', sans-serif; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-phone-volume" style="color: #3b82f6;"></i> Мост перевода звонков в чат (Call-to-Chat)
+                    </h2>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0.25rem 0 0 0;">
+                        Автоматический перехват пропущенных вызовов и мгновенная отправка ссылки на ИИ-администратора
+                    </p>
+                </div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button class="btn-primary" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);" onclick="openTestCallModal()">
+                        <i class="fas fa-play"></i> Тестовый звонок
+                    </button>
+                    <button class="btn-secondary" onclick="loadTelephonyData()" title="Обновить журнал и статистику">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPI Stats Grid for Telephony -->
+            <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-bottom: 1.5rem;">
+                <div class="stat-card" style="border-left: 4px solid #3b82f6;">
+                    <div class="stat-icon blue"><i class="fas fa-phone-missed"></i></div>
+                    <div class="stat-info">
+                        <h3 id="stat-calls-total" style="color: #3b82f6;">0</h3>
+                        <p>Всего звонков</p>
+                    </div>
+                </div>
+                <div class="stat-card" style="border-left: 4px solid var(--accent-green);">
+                    <div class="stat-icon green"><i class="fab fa-whatsapp"></i></div>
+                    <div class="stat-info">
+                        <h3 id="stat-calls-wa" style="color: var(--accent-green);">0</h3>
+                        <p>В WhatsApp</p>
+                    </div>
+                </div>
+                <div class="stat-card" style="border-left: 4px solid var(--accent-yellow);">
+                    <div class="stat-icon yellow"><i class="fas fa-sms"></i></div>
+                    <div class="stat-info">
+                        <h3 id="stat-calls-sms" style="color: var(--accent-yellow);">0</h3>
+                        <p>Отправлено SMS</p>
+                    </div>
+                </div>
+                <div class="stat-card" style="border-left: 4px solid var(--accent-purple);">
+                    <div class="stat-icon purple"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-info">
+                        <h3 id="stat-calls-bookings" style="color: var(--accent-purple);">0</h3>
+                        <p>Записей из звонков (<span id="stat-calls-cr">0%</span>)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Telephony Layout: 2 Columns -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
+                
+                <!-- Left: Settings & Template Form -->
+                <div style="background: var(--glass-bg); backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 1.25rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+                        <h3 style="font-size: 1.05rem; font-family: 'Outfit', sans-serif; margin: 0;">
+                            <i class="fas fa-cog" style="color: var(--text-muted);"></i> Параметры автоответа
+                        </h3>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.88rem; font-weight: 600;">
+                            <input type="checkbox" id="bridgeEnabledToggle" onchange="saveTelephonySettingsQuick()" style="width: 18px; height: 18px; accent-color: var(--accent-green); cursor: pointer;">
+                            <span id="bridgeEnabledLabel" style="color: var(--accent-green);">Активен</span>
+                        </label>
+                    </div>
+
+                    <form id="callBridgeSettingsForm" onsubmit="handleSaveTelephonySettings(event)">
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label style="font-size: 0.82rem; color: var(--text-muted); display: block; margin-bottom: 0.35rem;">Приоритет каналов отправки:</label>
+                            <select id="bridgePreferredChannel" style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.88rem;">
+                                <option value="whatsapp_first">WhatsApp сначала (с SMS fallback)</option>
+                                <option value="whatsapp_only">Только WhatsApp</option>
+                                <option value="sms_only">Только SMS</option>
+                                <option value="both">WhatsApp + SMS одновременно</option>
+                            </select>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem;">
+                            <div class="form-group">
+                                <label style="font-size: 0.82rem; color: var(--text-muted); display: block; margin-bottom: 0.35rem;">Telegram бот username:</label>
+                                <input type="text" id="bridgeTgUsername" placeholder="GladkayaBeautyBot" style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.88rem;">
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 0.82rem; color: var(--text-muted); display: block; margin-bottom: 0.35rem;">WhatsApp номер (wa.me):</label>
+                                <input type="tel" id="bridgeWaPhone" placeholder="79001312982" style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.88rem;">
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem;">
+                            <div class="form-group">
+                                <label style="font-size: 0.82rem; color: var(--text-muted); display: block; margin-bottom: 0.35rem;">SMS Шлюз:</label>
+                                <select id="bridgeSmsProvider" style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.88rem;">
+                                    <option value="mock">Тестовый Mock (эмуляция)</option>
+                                    <option value="sms_ru">SMS.RU</option>
+                                    <option value="smsc_ru">SMSC.RU</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 0.82rem; color: var(--text-muted); display: block; margin-bottom: 0.35rem;">SMS API Ключ:</label>
+                                <input type="password" id="bridgeSmsApiKey" placeholder="API ключ шлюза..." style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.88rem;">
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                                <label style="font-size: 0.82rem; color: var(--text-muted);">Текст автосообщения:</label>
+                                <span style="font-size: 0.75rem; color: #3b82f6;">Переменные: {link}, {phone}</span>
+                            </div>
+                            <textarea id="bridgeMessageTemplate" rows="3" style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.88rem; resize: vertical;"></textarea>
+                        </div>
+
+                        <div style="display: flex; gap: 0.75rem; align-items: center;">
+                            <button type="submit" class="btn-primary" style="flex: 1; justify-content: center;">
+                                <i class="fas fa-save"></i> Сохранить настройки
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right: Webhook & Integration Instructions -->
+                <div style="background: var(--glass-bg); backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <h3 style="font-size: 1.05rem; font-family: 'Outfit', sans-serif; margin: 0 0 1rem 0;">
+                            <i class="fas fa-network-wired" style="color: #3b82f6;"></i> Подключение телефонии
+                        </h3>
+
+                        <div style="background: rgba(0,0,0,0.35); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.85rem; margin-bottom: 1rem;">
+                            <label style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; display: block; margin-bottom: 0.4rem;">
+                                Webhook URL для вашей АТС / Автосекретаря:
+                            </label>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <input type="text" id="telephonyWebhookUrl" readonly style="flex: 1; background: transparent; border: none; color: #38bdf8; font-family: monospace; font-size: 0.85rem; outline: none;">
+                                <button class="btn-secondary" style="padding: 0.4rem 0.75rem; font-size: 0.8rem;" onclick="copyTelephonyWebhook()" title="Скопировать URL">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div style="font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; display: flex; flex-direction: column; gap: 0.6rem;">
+                            <div style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                                <span style="color: #e11d48; font-weight: bold;">• МТС Автосекретарь:</span> В разделе Webhooks укажите URL выше на событие <code>Пропущенный вызов</code>.
+                            </div>
+                            <div style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                                <span style="color: #059669; font-weight: bold;">• Мегафон ВАТС:</span> В настройках HTTP-уведомлений выберите событие статуса <code>Не отвечен</code>.
+                            </div>
+                            <div style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                                <span style="color: #ea580c; font-weight: bold;">• Mango / Zadarma:</span> Добавьте URL в уведомления о завершении неотвеченного звонка.
+                            </div>
+                            <div style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                                <span style="color: #3b82f6; font-weight: bold;">• Обычный Android-телефон:</span> Установите приложение <code>SMS Forwarder</code> и шлите HTTP POST при пропущенном звонке.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 0.8rem; color: var(--text-muted);"><i class="fas fa-shield-alt"></i> Защита от дублей: 15 мин</span>
+                        <button class="btn-secondary" style="font-size: 0.82rem;" onclick="openTestCallModal()">
+                            <i class="fas fa-vial"></i> Проверить отправку
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Converted Calls History Table -->
+            <div style="background: var(--glass-bg); border-radius: 16px; border: 1px solid var(--glass-border); padding: 1.25rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+                    <div>
+                        <h3 style="font-size: 1.1rem; font-family: 'Outfit', sans-serif; margin: 0;">Журнал перехваченных звонков</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">Все входящие вызовы, перенаправленные к ИИ-администратору</p>
+                    </div>
+                    <div class="search-box" style="margin: 0; min-width: 240px;">
+                        <span class="search-icon"><i class="fas fa-search"></i></span>
+                        <input type="text" id="telephonySearchInput" placeholder="Поиск по телефону..." oninput="filterTelephonyEventsTable()">
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Дата / Время</th>
+                                <th>Телефон клиента</th>
+                                <th>Телефония</th>
+                                <th>Канал отправки</th>
+                                <th>Статус</th>
+                                <th>Текст сообщения</th>
+                                <th style="text-align: right;">Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="telephonyEventsTbody">
+                            <tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 2rem;">Загрузка истории звонков...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+

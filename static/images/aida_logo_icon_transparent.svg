@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="facet-violet-trans" x1="15%" y1="85%" x2="50%" y2="10%">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="50%" stop-color="#A855F7" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+
+    <linearGradient id="facet-pink-trans" x1="85%" y1="85%" x2="50%" y2="10%">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="50%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+
+    <linearGradient id="ribbon-grad-trans" x1="20%" y1="50%" x2="80%" y2="50%">
+      <stop offset="0%" stop-color="#A855F7" />
+      <stop offset="50%" stop-color="#EC4899" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+
+    <filter id="aura-trans" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <g id="aida-mark-transparent">
+    <!-- Left Stela (Ascending) -->
+    <path d="M256 76 L112 414 C104 432 126 448 144 434 L256 354 L368 434 C386 448 408 432 400 414 L256 76 Z" 
+          fill="none" stroke="url(#facet-violet-trans)" stroke-width="28" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- Right Light Edge Highlights -->
+    <path d="M256 76 L400 414 C408 432 386 448 368 434 L256 354" 
+          fill="none" stroke="url(#facet-pink-trans)" stroke-width="28" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- The RSI Feedback Loop (Crossbar & Continuous Evolution) -->
+    <path d="M168 292 C214 242 298 242 344 292 C298 342 214 342 168 292 Z" 
+          fill="url(#ribbon-grad-trans)" fill-opacity="0.9" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0.5"/>
+
+    <!-- Hospitality Spark / Care Core Star -->
+    <g filter="url(#aura-trans)">
+      <polygon points="256,226 267,256 298,266 267,276 256,306 245,276 214,266 245,256" fill="#FFFFFF"/>
+      <circle cx="256" cy="266" r="5.5" fill="#FDE047"/>
+    </g>
+
+    <!-- Top Apex Jewel -->
+    <circle cx="256" cy="76" r="9" fill="#EC4899" filter="url(#aura-trans)"/>
+  </g>
+</svg>

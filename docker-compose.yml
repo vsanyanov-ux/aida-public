@@ -1,0 +1,110 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-8003}:8080"
+    volumes:
+      - ./crm.db:/app/crm.db
+      - ./gladkaya.db:/app/gladkaya.db
+      - ./test.db:/app/test.db
+      - ./tenants:/app/tenants
+      - ./prompts:/app/prompts
+      - ./knowledge_base:/app/knowledge_base
+      - ./media_29036565:/app/media_29036565
+    env_file:
+      - .env
+    environment:
+      - DOCKER_CONTAINER=true
+      - WHATSAPP_BRIDGE_URL=http://whatsapp-bridge:3001
+      - WHATSAPP_BRIDGE_URL_GLADKAYA=http://whatsapp-bridge:3001
+      - MAX_PERSONAL_BRIDGE_URL=http://max-bridge-test:3005
+      - MAX_PERSONAL_BRIDGE_URL_TEST=http://max-bridge-test:3005
+      - MAX_PERSONAL_BRIDGE_URL_ALEXANDRA_TMP=http://max-bridge-test:3005
+      - PHOENIX_BASE_URL=http://phoenix:6006
+      - PHOENIX_API_KEY=${PHOENIX_ADMIN_SECRET:-${PHOENIX_API_KEY:-}}
+      - PHOENIX_PROJECT_NAME=Reactivator
+      - PHOENIX_ALLOW_CLOUD=false
+    restart: always
+    depends_on:
+      - whatsapp-bridge
+      - max-bridge-test
+      - phoenix
+
+  whatsapp-bridge:
+    build: ./whatsapp_bridge
+    container_name: whatsapp-bridge
+    volumes:
+      - whatsapp-auth-data:/app/.wwebjs_auth
+    environment:
+      - FASTAPI_WEBHOOK_URL=http://web:8080/api/whatsapp/gladkaya/webhook
+      - WHATSAPP_PROXY=${WHATSAPP_PROXY_GLADKAYA:-${WHATSAPP_PROXY:-http://172.17.0.1:10809}}
+      - BRIDGE_WEBHOOK_SECRET=${BRIDGE_WEBHOOK_SECRET:-}
+    restart: always
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3001/health', (r) => { process.exit(r.statusCode === 200 ? 0 : 1); }).on('error', () => process.exit(1));"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 25s
+
+  max-bridge-test:
+    build: ./max_bridge
+    container_name: max-bridge-test
+    volumes:
+      - max-auth-test:/app/max_sessions
+    environment:
+      - PORT=3005
+      - MAX_TENANT=test
+      - MAX_SESSIONS_DIR=/app/max_sessions
+      - FASTAPI_WEBHOOK_URL=http://web:8080/api/max-personal/test/webhook
+      - FASTAPI_WEBHOOK_BASE_URL=http://web:8080/api/max-personal/{tenant}/webhook
+      - BRIDGE_WEBHOOK_SECRET=${BRIDGE_WEBHOOK_SECRET:-}
+    restart: always
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3005/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: uptime-kuma
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - uptime-kuma-data:/app/data
+    restart: always
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    container_name: phoenix
+    ports:
+      - "127.0.0.1:6007:6006"
+      - "127.0.0.1:4317:4317"
+    environment:
+      - PHOENIX_ENABLE_AUTH=true
+      - PHOENIX_SECRET=${PHOENIX_SECRET:?Set PHOENIX_SECRET in .env}
+      - PHOENIX_ADMIN_SECRET=${PHOENIX_ADMIN_SECRET:-}
+      - PHOENIX_PORT=6006
+      - PHOENIX_GRPC_PORT=4317
+    volumes:
+      - phoenix-data:/root/.phoenix
+    restart: always
+
+volumes:
+  uptime-kuma-data:
+  whatsapp-auth-data:
+  max-auth-test:
+  phoenix-data:

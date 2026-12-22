@@ -1,0 +1,196 @@
+        <!-- ==================================================================== -->
+        <!-- SECTION 4: ROI & UNIT ECONOMICS ANALYTICS MODULE                    -->
+        <!-- ==================================================================== -->
+        <div id="section-analytics" class="view-section">
+            <!-- Analytics Controls Panel -->
+            <div class="controls-panel" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                    <h2 style="font-size: 1.3rem; font-family: 'Outfit', sans-serif; margin: 0;">
+                        <i class="fas fa-chart-pie" style="color: var(--accent-green);"></i> Сквозная окупаемость ИИ
+                    </h2>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; background: var(--bg-card); padding: 0.35rem 0.75rem; border-radius: 10px; border: 1px solid var(--border-color);">
+                        <label for="roiMonthPicker" style="font-size: 0.85rem; color: var(--text-muted);"><i class="fas fa-calendar-alt"></i> Период:</label>
+                        <input type="month" id="roiMonthPicker" style="background: transparent; border: none; color: var(--text-main); font-weight: 600; outline: none; cursor: pointer;" onchange="loadRoiAnalytics()">
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.45rem; background: var(--bg-card); padding: 0.35rem 0.75rem; border-radius: 10px; border: 1px solid var(--border-color);" title="Укажите маржинальность бизнеса в % для расчёта реального ROI">
+                        <label for="roiMarginInput" style="font-size: 0.85rem; color: var(--text-muted);"><i class="fas fa-percentage" style="color: var(--accent-purple);"></i> Маржинальность:</label>
+                        <input type="number" id="roiMarginInput" value="100" min="0" max="100" step="1" oninput="onRoiMarginChange()" onchange="onRoiMarginChange()" style="width: 68px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 6px; color: var(--text-main); font-weight: 700; text-align: center; padding: 0.2rem 0.35rem; outline: none;">
+                        <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">%</span>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button class="btn-secondary" onclick="toggleRoiSettings()" title="Настроить статьи расходов">
+                        <i class="fas fa-sliders-h"></i> Статьи расходов
+                    </button>
+                    <button class="btn-primary" style="background: linear-gradient(135deg, #10b981, #059669);" onclick="copyRoiSummaryReport()" title="Скопировать готовый отчёт для клиента или руководства">
+                        <i class="fas fa-copy"></i> Скопировать отчёт
+                    </button>
+                    <button class="btn-secondary" onclick="loadRoiAnalytics()" title="Обновить аналитику">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Expenses Settings Drawer / Panel (collapsible) -->
+            <div id="roiExpensesSettings" style="display: none; background: var(--glass-bg); backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 1.25rem; margin-bottom: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 style="font-size: 1rem; color: var(--text-main); margin: 0;"><i class="fas fa-calculator"></i> Настройка ежемесячных прямых затрат (AI OpEx)</h3>
+                    <span style="font-size: 0.8rem; color: var(--text-muted);">Пересчёт происходит в реальном времени</span>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div>
+                        <label style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 0.35rem;">Токены LLM (DeepSeek / YaGPT):</label>
+                        <div style="position: relative;">
+                            <input type="number" id="costTokensInput" value="500" min="0" step="50" oninput="recalcRoiMetricsLive()" style="width: 100%; padding: 0.6rem 2rem 0.6rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main);">
+                            <span style="position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.85rem;">₽</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 0.35rem;">Сервер / VPS Хостинг:</label>
+                        <div style="position: relative;">
+                            <input type="number" id="costServerInput" value="500" min="0" step="50" oninput="recalcRoiMetricsLive()" style="width: 100%; padding: 0.6rem 2rem 0.6rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main);">
+                            <span style="position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.85rem;">₽</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 0.35rem;">Мессенджеры / WhatsApp API:</label>
+                        <div style="position: relative;">
+                            <input type="number" id="costMessengerInput" value="2500" min="0" step="100" oninput="recalcRoiMetricsLive()" style="width: 100%; padding: 0.6rem 2rem 0.6rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main);">
+                            <span style="position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.85rem;">₽</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: flex-end;">
+                        <button class="btn-primary" style="width: 100%;" onclick="toggleRoiSettings()"><i class="fas fa-check"></i> Применить</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Stats Grid -->
+            <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+                <div class="stat-card" style="border-left: 4px solid var(--accent-green);">
+                    <div class="stat-icon green"><i class="fas fa-coins"></i></div>
+                    <div class="stat-info">
+                        <h3 id="stat-roi-revenue" style="color: var(--accent-green);">0 ₽</h3>
+                        <p>Выручка от ИИ</p>
+                    </div>
+                </div>
+                <div class="stat-card" style="border-left: 4px solid var(--accent-yellow);">
+                    <div class="stat-icon yellow"><i class="fas fa-receipt"></i></div>
+                    <div class="stat-info">
+                        <h3 id="stat-roi-expenses">3 500 ₽</h3>
+                        <p>Затраты сервиса</p>
+                    </div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(6, 182, 212, 0.08)); border-left: 4px solid #06b6d4;">
+                    <div class="stat-icon green"><i class="fas fa-gem"></i></div>
+                    <div class="stat-info">
+                        <h3 id="stat-roi-profit" style="color: #10b981; font-weight: 800;">0 ₽</h3>
+                        <p>Чистая прибыль <span id="stat-roi-margin-note" style="font-size: 0.72rem; color: var(--text-muted); display: block;"></span></p>
+                    </div>
+                </div>
+                <div class="stat-card" style="border-left: 4px solid var(--accent-purple);">
+                    <div class="stat-icon purple"><i class="fas fa-rocket"></i></div>
+                    <div class="stat-info">
+                        <h3 id="stat-roi-percent" style="color: var(--accent-purple);">0%</h3>
+                        <p>Окупаемость (ROI)</p>
+                    </div>
+                </div>
+                <div class="stat-card" style="border-left: 4px solid #74b9ff;">
+                    <div class="stat-icon blue"><i class="fas fa-user-check"></i></div>
+                    <div class="stat-info">
+                        <h3 id="stat-roi-clients">0</h3>
+                        <p>Дошедших клиентов (AOV: <span id="stat-roi-aov">0 ₽</span>)</p>
+                    </div>
+                </div>
+                <div class="stat-card" style="border-left: 4px solid var(--accent-pink);">
+                    <div class="stat-icon pink"><i class="fas fa-business-time"></i></div>
+                    <div class="stat-info">
+                        <h3 id="stat-roi-hours">0 ч</h3>
+                        <p>Сэкономлено времени</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Journey Map (CJM) & Dual Funnel Module -->
+            <div style="background: var(--glass-bg); backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 1.25rem; margin-bottom: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem;">
+                    <div>
+                        <h3 style="font-size: 1.05rem; font-weight: 600; color: var(--text-main); margin: 0;">
+                            <i class="fas fa-route" style="color: var(--accent-purple);"></i> Customer Journey (Карта пути клиента и этапы воронки)
+                        </h3>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0.25rem 0 0 0;">
+                            Оцифрованный путь клиента: Процедуры в кабинете vs Подбор ухода и кремов
+                        </p>
+                    </div>
+                    <!-- Funnel Branch Selector -->
+                    <div style="display: flex; gap: 0.5rem; background: rgba(0,0,0,0.3); padding: 0.25rem; border-radius: 10px; border: 1px solid var(--border-color);">
+                        <button id="tab-cjm-services" class="sub-tab active" style="padding: 0.35rem 0.85rem; font-size: 0.8rem;" onclick="switchCjmTrack('services')">
+                            <i class="fas fa-spa"></i> Процедуры / Запись
+                        </button>
+                        <button id="tab-cjm-cosmetics" class="sub-tab" style="padding: 0.35rem 0.85rem; font-size: 0.8rem;" onclick="switchCjmTrack('cosmetics')">
+                            <i class="fas fa-pump-soap"></i> Косметика / Кремы
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Top Alert: Smart Bottleneck & Drop-off Diagnostics -->
+                <div id="cjmBottleneckAlert" style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.12), rgba(245, 158, 11, 0.08)); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 12px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <span style="font-size: 1.3rem;"><i class="fas fa-bolt" style="color: #f59e0b;"></i></span>
+                        <div>
+                            <div id="cjmBottleneckTitle" style="font-size: 0.85rem; font-weight: 700; color: #fca5a5;">Анализ узких мест (Drop-off Diagnostics)</div>
+                            <div id="cjmBottleneckText" style="font-size: 0.8rem; color: var(--text-muted);">Загрузка данных пути...</div>
+                        </div>
+                    </div>
+                    <div id="cjmRevenueSplitBadge" style="text-align: right; min-width: 170px;">
+                        <span style="font-size: 0.75rem; color: var(--text-muted);">Выручка (Услуги / Кремы):</span>
+                        <div style="font-size: 0.85rem; font-weight: 700;"><span id="cjmRevServices" style="color: var(--accent-green);">0 ₽</span> / <span id="cjmRevCosmetics" style="color: #74b9ff;">0 ₽</span></div>
+                    </div>
+                </div>
+
+                <!-- Services Journey Stepper Grid -->
+                <div id="cjmGridServices" class="cjm-stepper-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; text-align: center;">
+                    <div style="background: rgba(0,0,0,0.25); padding: 0.75rem; border-radius: 12px;"><i class="fas fa-spinner fa-spin"></i> Загрузка этапов...</div>
+                </div>
+
+                <!-- Cosmetics Journey Stepper Grid -->
+                <div id="cjmGridCosmetics" class="cjm-stepper-grid" style="display: none; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; text-align: center;">
+                    <div style="background: rgba(0,0,0,0.25); padding: 0.75rem; border-radius: 12px;"><i class="fas fa-spinner fa-spin"></i> Загрузка этапов...</div>
+                </div>
+            </div>
+
+            <!-- Attributed Deals Table -->
+            <div style="background: var(--glass-bg); border-radius: 16px; border: 1px solid var(--glass-border); padding: 1.25rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+                    <div>
+                        <h3 style="font-size: 1.1rem; font-family: 'Outfit', sans-serif; margin: 0;">Клиенты и чеки за период</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">Суммы чеков можно редактировать прямо в таблице — они сохраняются автоматически</p>
+                    </div>
+                    <div class="search-box" style="margin: 0; min-width: 240px;">
+                        <span class="search-icon"><i class="fas fa-search"></i></span>
+                        <input type="text" id="roiClientsSearchInput" placeholder="Поиск по имени или телефону..." oninput="filterRoiTable()">
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Клиент</th>
+                                <th>Телефон</th>
+                                <th>Услуга / Заказ</th>
+                                <th>Дата визита</th>
+                                <th>Статус</th>
+                                <th>Источник</th>
+                                <th style="text-align: right;">Сумма чека (₽)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="roiDealsTbody">
+                            <tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 2rem;">Загрузка данных...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+

@@ -1,0 +1,85 @@
+# Виртуальное окружение Python
+.venv/
+venv/
+ENV/
+env/
+
+# Логи и временные файлы
+*.log
+.system_generated/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+scratch_output.txt
+eval_results*.json
+evals/eval_results*.json
+evals/reports/
+artifacts/
+deploy_temp.zip
+deploy_staging/
+
+# Настройки среды (файлы секретов)
+.env
+
+# Файлы IDE и редакторов
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Временные текстовые расшифровки
+step59.txt
+
+# Локальные базы данных
+*.db
+*.db-wal
+*.db-shm
+*.db.backup
+*.backup
+*.sqlite
+*.bak*
+tenants/*.db
+
+# Сессии мессенджеров и ПДн / медиа клиентов (152-ФЗ)
+.wwebjs_auth/
+whatsapp_bridge/.wwebjs_auth/
+max_sessions/
+max_bridge/max_sessions/
+Tatyana/
+media_*/
+backups/
+database/*.csv
+database/**/*.csv
+database/
+*.xls
+*.xlsx
+yc-sa-key.json
+logs*.txt
+deploy_*.txt
+prompts/history/*_backup_*.md
+
+# Отладочные скрипты
+scratch/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
+
+# Node.js
+node_modules/
+
+# Экспортные файлы и контакты (152-ФЗ)
+exports/
+static/exports/
+*.vcf
+static/*.vcf
+promo video/
+Роскомнадзор*/
+
+node_modules/

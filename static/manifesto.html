@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИИ-Администратор — Платформа Бренда</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-color: #0b0914;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --primary-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            --accent-gradient: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            --glow-color: rgba(0, 242, 254, 0.15);
+            --font-outfit: 'Outfit', 'Inter', sans-serif;
+            --font-inter: 'Inter', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Focus mode overrides */
+        body.focus-mode {
+            --bg-color: #05040a;
+        }
+        body.focus-mode .hide-in-focus {
+            opacity: 0.05;
+            pointer-events: none;
+            filter: blur(4px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-inter);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        /* Decorative Background Gradients */
+        .bg-glow-1 {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(79, 172, 254, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .bg-glow-2 {
+            position: absolute;
+            bottom: 20%;
+            right: -10%;
+            width: 45vw;
+            height: 45vw;
+            background: radial-gradient(circle, rgba(255, 117, 140, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Container & Navigation */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        header {
+            padding: 2rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-family: var(--font-outfit);
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-primary);
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0 4rem 0;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            background: rgba(0, 242, 254, 0.08);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            border-radius: 9999px;
+            color: #00f2fe;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            animation: pulse-border 3s infinite;
+        }
+
+        .hero h1 {
+            font-family: var(--font-outfit);
+            font-weight: 800;
+            font-size: 3.5rem;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        /* Glassmorphism Section */
+        .section {
+            padding: 4rem 0;
+            scroll-margin-top: 2rem;
+        }
+
+        .section-title {
+            font-family: var(--font-outfit);
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .section-title i {
+            color: #00f2fe;
+        }
+
+        /* Mission & Vision Grid */
+        .mv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 3rem;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.03) 0%, rgba(255, 117, 140, 0.03) 100%);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 0;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 242, 254, 0.25);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px var(--glow-color);
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        .glass-card * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--card-border);
+            transition: var(--transition);
+        }
+
+        .glass-card:hover .card-icon-wrapper {
+            background: var(--primary-gradient);
+            border-color: transparent;
+            box-shadow: 0 8px 20px rgba(79, 172, 254, 0.3);
+        }
+
+        .glass-card:hover .card-icon-wrapper i {
+            color: #ffffff !important;
+            transform: scale(1.1);
+        }
+
+        .glass-card h3 {
+            font-family: var(--font-outfit);
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .glass-card p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        /* Core Values Grid */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .value-card {
+            display: flex;
+            gap: 1.5rem;
+            padding: 2rem;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+
+        .value-card:hover {
+            border-color: rgba(255, 117, 140, 0.25);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .value-card .num {
+            font-family: var(--font-outfit);
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .value-card h4 {
+            font-family: var(--font-outfit);
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .value-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* Immersive Manifesto Section */
+        .manifesto-section {
+            background: radial-gradient(ellipse at center, rgba(15, 12, 30, 0.8) 0%, var(--bg-color) 100%);
+            border-top: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .manifesto-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .manifesto-card {
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 32px;
+            padding: 4rem;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .focus-btn {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .focus-btn:hover {
+            background: var(--text-primary);
+            color: var(--bg-color);
+            border-color: transparent;
+        }
+
+        .manifesto-quote {
+            font-size: 1.6rem;
+            font-weight: 300;
+            line-height: 1.5;
+            color: #e2e8f0;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-style: italic;
+            position: relative;
+        }
+
+        .manifesto-quote::before {
+            content: '“';
+            font-family: var(--font-outfit);
+            font-size: 6rem;
+            position: absolute;
+            top: -3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.03);
+            font-weight: 900;
+        }
+
+        .manifesto-body {
+            font-size: 1.15rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            text-align: justify;
+        }
+
+        .manifesto-body p strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .manifesto-signature {
+            margin-top: 3rem;
+            text-align: center;
+            font-family: var(--font-outfit);
+        }
+
+        .manifesto-signature .name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .manifesto-signature .title {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 0.25rem;
+        }
+
+        .manifesto-image-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .manifesto-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: var(--transition);
+        }
+
+        .manifesto-image:hover {
+            transform: scale(1.02);
+            border-color: rgba(0, 242, 254, 0.3);
+            box-shadow: 0 15px 45px rgba(0, 242, 254, 0.15);
+        }
+
+        /* Interactive Pitch Board (Гайд) */
+        .pitch-board {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 3rem;
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 3rem;
+        }
+
+        .pitch-tabs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .pitch-tab {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            padding: 1.25rem;
+            border-radius: 16px;
+            cursor: pointer;
+            text-align: left;
+            font-family: var(--font-outfit);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .pitch-tab span.step {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #00f2fe;
+            font-weight: 700;
+        }
+
+        .pitch-tab:hover, .pitch-tab.active {
+            background: rgba(0, 242, 254, 0.06);
+            border-color: rgba(0, 242, 254, 0.3);
+            color: var(--text-primary);
+            transform: translateX(5px);
+        }
+
+        .pitch-tab.active {
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.08);
+        }
+
+        .pitch-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            min-height: 320px;
+        }
+
+        .pitch-quote {
+            font-family: var(--font-inter);
+            font-size: 1.3rem;
+            font-weight: 300;
+            color: #f3f4f6;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .pitch-quote::before {
+            content: '«';
+            font-size: 3rem;
+            position: absolute;
+            top: -1.5rem;
+            left: -1.5rem;
+            color: rgba(0, 242, 254, 0.2);
+            font-family: var(--font-outfit);
+        }
+
+        .pitch-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .copy-btn {
+            background: var(--primary-gradient);
+            border: none;
+            color: #000000;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: var(--font-outfit);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            box-shadow: 0 8px 20px rgba(0, 242, 254, 0.2);
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(0, 242, 254, 0.4);
+        }
+
+        .copy-btn:active {
+            transform: translateY(0);
+        }
+
+        .pitch-hint {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--card-border);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Animations */
+        @keyframes pulse-border {
+            0%, 100% {
+                border-color: rgba(0, 242, 254, 0.25);
+                box-shadow: 0 0 10px rgba(0, 242, 254, 0.05);
+            }
+            50% {
+                border-color: rgba(0, 242, 254, 0.6);
+                box-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .mv-grid {
+                grid-template-columns: 1fr;
+            }
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            .pitch-board {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .manifesto-card {
+                padding: 2.5rem 1.5rem;
+            }
+            .manifesto-quote {
+                font-size: 1.25rem;
+            }
+            .manifesto-body {
+                font-size: 1rem;
+            }
+            .pitch-content {
+                padding: 1.5rem;
+            }
+            .pitch-quote {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <!-- Header Navigation -->
+    <header class="container hide-in-focus">
+        <div class="logo">
+            <i data-lucide="shield-check" style="color: #00f2fe;"></i>
+            <span>ИИ-Администратор</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#mission" class="nav-link">Миссия</a>
+            <a href="#values" class="nav-link">Ценности</a>
+            <a href="#manifesto" class="nav-link">Манифест</a>
+            <a href="#pitch" class="nav-link">Гайд для встреч</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="container hero hide-in-focus">
+        <div class="badge">
+            <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+            <span>Технологии для качества жизни</span>
+        </div>
+        <h1>Полноценный рост бизнеса.<br>Искренняя забота о людях.</h1>
+        <p>Я строю не просто автоматизацию. Я создаю защитный щит, который оберегает сотрудников от выгорания, а бизнесу дарит лояльных клиентов и стабильные продажи.</p>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section id="mission" class="container section hide-in-focus">
+        <div class="mv-grid">
+            <!-- Mission Card -->
+            <div class="glass-card">
+                <div class="card-icon-wrapper">
+                    <i data-lucide="heart" style="color: #ff758c; width: 28px; height: 28px;"></i>
+                </div>
+                <h3>Моя Миссия</h3>
+                <p>Освободить сотрудников от вечерней и ночной рутины, выгорания и бесконечных ответов на ходу. Вернуть им право на полноценный отдых и семейное счастье, чтобы каждое утро они возвращались на работу с искренней улыбкой.</p>
+            </div>
+
+            <!-- Vision Card -->
+            <div class="glass-card">
+                <div class="card-icon-wrapper">
+                    <i data-lucide="compass" style="color: #00f2fe; width: 28px; height: 28px;"></i>
+                </div>
+                <h3>Моё Видение</h3>
+                <p>Стать главным технологическим партнером для предпринимателей, помогая им строить экологичные и устойчивые команды, в которых роботы делают механическую работу, а люди сохраняют душевность и человеческое тепло.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values Section -->
+    <section id="values" class="container section hide-in-focus">
+        <h2 class="section-title">
+            <i data-lucide="award"></i>
+            <span>Мои Ценности</span>
+        </h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="num">01</div>
+                <div>
+                    <h4>Забота о Человеке</h4>
+                    <p>Любой мой алгоритм пишется для живого человека. ИИ вежлив и заботлив, а сотрудники защищены от ночных звонков.</p>
+                </div>
+            </div>
+            <div class="value-card">
+                <div class="num">02</div>
+                <div>
+                    <h4>Искреннее Партнерство</h4>
+                    <p>Я не продаю софт — я решаю реальную боль собственников, помогая им удерживать кадры и поднимать сервис.</p>
+                </div>
+            </div>
+            <div class="value-card">
+                <div class="num">03</div>
+                <div>
+                    <h4>Локальный Патриотизм</h4>
+                    <p>Я начинаю с Волгодонска, принося технологии мирового уровня в регионы для улучшения жизни на местах.</p>
+                </div>
+            </div>
+            <div class="value-card">
+                <div class="num">04</div>
+                <div>
+                    <h4>Инженерная Элегантность</h4>
+                    <p>Мой код невидим, быстр и стабилен. Я использую лучшие практики для обеспечения непрерывного успеха.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Immersive Manifesto Section -->
+    <section id="manifesto" class="manifesto-section">
+        <div class="bg-glow-1" style="opacity: 0.5;"></div>
+        <div class="manifesto-container">
+            <div class="manifesto-card">
+                <button class="focus-btn" onclick="toggleFocusMode()">
+                    <i data-lucide="eye-off" id="focus-icon"></i>
+                    <span id="focus-text">Режим чтения</span>
+                </button>
+
+                <div class="manifesto-image-container">
+                    <img src="images/brand_concept.png" alt="ИИ-Администратор — Забота о людях" class="manifesto-image">
+                </div>
+
+                <div class="manifesto-quote">
+                    «Я создаю технологии не для того, чтобы заменить людей, а для того, чтобы вернуть людям их жизнь».
+                </div>
+
+                <div class="manifesto-body">
+                    <p>Мы живем в эпоху скоростей. Но за цифрами окупаемости, конверсиями и лидами мы часто забываем тех, кто стоит за этим успехом каждый день.</p>
+                    
+                    <p>Мы забываем администратора Машу, которая в 9 часов вечера, укладывая своего шестилетнего ребенка спать, одной рукой судорожно строчит ответы клиентам на ходу. Мы забываем собственника бизнеса, который засыпает с тревогой о том, что его команда выгорела и завтра у них не останется сил улыбнуться клиенту.</p>
+                    
+                    <p><strong>Я здесь, чтобы это изменить.</strong></p>
+                    
+                    <p>Я верю, что технологии созданы для жизни, а не жизнь для технологий. Я отдаю искусственному интеллекту рутину, шаблоны, проверку слотов и ночные сообщения. Я оставляю человеку главное: живое общение, творчество, искреннюю улыбку и душевное спокойствие.</p>
+                    
+                    <p>Я строю бизнес с сердцем. Начиная с улиц родного Волгодонска и двигаясь дальше, я делаю так, чтобы бизнес рос, а люди оставались людьми.</p>
+                </div>
+
+                <div class="manifesto-signature">
+                    <div class="name">Основатель проекта</div>
+                    <div class="title">ИИ-Администратор Мульти-Бизнес</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Pitch Board -->
+    <section id="pitch" class="container section hide-in-focus">
+        <h2 class="section-title">
+            <i data-lucide="presentation"></i>
+            <span>Интерактивный Гайд: Разговор с Олей</span>
+        </h2>
+        <p style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: -1.5rem auto 3rem auto; font-weight: 300;">
+            Используй эти три шага на встрече, чтобы перевести разговор с цены продукта на ценность человеческой жизни и заботы.
+        </p>
+
+        <div class="pitch-board">
+            <div class="pitch-tabs">
+                <button class="pitch-tab active" onclick="switchPitchStep(1)">
+                    <span class="step">Шаг 1</span>
+                    <span>Боль и выгорание</span>
+                </button>
+                <button class="pitch-tab" onclick="switchPitchStep(2)">
+                    <span class="step">Шаг 2</span>
+                    <span>Решение и защита</span>
+                </button>
+                <button class="pitch-tab" onclick="switchPitchStep(3)">
+                    <span class="step">Шаг 3</span>
+                    <span>Выгода и Win-Win</span>
+                </button>
+            </div>
+
+            <div class="pitch-content">
+                <div class="pitch-quote" id="pitch-text">
+                    «Оля, я создавал этот продукт не просто ради автоматизации. Я хочу, чтобы твои девчонки-администраторы не выгорали, возвращались домой к семьям и детям отдыхать, а не судорожно строчили ответы клиентам на ходу. ИИ заберет всю эту вечернюю рутину, а Маша (или Лена) придет утром спокойная, с улыбкой встретит клиентов, и от этого выиграют абсолютно все — и её семья, и твой бизнес, и клиенты».
+                </div>
+                
+                <div class="pitch-actions">
+                    <div class="pitch-hint">
+                        <i data-lucide="info" style="width: 16px; height: 16px; color: #00f2fe;"></i>
+                        <span>Нажми кнопку справа, чтобы скопировать</span>
+                    </div>
+                    <button class="copy-btn" onclick="copyPitchText()">
+                        <i data-lucide="copy" id="copy-icon" style="width: 16px; height: 16px;"></i>
+                        <span id="copy-text">Скопировать</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="hide-in-focus">
+        <div class="container">
+            <p>© 2026 ИИ-Администратор Мульти-Бизнес.</p>
+            <p style="font-size: 0.8rem; color: #6b7280; font-weight: 300;">Разработано с заботой о людях в Волгодонске.</p>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Focus Mode logic
+        function toggleFocusMode() {
+            const body = document.body;
+            const isFocus = body.classList.toggle('focus-mode');
+            const focusText = document.getElementById('focus-text');
+            const focusIcon = document.getElementById('focus-icon');
+
+            if (isFocus) {
+                focusText.textContent = "Показать всё";
+                focusIcon.setAttribute('data-lucide', 'eye');
+                // Scroll to manifesto section smoothly
+                document.getElementById('manifesto').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                focusText.textContent = "Режим чтения";
+                focusIcon.setAttribute('data-lucide', 'eye-off');
+            }
+            lucide.createIcons();
+        }
+
+        // Pitch board text mapping
+        const pitches = {
+            1: "Оля, ты сама отлично видишь, как девчонки-администраторы устают к концу смены. Наша сфера держится на сервисе и улыбках. Но если администратор Маша в 9 вечера, укладывая своего ребенка спать, одной рукой судорожно строчит ответы клиентам в Telegram — она выгорит за пару месяцев. Уставший сотрудник физически не сможет искренне встретить гостя утром и поднять продажи.",
+            2: "Я создал ИИ-Администратора не для того, чтобы заменить людей. Я хочу дать им защитный щит. Пусть мой ИИ забирает на себя всю ночную и вечернюю механическую рутину: отвечает на типовые вопросы, проверяет свободные слоты в CRM и моментально записывает клиентов на свободные окна. ИИ сделает это вежливо и без единой ошибки, пока администраторы отдыхают.",
+            3: "В итоге выигрывают абсолютно все. Маша отдыхает с семьей, восстанавливает силы и утром встречает клиентов с реальной, а не вымученной улыбкой. А твой бизнес не теряет ни одного ночного лида и получает надежную интеграцию с AlfaCRM или Frontpad. Я освобождаю время сотрудников для человеческого тепла, а технологии берут на себя рутину."
+        };
+
+        let currentStep = 1;
+
+        function switchPitchStep(step) {
+            currentStep = step;
+            
+            // Update tabs state
+            const tabs = document.querySelectorAll('.pitch-tab');
+            tabs.forEach((tab, index) => {
+                if (index === (step - 1)) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+
+            // Update text content with a smooth transition
+            const textBox = document.getElementById('pitch-text');
+            textBox.style.opacity = 0;
+            textBox.style.transform = 'translateY(5px)';
+            
+            setTimeout(() => {
+                textBox.textContent = pitches[step];
+                textBox.style.opacity = 1;
+                textBox.style.transform = 'translateY(0)';
+            }, 200);
+
+            // Reset copy button status
+            const copyText = document.getElementById('copy-text');
+            const copyIcon = document.getElementById('copy-icon');
+            copyText.textContent = "Скопировать";
+            copyIcon.setAttribute('data-lucide', 'copy');
+            lucide.createIcons();
+        }
+
+        // Copy functionality
+        function copyPitchText() {
+            const textToCopy = pitches[currentStep];
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const copyText = document.getElementById('copy-text');
+                const copyIcon = document.getElementById('copy-icon');
+                copyText.textContent = "Скопировано!";
+                copyIcon.setAttribute('data-lucide', 'check');
+                lucide.createIcons();
+                
+                setTimeout(() => {
+                    copyText.textContent = "Скопировать";
+                    copyIcon.setAttribute('data-lucide', 'copy');
+                    lucide.createIcons();
+                }, 2000);
+            }).catch(err => {
+                console.error('Ошибка копирования: ', err);
+            });
+        }
+    </script>
+</body>
+</html>

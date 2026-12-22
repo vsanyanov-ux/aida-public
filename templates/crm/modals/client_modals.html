@@ -1,0 +1,225 @@
+    <!-- ==================================================================== -->
+    <!-- 360 CLIENT DOSSIER MODAL                                             -->
+    <!-- ==================================================================== -->
+    <div class="modal-overlay" id="clientCard360Modal">
+        <div class="modal" style="max-width: 860px; max-height: 90vh; display: flex; flex-direction: column;">
+            <div class="modal-header" style="border-bottom: none; padding-bottom: 0;">
+                <div class="card-360-header" style="width: 100%; margin-bottom: 0;">
+                    <div class="card-360-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="card-360-info" style="flex-grow: 1;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h2 id="c360_name" style="margin: 0;">ФИО Клиента</h2>
+                            <button class="btn-close" onclick="closeClientCard360Modal()">✕</button>
+                        </div>
+                        <div class="card-360-meta" style="margin-top: 0.35rem;">
+                            <span><i class="fas fa-phone-alt"></i> <code id="c360_phone">—</code></span>
+                            <span id="c360_birth_span"><i class="fas fa-birthday-cake"></i> <span id="c360_birth">—</span></span>
+                            <span><i class="fas fa-wallet"></i> Депозит: <strong id="c360_balance" style="color: var(--accent-green);">0 ₽</strong></span>
+                            <span><i class="fas fa-chart-pie"></i> LTV: <strong id="c360_ltv" style="color: var(--accent-pink);">0 ₽</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 360 Tabs Navigation -->
+            <div class="card-360-tabs-nav" style="padding: 0 1.5rem;">
+                <button class="card-360-tab-btn active" onclick="switchClientCardTab('profile', this)">
+                    <i class="fas fa-stethoscope"></i> Анамнез и Профиль кожи
+                </button>
+                <button class="card-360-tab-btn" onclick="switchClientCardTab('visits', this)">
+                    <i class="fas fa-calendar-check"></i> История визитов (<span id="c360_visits_count">0</span>)
+                </button>
+                <button class="card-360-tab-btn" onclick="switchClientCardTab('cosmetics', this)">
+                    <i class="fas fa-pump-soap"></i> Домашний уход (<span id="c360_cosmetics_count">0</span>)
+                </button>
+            </div>
+
+            <!-- 360 Tabs Content Body -->
+            <div style="padding: 0 1.5rem 1.5rem 1.5rem; overflow-y: auto; flex-grow: 1;">
+                <!-- TAB 1: PROFILE & ANAMNESIS -->
+                <div id="c360_tab_profile" class="card-360-tab-content active">
+                    <form id="c360ProfileForm" onsubmit="handleSaveClient360Profile(event)">
+                        <input type="hidden" id="c360_id">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem;">
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> ФИО Клиента</label>
+                                <input type="text" id="c360_input_name" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-phone"></i> Телефон</label>
+                                <input type="text" id="c360_input_phone" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label><i class="fas fa-heartbeat" style="color: var(--accent-pink);"></i> Профиль кожи / Запрос и состояние</label>
+                            <textarea id="c360_input_skin_profile" rows="2" placeholder="Например: Реактивная, склонность к розацеа, обезвоженная, расширенные поры в Т-зоне" style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.88rem; font-family: inherit; resize: vertical;"></textarea>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label><i class="fas fa-pump-soap" style="color: var(--accent-purple);"></i> Назначенный домашний уход (протокол мастера)</label>
+                            <textarea id="c360_input_home_care" rows="2" placeholder="Например: AIVA Balance Serum Azeloglicina 20% + Angiopharm Lamellar Cream + Bioderma Sensibio" style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.88rem; font-family: inherit; resize: vertical;"></textarea>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem;">
+                            <div class="form-group">
+                                <label><i class="fas fa-birthday-cake"></i> Дата рождения</label>
+                                <input type="text" id="c360_input_birth_date" placeholder="ДД.ММ.ГГГГ">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-wallet"></i> Депозит / Баланс (₽)</label>
+                                <input type="text" id="c360_input_balance">
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1.25rem;">
+                            <label><i class="fas fa-sticky-note"></i> Личные заметки мастера / Логистика</label>
+                            <textarea id="c360_input_notes" rows="2" placeholder="Особенности клиента, предпочтения по времени, аллергии..." style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.88rem; font-family: inherit; resize: vertical;"></textarea>
+                        </div>
+
+                        <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+                            <button type="button" class="btn-secondary" onclick="closeClientCard360Modal()">Отмена</button>
+                            <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Сохранить анкету</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- TAB 2: VISITS HISTORY -->
+                <div id="c360_tab_visits" class="card-360-tab-content">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <span style="font-size: 0.88rem; color: var(--text-muted);">Все записи и визиты в салон</span>
+                        <button class="btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.82rem;" onclick="openBookModalForClient()">
+                            <i class="fas fa-plus"></i> Записать на процедуру
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Дата и время</th>
+                                    <th>Процедура</th>
+                                    <th>Сумма</th>
+                                    <th>Статус</th>
+                                </tr>
+                            </thead>
+                            <tbody id="c360_visits_tbody">
+                                <tr><td colspan="4" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">Записей пока нет</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB 3: COSMETICS PURCHASES -->
+                <div id="c360_tab_cosmetics" class="card-360-tab-content">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <span style="font-size: 0.88rem; color: var(--text-muted);">Купленная косметика и контроль расхода баночек</span>
+                        <button class="btn-primary" style="background: linear-gradient(135deg, var(--accent-purple), #6366f1); padding: 0.4rem 0.8rem; font-size: 0.82rem;" onclick="openSellCosmeticModalForCurrentClient()">
+                            <i class="fas fa-plus"></i> Оформить покупку средства
+                        </button>
+                    </div>
+                    <div id="c360_cosmetics_list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================================================================== -->
+    <div class="modal-overlay" id="editClientModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Редактировать контакт</h2>
+                <button class="btn-close" onclick="closeEditClientModal()">✕</button>
+            </div>
+            <form id="editClientForm" onsubmit="saveClientEdit(event)">
+                <input type="hidden" id="ec_id">
+                <div class="form-group">
+                    <label>ФИО Клиента</label>
+                    <input type="text" id="ec_name" required placeholder="ФИО">
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" id="ec_phone" required placeholder="79991234567">
+                </div>
+                <div class="form-group">
+                    <label>Баланс / Депозит (руб)</label>
+                    <input type="text" id="ec_balance" placeholder="0.00">
+                </div>
+                <div style="display: flex; gap: 0.75rem; margin-top: 0.75rem;">
+                    <button type="submit" class="btn-primary" style="flex: 2; justify-content: center;">
+                        Сохранить изменения
+                    </button>
+                    <button type="button" class="btn-action cancel" style="flex: 1; justify-content: center; padding: 0.75rem;" onclick="deleteClientFromEditModal()">
+                        <i class="fas fa-trash-alt"></i> Удалить
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Client Modal -->
+    <div class="modal-overlay" id="addClientModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-plus" style="color: var(--accent-purple); margin-right: 0.5rem;"></i>Добавить клиента</h2>
+                <button class="btn-close" onclick="closeAddClientModal()">✕</button>
+            </div>
+            <form id="addClientForm" onsubmit="saveNewClient(event)">
+                <div class="form-group">
+                    <label>ФИО Клиента <span style="color: var(--accent-red);">*</span></label>
+                    <input type="text" id="ac_name" required placeholder="Например: Екатерина Иванова">
+                </div>
+                <div class="form-group">
+                    <label>Телефон <span style="color: var(--accent-red);">*</span></label>
+                    <input type="tel" id="ac_phone" required placeholder="79991234567 или +7 (999) 123-45-67">
+                </div>
+                <div class="form-group">
+                    <label>Депозит / Баланс (руб)</label>
+                    <input type="number" id="ac_balance" placeholder="0.00" step="0.01" value="0.00">
+                </div>
+                <div class="form-group">
+                    <label>Источник</label>
+                    <select id="ac_source" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.6rem 1rem; color: var(--text-main); outline: none;">
+                        <option value="direct">Прямое обращение / Рецепция</option>
+                        <option value="telegram">Telegram</option>
+                        <option value="whatsapp">WhatsApp</option>
+                        <option value="instagram">Instagram</option>
+                        <option value="recommendation">Рекомендация</option>
+                        <option value="other">Другое</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 0.75rem; margin-top: 1rem;">
+                    <button type="submit" class="btn-primary" id="ac_submit_btn" style="flex: 2; justify-content: center;">
+                        <i class="fas fa-check"></i> Сохранить
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="closeAddClientModal()" style="flex: 1; justify-content: center;">
+                        Отмена
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- WhatsApp QR Modal -->
+    <div class="modal-overlay" id="confirmDeleteClientModal">
+        <div class="modal" style="max-width: 400px; text-align: center;">
+            <div class="modal-header">
+                <h2>Удаление клиента</h2>
+                <button class="btn-close" onclick="closeConfirmDeleteClientModal()">✕</button>
+            </div>
+            <p id="confirmDeleteClientText" style="color: var(--text-muted); margin: 1rem 0 1.5rem 0; font-size: 1rem;">
+                Вы уверены, что хотите удалить клиента?
+            </p>
+            <div style="display: flex; gap: 0.75rem; justify-content: center;">
+                <button class="btn-primary" onclick="confirmDeleteClient()" style="background: var(--accent-red); box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3); flex: 1; justify-content: center;">
+                    Удалить
+                </button>
+                <button class="btn-action" onclick="closeConfirmDeleteClientModal()" style="flex: 1; justify-content: center; background: rgba(255, 255, 255, 0.05); color: var(--text-main); border: 1px solid var(--border-color);">
+                    Отмена
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Launch Campaign Modal -->

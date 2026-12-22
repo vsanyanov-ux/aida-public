@@ -1,0 +1,1780 @@
+:root {
+    /* Консоль разработчика (темная тема) - постоянные цвета */
+    --console-bg: #09090b;
+    --console-card: #121214;
+    --console-border: #2b2b32;
+    --console-text: #f5f5f7;
+    --console-muted: #8e8e93;
+    
+    --success-color: #4caf50;
+    --warning-color: #ff9800;
+    --info-color: #00bcd4;
+    --font-sans: 'Montserrat', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+}
+
+/* ==========================================================================
+   ЦВЕТОВЫЕ ТЕМЫ (СКОУПЫ)
+   ========================================================================== */
+
+/* Тема 1: Пиццерия (Теплые тона, оригинал) */
+body.theme-pizza {
+    --primary-color: #d32f2f;
+    --primary-hover: #b71c1c;
+    --accent-color: #61973f;
+    --bg-color: #f7f6f2;
+    --header-bg: rgba(249, 249, 249, 0.95);
+    --info-bar-bg: #eeeeee;
+    --card-bg: #ffffff;
+    --border-color: #e0e0e0;
+    --text-main: #333333;
+    --text-muted: #757575;
+    --chat-bg: #faf9f6;
+    --chat-header-bg: rgba(0, 0, 0, 0.02);
+    --chat-input-bg: #f7f6f2;
+    --assistant-msg-bg: #ffffff;
+    --assistant-msg-text: #333333;
+    --toast-bg: #61973f;
+    --font-header: 'Playfair Display', serif;
+}
+
+/* Тема 2: Кибершкола (Темный неон, киберпанк) */
+body.theme-cyberschool {
+    --primary-color: #7c4dff;
+    --primary-hover: #6200ea;
+    --accent-color: #00f0ff;
+    --bg-color: #08070f;
+    --header-bg: rgba(15, 14, 28, 0.9);
+    --info-bar-bg: #0f0d1a;
+    --card-bg: rgba(20, 18, 38, 0.75);
+    --border-color: rgba(124, 77, 255, 0.25);
+    --text-main: #f5f5f7;
+    --text-muted: #8c8ca3;
+    --chat-bg: #0c0b16;
+    --chat-header-bg: rgba(124, 77, 255, 0.15);
+    --chat-input-bg: #141226;
+    --assistant-msg-bg: #181630;
+    --assistant-msg-text: #f5f5f7;
+    --toast-bg: #7c4dff;
+    --font-header: 'Orbitron', sans-serif;
+}
+
+/* Тема 3: Агентство недвижимости (Премиальный синий & золото) */
+body.theme-realty {
+    --primary-color: #c5a880;
+    --primary-hover: #b3956d;
+    --accent-color: #1e3d59;
+    --bg-color: #f7f9fa;
+    --header-bg: rgba(255, 255, 255, 0.95);
+    --info-bar-bg: #e2e8f0;
+    --card-bg: #ffffff;
+    --border-color: #e2e8f0;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --chat-bg: #f8fafc;
+    --chat-header-bg: rgba(197, 168, 128, 0.08);
+    --chat-input-bg: #f1f5f9;
+    --assistant-msg-bg: #ffffff;
+    --assistant-msg-text: #1e293b;
+    --toast-bg: #1e3d59;
+    --font-header: 'Cinzel', 'Playfair Display', serif;
+}
+
+/* Тема 4: Салон красоты (Премиальная роза / золото) */
+body.theme-salon {
+    --primary-color: #e8a598;
+    --primary-hover: #d49083;
+    --accent-color: #d4a373;
+    --bg-color: #16151a;
+    --header-bg: rgba(30, 29, 36, 0.95);
+    --info-bar-bg: #111014;
+    --card-bg: #222127;
+    --border-color: rgba(232, 165, 152, 0.2);
+    --text-main: #f3e9e7;
+    --text-muted: #a09391;
+    --chat-bg: #18171d;
+    --chat-header-bg: rgba(232, 165, 152, 0.1);
+    --chat-input-bg: #222127;
+    --assistant-msg-bg: #2a292f;
+    --assistant-msg-text: #f3e9e7;
+    --toast-bg: #e8a598;
+    --font-header: 'Playfair Display', serif;
+}
+
+/* Тема 5: AI Ассистент (Корпоративный темный) */
+body.theme-assistant {
+    --primary-color: #3498db;
+    --primary-hover: #2980b9;
+    --accent-color: #1abc9c;
+    --bg-color: #0d1117;
+    --header-bg: rgba(13, 17, 23, 0.95);
+    --info-bar-bg: #090c10;
+    --card-bg: #161b22;
+    --border-color: rgba(52, 152, 219, 0.2);
+    --text-main: #c9d1d9;
+    --text-muted: #8b949e;
+    --chat-bg: #0d1117;
+    --chat-header-bg: rgba(52, 152, 219, 0.1);
+    --chat-input-bg: #161b22;
+    --assistant-msg-bg: #21262d;
+    --assistant-msg-text: #c9d1d9;
+    --toast-bg: #3498db;
+    --font-header: 'Montserrat', sans-serif;
+}
+
+/* ==========================================================================
+   ОБЩИЕ СТИЛИ
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--console-bg);
+    color: var(--text-main);
+    overflow: hidden;
+    height: 100vh;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.app-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    flex: 1;
+    height: calc(100vh - 60px);
+    width: 100%;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   ВЕРХНИЙ БАР ВЫБОРА ДЕМО-СТЕНДА
+   ========================================================================== */
+.demo-selector-bar {
+    background-color: #121214;
+    border-bottom: 1px solid var(--console-border);
+    padding: 0.5rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    z-index: 1000;
+}
+
+.selector-info {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--console-muted);
+    font-weight: 600;
+}
+
+.selector-info i {
+    color: var(--info-color);
+    font-size: 1.1rem;
+}
+
+.selector-tabs {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.business-tab {
+    background-color: #1c1c1f;
+    border: 1px solid var(--console-border);
+    color: var(--console-muted);
+    padding: 0.45rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.business-tab:hover {
+    background-color: #2b2b32;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.business-tab.active {
+    color: #ffffff !important;
+}
+
+/* Стилизация активной кнопки под текущий бренд */
+.theme-pizza .business-tab.active {
+    background-color: #d32f2f;
+    border-color: #d32f2f;
+    box-shadow: 0 0 12px rgba(211, 47, 47, 0.5);
+}
+
+.theme-cyberschool .business-tab.active {
+    background-color: #7c4dff;
+    border-color: #7c4dff;
+    box-shadow: 0 0 12px rgba(124, 77, 255, 0.6);
+}
+
+.theme-realty .business-tab.active {
+    background-color: #1e3d59;
+    border-color: #1e3d59;
+    box-shadow: 0 0 12px rgba(30, 61, 89, 0.5);
+}
+
+.theme-salon .business-tab.active {
+    background-color: #e8a598;
+    border-color: #e8a598;
+    box-shadow: 0 0 12px rgba(232, 165, 152, 0.5);
+}
+
+.theme-assistant .business-tab.active {
+    background-color: #3498db;
+    border-color: #3498db;
+    box-shadow: 0 0 12px rgba(52, 152, 219, 0.5);
+}
+
+/* ==========================================================================
+   ЛЕВАЯ ЧАСТЬ: Сайт Компании
+   ========================================================================== */
+.website-container {
+    flex: 7;
+    background-color: var(--bg-color);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    position: relative;
+    transition: background-color 0.5s ease;
+}
+
+/* Верхняя инфо-панель */
+.top-info-bar {
+    background-color: var(--info-bar-bg);
+    padding: 0.5rem 2.5rem;
+    display: flex;
+    gap: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.5s ease;
+}
+
+.info-item {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.5s ease;
+}
+
+.info-item i {
+    color: var(--primary-color);
+}
+
+/* Шапка сайта */
+.website-header {
+    background-color: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    transition: all 0.5s ease;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.header-logo-img {
+    height: 50px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Стилизация текстовых логотипов брендов */
+.header-logo-text-cyber {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: var(--text-main);
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.neon-cyan-text {
+    color: var(--accent-color);
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+.header-logo-text-realty {
+    font-family: 'Cinzel', 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.gold-text {
+    color: var(--primary-color);
+}
+
+.header-logo-text-luxury {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    line-height: 0.9;
+}
+
+.header-logo-text-luxury .sub-logo {
+    font-size: 0.55rem;
+    letter-spacing: 2px;
+    color: var(--accent-color);
+    text-transform: uppercase;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.25rem;
+}
+
+.nav-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.nav-links a.active, .nav-links a:hover {
+    color: var(--primary-color);
+    background-color: rgba(124, 77, 255, 0.05); /* Легкий оверлей */
+}
+
+/* Кнопка корзины */
+.cart-toggle-btn {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    padding: 0.65rem 1.25rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cart-toggle-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.cart-badge-count {
+    background-color: #ffffff;
+    color: var(--primary-color);
+    font-size: 0.7rem;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    transition: all 0.3s ease;
+}
+
+/* ==========================================================================
+   КОРЗИНА И СЛАЙД-О ВЕР ПАНЕЛЬ
+   ========================================================================== */
+.cart-panel {
+    position: absolute;
+    top: 104px; /* Сразу под хедером */
+    left: -400px;
+    width: 380px;
+    height: calc(100vh - 164px);
+    background-color: var(--card-bg);
+    border-right: 1px solid var(--border-color);
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.1);
+    z-index: 99;
+    display: flex;
+    flex-direction: column;
+    transition: left 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+.cart-panel.open {
+    left: 0;
+}
+
+.cart-panel-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-main);
+}
+
+.cart-panel-header h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.close-cart-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-cart-btn:hover {
+    color: var(--text-main);
+}
+
+.cart-items-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.empty-cart-msg {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin: auto;
+    line-height: 1.6;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.cart-item-info h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.cart-item-price {
+    font-size: 0.8rem;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.cart-item-qty {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.btn-qty {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background-color: var(--info-bar-bg);
+    color: var(--text-main);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    transition: all 0.2s;
+}
+
+.btn-qty:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border-color: var(--primary-color);
+}
+
+.cart-summary {
+    padding: 1.25rem 1.5rem;
+    background-color: var(--info-bar-bg);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.total-price-value {
+    color: var(--primary-color);
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+/* ==========================================================================
+   КАТАЛОГ (КАРТОЧКИ ТОВАРОВ И УСЛУГ)
+   ========================================================================== */
+.menu-section {
+    padding: 2.5rem 2.5rem;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.section-title h2 {
+    font-size: 2rem;
+    font-family: var(--font-header);
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+    transition: color 0.5s ease;
+}
+
+.section-title p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    transition: color 0.5s ease;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.pizza-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.5s ease;
+}
+
+.pizza-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.theme-cyberschool .pizza-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(124, 77, 255, 0.2);
+}
+
+.theme-salon .pizza-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(232, 165, 152, 0.15);
+}
+
+.theme-assistant .pizza-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(52, 152, 219, 0.15);
+}
+
+.pizza-card-img-holder {
+    height: 160px;
+    overflow: hidden;
+    position: relative;
+    background-color: var(--info-bar-bg);
+}
+
+.pizza-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.pizza-card:hover .pizza-img {
+    transform: scale(1.06);
+}
+
+/* Красивые градиенты-заглушки для курсов/клиники/салона */
+.img-fallback-gradient {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 3rem;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    background: linear-gradient(135deg, #1289a7 0%, #12cbc4 100%);
+}
+
+.pizza-info {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.pizza-sku {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+}
+
+.pizza-info h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    color: var(--text-main);
+    line-height: 1.3;
+}
+
+.pizza-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+    flex: 1;
+}
+
+.pizza-price-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.price-val {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.btn-add-cart {
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 0.45rem 0.9rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.2s ease;
+    font-family: var(--font-sans);
+}
+
+.btn-add-cart:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   БАЗОВЫЕ СТИЛИ КНОПОК
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 50px;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    outline: none;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.theme-cyberschool .btn-primary {
+    color: #08070f;
+    box-shadow: 0 4px 15px rgba(0, 240, 255, 0.35);
+}
+
+.theme-cyberschool .btn-primary:hover {
+    background-color: #00dfd8;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--console-text);
+    border: 1px solid var(--console-border);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.btn-checkout {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+    color: #ffffff !important;
+    font-size: 0.9rem;
+    padding: 0.9rem 1.25rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    animation: btnPulse 2s infinite;
+}
+
+.btn-checkout:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+@keyframes btnPulse {
+    0% { box-shadow: 0 0 0 0 rgba(124, 77, 255, 0.4); }
+    70% { box-shadow: 0 0 0 8px rgba(124, 77, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(124, 77, 255, 0); }
+}
+
+/* ==========================================================================
+   ПРАВАЯ ЧАСТЬ: AI Bridge Console (Панель разработчика)
+   ========================================================================== */
+.console-container {
+    flex: 3;
+    background-color: var(--console-bg);
+    border-left: 1px solid var(--console-border);
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    overflow-y: auto;
+    color: var(--console-text);
+}
+
+.console-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--console-border);
+}
+
+.console-header h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-indicator {
+    background-color: rgba(76, 175, 80, 0.15);
+    color: var(--success-color);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(76, 175, 80, 0.25);
+}
+
+.console-tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--console-border);
+    padding-bottom: 0.4rem;
+}
+
+.tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--console-muted);
+    padding: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    font-family: var(--font-sans);
+}
+
+.tab-btn:hover {
+    color: var(--console-text);
+    background-color: rgba(255,255,255,0.03);
+}
+
+.tab-btn.active {
+    color: #ff5722;
+    background-color: rgba(255, 87, 34, 0.08);
+}
+
+.orders-count-badge {
+    background-color: #ff5722;
+    color: #fff;
+    font-size: 0.65rem;
+    padding: 0.1rem 0.35rem;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.tab-content {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+}
+
+.tab-content.active {
+    display: flex;
+}
+
+.session-info {
+    background-color: var(--console-card);
+    border: 1px solid var(--console-border);
+    border-radius: 8px;
+    padding: 0.85rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    align-items: center;
+}
+
+.info-label {
+    color: var(--console-muted);
+}
+
+.info-value {
+    font-family: monospace;
+    font-weight: 600;
+}
+
+.status-badge {
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+}
+
+.status-badge.connected {
+    background-color: rgba(76, 175, 80, 0.12);
+    color: var(--success-color);
+}
+
+.status-badge.mock {
+    background-color: rgba(255, 152, 0, 0.12);
+    color: var(--warning-color);
+}
+
+.status-badge.error {
+    background-color: rgba(244, 67, 54, 0.12);
+    color: #f44336;
+}
+
+.console-section {
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 180px;
+}
+
+.console-section h3 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--console-muted);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.log-screen {
+    background-color: #000002;
+    border: 1px solid var(--console-border);
+    border-radius: 8px;
+    padding: 0.85rem;
+    font-family: monospace;
+    font-size: 0.75rem;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 200px;
+}
+
+.log-entry {
+    line-height: 1.4;
+    word-break: break-all;
+}
+
+.log-entry.system { color: var(--info-color); }
+.log-entry.user { color: var(--console-text); }
+.log-entry.assistant { color: #ffd54f; }
+.log-entry.crm { color: var(--success-color); }
+.log-entry.error { color: #e57373; }
+
+.json-viewer {
+    background-color: #000002;
+    border: 1px solid var(--console-border);
+    border-radius: 8px;
+    padding: 0.85rem;
+    font-family: monospace;
+    font-size: 0.75rem;
+    overflow-y: auto;
+    height: 200px;
+}
+
+.json-viewer pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+#json-output {
+    color: #81c784;
+}
+
+.console-actions {
+    margin-top: auto;
+    padding-top: 0.75rem;
+}
+
+.console-actions .btn {
+    width: 100%;
+}
+
+/* CRM Вкладка */
+.frontpad-header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.frontpad-header-actions h3 {
+    font-size: 0.85rem;
+    color: var(--console-text);
+    font-weight: 600;
+}
+
+.btn-clear-orders {
+    background: none;
+    border: none;
+    color: var(--console-muted);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.btn-clear-orders:hover {
+    color: #ff5252;
+}
+
+.orders-list-wrapper {
+    background-color: var(--console-card);
+    border: 1px solid var(--console-border);
+    border-radius: 8px;
+    overflow-x: auto;
+    flex: 1;
+    max-height: 450px;
+}
+
+.frontpad-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+    text-align: left;
+}
+
+.frontpad-table th {
+    background-color: rgba(0,0,0,0.15);
+    color: var(--console-muted);
+    padding: 0.65rem 0.85rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--console-border);
+}
+
+.frontpad-table td {
+    padding: 0.75rem 0.85rem;
+    border-bottom: 1px solid var(--console-border);
+    vertical-align: top;
+    line-height: 1.4;
+}
+
+.frontpad-table tr:hover {
+    background-color: rgba(255,255,255,0.01);
+}
+
+.empty-orders-row {
+    text-align: center;
+    color: var(--console-muted);
+    padding: 2.5rem 1rem !important;
+}
+
+.order-id-badge {
+    font-family: monospace;
+    font-weight: 700;
+    color: var(--info-color);
+}
+
+.order-client-name {
+    font-weight: 600;
+}
+
+.order-client-phone {
+    color: var(--console-muted);
+    font-family: monospace;
+}
+
+.order-items-list {
+    margin: 0;
+    padding-left: 1.1rem;
+}
+
+.order-status-badge {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: var(--success-color);
+    border: 1px solid rgba(76, 175, 80, 0.15);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    display: inline-block;
+}
+
+/* ==========================================================================
+   ПЛАВАЮЩИЙ ЧАТ-ВИДЖЕТ
+   ========================================================================== */
+.chat-widget {
+    position: fixed;
+    bottom: 2rem;
+    right: calc(30vw + 2rem);
+    z-index: 1000;
+}
+
+.chat-toggle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #ffffff;
+    font-size: 1.4rem;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.5s ease;
+    position: relative;
+}
+
+.chat-toggle:hover {
+    transform: scale(1.06);
+}
+
+.chat-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    background-color: var(--accent-color);
+    color: #08070f;
+    font-size: 0.6rem;
+    font-weight: 800;
+    padding: 0.1rem 0.35rem;
+    border-radius: 10px;
+    border: 2px solid var(--bg-color);
+    transition: all 0.5s ease;
+}
+
+.theme-pizza .chat-badge {
+    color: #fff;
+}
+
+.chat-box {
+    display: none;
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+    width: 360px;
+    height: 480px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    flex-direction: column;
+    overflow: hidden;
+    animation: slideUp 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
+    transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+
+.chat-box.open {
+    display: flex;
+}
+
+.chat-header {
+    background-color: var(--chat-header-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.85rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    position: relative;
+    transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+
+.chat-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(124, 77, 255, 0.1);
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    position: relative;
+    transition: all 0.5s ease;
+}
+
+.online-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--success-color);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    border: 2px solid var(--card-bg);
+}
+
+.chat-title-container h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-main);
+    transition: color 0.5s ease;
+}
+
+.chat-title-container p {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    transition: color 0.5s ease;
+}
+
+.chat-close {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.chat-close:hover {
+    color: var(--text-main);
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    background-color: var(--chat-bg);
+    transition: background-color 0.5s ease;
+}
+
+.message {
+    max-width: 80%;
+    display: flex;
+    flex-direction: column;
+}
+
+.message.assistant {
+    align-self: flex-start;
+}
+
+.message.user {
+    align-self: flex-end;
+}
+
+.message-content {
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.message.assistant .message-content {
+    background-color: var(--assistant-msg-bg);
+    color: var(--assistant-msg-text);
+    border: 1px solid var(--border-color);
+    border-bottom-left-radius: 2px;
+    transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease;
+}
+
+.message.user .message-content {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border-bottom-right-radius: 2px;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.message-time {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+    padding: 0 0.2rem;
+}
+
+.message.user .message-time {
+    text-align: right;
+}
+
+.chat-input-container {
+    padding: 0.85rem;
+    background-color: var(--card-bg);
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+    transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+
+.chat-input-container input {
+    flex: 1;
+    background-color: var(--chat-input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+    outline: none;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.chat-input-container input:focus {
+    border-color: var(--primary-color);
+}
+
+.chat-input-container button {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: var(--primary-color);
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.chat-input-container button:hover {
+    background-color: var(--primary-hover);
+}
+
+/* ==========================================================================
+   ВСПЛЫВАЮЩИЕ ИНФОРМАЦИОННЫЕ УВЕДОМЛЕНИЯ
+   ========================================================================== */
+.alert-toast {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background-color: var(--toast-bg);
+    color: #ffffff;
+    padding: 0.85rem 1.25rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    animation: slideUp 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
+    transition: background-color 0.5s ease;
+}
+
+.theme-cyberschool .alert-toast {
+    color: #08070f;
+    background-color: var(--accent-color);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+/* ==========================================================================
+   АНИМАЦИИ
+   ========================================================================== */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.loading-dots {
+    display: flex;
+    gap: 4px;
+    padding: 4px 8px;
+}
+.loading-dots span {
+    width: 6px;
+    height: 6px;
+    background-color: var(--text-muted);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+.loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+.loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1.0); }
+}
+
+/* ==========================================================================
+   АДАПТИВНОСТЬ
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .app-container {
+        flex-direction: column;
+    }
+    .website-container {
+        flex: 1;
+        height: 60vh;
+    }
+    .console-container {
+        flex: none;
+        height: 40vh;
+        border-left: none;
+        border-top: 1px solid var(--console-border);
+    }
+    .chat-widget {
+        right: 2rem;
+    }
+    .cart-panel {
+        top: 180px;
+        height: calc(60vh - 180px);
+    }
+}
+
+/* ==========================================================================
+   СТИЛИ РЕАКТИВАЦИИ БД
+   ========================================================================== */
+
+.reactivation-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.kpi-card {
+    background-color: var(--console-card);
+    border: 1px solid var(--console-border);
+    border-radius: 8px;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(124, 77, 255, 0.4);
+    box-shadow: 0 4px 12px rgba(124, 77, 255, 0.15);
+}
+
+.kpi-title {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--console-muted);
+    margin-bottom: 0.25rem;
+}
+
+.kpi-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--console-text);
+    font-family: 'Orbitron', monospace;
+    transition: color 0.3s;
+}
+
+.kpi-roi .kpi-value {
+    color: var(--success-color);
+}
+
+.kpi-sub {
+    font-size: 0.65rem;
+    color: var(--console-muted);
+    margin-top: 0.2rem;
+}
+
+/* Настройки кампании */
+.reactivation-controls {
+    background-color: var(--console-card);
+    border: 1px solid var(--console-border);
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.control-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.75rem;
+}
+
+.control-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.control-group label {
+    font-size: 0.75rem;
+    color: var(--console-muted);
+    font-weight: 500;
+}
+
+.reactivation-select {
+    background-color: #1c1c1f;
+    border: 1px solid var(--console-border);
+    color: var(--console-text);
+    padding: 0.5rem;
+    border-radius: 6px;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    outline: none;
+    cursor: pointer;
+}
+
+.reactivation-textarea {
+    background-color: #1c1c1f;
+    border: 1px solid var(--console-border);
+    color: var(--console-text);
+    padding: 0.5rem;
+    border-radius: 6px;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    outline: none;
+    resize: none;
+    height: 60px;
+}
+
+.btn-start-campaign {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+/* Таблица клиентов */
+.reactivation-table-wrapper {
+    background-color: var(--console-card);
+    border: 1px solid var(--console-border);
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.reactivation-table-wrapper h3 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--console-text);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.reactivation-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+    text-align: left;
+}
+
+.reactivation-table th {
+    color: var(--console-muted);
+    font-weight: 600;
+    padding: 0.4rem 0.5rem;
+    border-bottom: 1px solid var(--console-border);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+}
+
+.reactivation-table td {
+    padding: 0.5rem;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+    color: var(--console-text);
+}
+
+.reactivation-table tr:hover td {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.reactivation-table tr.row-reactivated td {
+    background-color: rgba(76, 175, 80, 0.06);
+}
+
+.reactivation-table tr.row-reactivated {
+    box-shadow: inset 0 0 10px rgba(76, 175, 80, 0.1);
+}
+
+.client-name {
+    color: #f5f5f7;
+    font-size: 0.8rem;
+}
+
+.client-balance {
+    font-family: monospace;
+    color: var(--console-muted);
+}
+
+/* Статусы */
+.status-sleeping {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--console-muted);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.status-dialog {
+    background-color: rgba(255, 152, 0, 0.15);
+    color: var(--warning-color);
+    border: 1px solid rgba(255, 152, 0, 0.3);
+    animation: pulse-dialog 1.5s infinite;
+}
+
+.status-reactivated {
+    background-color: rgba(76, 175, 80, 0.2);
+    color: var(--success-color);
+    border: 1px solid rgba(76, 175, 80, 0.4);
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.2);
+}
+
+@keyframes pulse-dialog {
+    0% { opacity: 0.7; }
+    50% { opacity: 1; }
+    100% { opacity: 0.7; }
+}
+
+/* Терминал рассылки */
+.reactivation-terminal-section {
+    background-color: #050508;
+    border: 1px solid #1a1a24;
+    border-radius: 8px;
+    padding: 0.75rem;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.terminal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--console-muted);
+    border-bottom: 1px solid #1a1a24;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 150px;
+}
+
+.progress-bar-bg {
+    background-color: #1a1a24;
+    height: 6px;
+    flex: 1;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    background: linear-gradient(90deg, #7c4dff 0%, #00f0ff 100%);
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.terminal-body {
+    height: 120px;
+    overflow-y: auto;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.terminal-row {
+    word-break: break-all;
+}
+
+.terminal-row.system { color: #8e8e93; }
+.terminal-row.ai-send { color: #c5a880; }
+.terminal-row.client-reply { color: #00bcd4; }
+.terminal-row.ai-reply { color: #b388ff; }
+.terminal-row.success { color: #4caf50; font-weight: bold; }
+.terminal-row.error { color: #f44336; }
+
+.term-time {
+    color: #444;
+    margin-right: 0.5rem;
+}
+
+.growth-flash {
+    color: #4caf50 !important;
+    text-shadow: 0 0 10px rgba(76, 175, 80, 0.8);
+    transform: scale(1.1);
+}
+
+/* RAG Источники в чат-сообщениях */
+.message-rag-sources {
+    margin-top: 0.5rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    padding-top: 0.4rem;
+    font-size: 0.7rem;
+}
+
+.rag-toggle {
+    color: var(--primary-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 600;
+    user-select: none;
+    opacity: 0.85;
+    transition: opacity 0.2s;
+}
+
+.rag-toggle:hover {
+    opacity: 1;
+}
+
+.rag-details {
+    margin-top: 0.4rem;
+    background-color: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    padding: 0.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.rag-chunk-source {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 0.3rem;
+}
+
+.rag-chunk-source:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.rag-chunk-file {
+    color: var(--console-muted);
+    font-weight: bold;
+}
+
+.rag-chunk-score {
+    color: var(--success-color);
+    font-family: monospace;
+}
+
+.rag-chunk-text {
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 0.15rem;
+    line-height: 1.3;
+}
+

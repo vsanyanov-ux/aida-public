@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "ru-RU"
+early_access: false
+
+reviews:
+  profile: "chill"
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  changed_files_summary: true
+  auto_approvals:
+    enabled: false
+  auto_review:
+    enabled: true
+    drafts: false
+    ignore_title_keywords:
+      - "WIP"
+  path_filters:
+    - "!docs & pics/**"
+    - "!media_29036565/**"
+    - "!artifacts/**"
+    - "!Digital Employees/**"
+    - "!**/node_modules/**"
+    - "!**/__pycache__/**"
+    - "!**/*.db"
+    - "!**/*.sqlite*"
+    - "!**/*.png"
+    - "!**/*.jpg"
+    - "!**/*.jpeg"
+    - "!**/*.pdf"
+    - "!Роскомнадзор*"
+    - "!LEGAL_OFFER_AND_PRIVACY_POLICY.md"
+    - "!B2B_PARTNER_AGREEMENT.md"
+  path_instructions:
+    - path: "core/pii_guard.py"
+      instructions: |
+        Критичный модуль соответствия 152-ФЗ РФ:
+        - Проверяй полноту и обратимость маскирования ПДн (ФИО, телефоны, адреса, медицинские данные) до отправки в сторонние LLM.
+        - Не допускай попадания открытых ПДн в логи, исключения и телеметрию.
+    - path: "services/**"
+      instructions: |
+        - Весь пользовательский ввод перед отправкой в LLM должен проходить через `PIIGuard.mask_pii()`.
+        - Запрещено удерживать транзакции SQLite открытыми во время сетевых запросов или обращений к LLM.
+        - Используй неблокирующий асинхронный I/O (`httpx.AsyncClient`), не блокируй event loop FastAPI.
+        - Проверяй строгую изоляцию тенантов и приоритет `sender_phone`/`chat_id` для защиты от коллизии тёзок.
+        - Избегай тихого проглатывания исключений (`except Exception: pass`) — ошибки должны логироваться.
+    - path: "api/**"
+      instructions: |
+        - Проверяй авторизацию, валидацию входных данных и строгую изоляцию тенантов (`BusinessTenant`).
+        - Не допускай блокирующих синхронных вызовов внутри `async def` эндпоинтов.
+        - Проверяй безопасность вебхуков и защиту от утечки секретов или ПДн в ответах и логах.
+    - path: "core/db/**"
+      instructions: |
+        - Проверяй строгую изоляцию запросов по тенанту и параметризацию SQL (защита от SQL-инъекций).
+        - Учитывай многопоточную работу SQLite (WAL, `busy_timeout=30000`) и корректное закрытие соединений/транзакций.
+    - path: "tests/**"
+      instructions: |
+        - Тестовые данные синтетические и не являются реальными ПДн.
+        - Проверяй, что тесты покрывают граничные случаи и не скрывают реальные сбои через чрезмерно широкий `except Exception`.
+
+chat:
+  auto_reply: true
+
+knowledge_base:
+  code_guidelines:
+    enabled: true

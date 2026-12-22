@@ -1,0 +1,403 @@
+    <!-- EVOLUTION ROADMAP MODAL: FROM INTERN TO AI CO-PILOT                   -->
+    <!-- ==================================================================== -->
+    <div class="modal-overlay" id="evolutionRoadmapModal" style="align-items: center; justify-content: center;" onclick="if(event.target === this) closeEvolutionRoadmapModal()">
+        <div class="modal" style="max-width: 960px; max-height: 90vh; overflow-y: auto; background: #0f172a; border: 1px solid rgba(139, 92, 246, 0.3); box-shadow: 0 20px 50px rgba(0,0,0,0.7); border-radius: 20px; padding: 1.75rem;">
+            <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 1rem; margin-bottom: 1.25rem;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 0.6rem;">
+                        <span style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white;">
+                            <i class="fas fa-route"></i>
+                        </span>
+                        <h2 style="font-size: 1.35rem; font-family: 'Outfit', sans-serif; margin: 0; color: #f8fafc;">
+                            Дорожная карта эволюции: От Стажёра до AI-Менеджера
+                        </h2>
+                    </div>
+                    <p style="font-size: 0.84rem; color: var(--text-muted); margin: 0.35rem 0 0 0;">
+                        Критерии взросления, вехи и шлюзы допуска (Quality Gates) для перехода на каждый уровень автономии
+                    </p>
+                </div>
+                <button class="btn-close" onclick="closeEvolutionRoadmapModal()" style="font-size: 1.4rem; color: var(--text-muted); background: transparent; border: none; cursor: pointer;">✕</button>
+            </div>
+
+            <!-- LIVE POSITION TRACKER -->
+            <div style="background: rgba(139, 92, 246, 0.08); border: 1px solid rgba(139, 92, 246, 0.25); border-radius: 14px; padding: 1rem 1.25rem; margin-bottom: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="width: 10px; height: 10px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 10px #fbbf24; display: inline-block;"></span>
+                        <span style="font-weight: 700; color: #f8fafc; font-size: 0.9rem;" id="roadmapLiveStageTitle">
+                            📍 Ваша текущая позиция: Этап 1 (Калибровка стажёра)
+                        </span>
+                    </div>
+                    <div style="font-size: 0.82rem; font-weight: 600; color: #fbbf24;" id="roadmapLiveProgressText">
+                        Накоплено: 63 из 500 эталонов (12.6%) • Handover: 16.5%
+                    </div>
+                </div>
+
+                <!-- Multi-segment Progress Bar -->
+                <div style="position: relative; height: 10px; background: rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden; margin-bottom: 0.5rem;">
+                    <div id="roadmapProgressBar" style="position: absolute; left: 0; top: 0; bottom: 0; width: 12.6%; background: linear-gradient(90deg, #f43f5e, #fbbf24, #10b981); border-radius: 10px; transition: width 0.5s ease;"></div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted);">
+                    <span>🐣 Этап 1 (0-15%)</span>
+                    <span>💼 Этап 2 (15-30%)</span>
+                    <span>🌟 Этап 3 (30-60%)</span>
+                    <span>👑 Этап 4 (100% • 500+ шт.)</span>
+                </div>
+            </div>
+
+            <!-- 4 STAGES GRID WITH MILESTONES -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                
+                <!-- STAGE 1 CARD -->
+                <div style="background: rgba(21, 28, 40, 0.75); border: 2px solid #fbbf24; border-radius: 16px; padding: 1.1rem; position: relative; box-shadow: 0 8px 24px rgba(251, 191, 36, 0.15);">
+                    <div style="position: absolute; top: -10px; right: 12px; background: #fbbf24; color: #0b0f17; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 8px; text-transform: uppercase;">
+                        ТЕКУЩИЙ ЭТАП
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem;">
+                        <span style="font-size: 1.4rem;">🐣</span>
+                        <div>
+                            <h4 style="font-size: 0.95rem; font-weight: 700; margin: 0; color: #fbbf24;">Этап 1: Стажёр</h4>
+                            <span style="font-size: 0.72rem; color: var(--text-muted);">Junior AI Admin</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.78rem; color: #cbd5e1; margin-bottom: 0.75rem; line-height: 1.4;">
+                        Обучение в закрытом контуре. Впитывает каталог, правила студии и стиль речи наставника.
+                    </p>
+                    <div style="font-size: 0.76rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 0.6rem; margin-bottom: 0.75rem;">
+                        <div style="font-weight: 600; color: #a78bfa; margin-bottom: 0.35rem;">🎯 Вехи этапа:</div>
+                        <div style="color: #10b981; margin-bottom: 3px;"><i class="fas fa-check-circle"></i> Оцифровка прайса и базы</div>
+                        <div style="color: #10b981; margin-bottom: 3px;"><i class="fas fa-check-circle"></i> Zero Hallucination (запрет лжи)</div>
+                        <div style="color: #10b981; margin-bottom: 3px;"><i class="fas fa-check-circle"></i> 18 стресс-тестов Татьяны (18/18 PASS)</div>
+                        <div style="color: #fbbf24; margin-bottom: 3px;"><i class="fas fa-spinner fa-spin"></i> Набрать 50–100 правок в ЛК</div>
+                    </div>
+                    <div style="background: rgba(251, 191, 36, 0.1); border-radius: 8px; padding: 6px 8px; font-size: 0.72rem; color: #fbbf24;">
+                        <strong>Шлюз ➔ 2:</strong> Safety = 1.0 + чеклист наставника пройден.
+                    </div>
+                </div>
+
+                <!-- STAGE 2 CARD -->
+                <div style="background: rgba(21, 28, 40, 0.75); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 1.1rem; position: relative;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem;">
+                        <span style="font-size: 1.4rem;">💼</span>
+                        <div>
+                            <h4 style="font-size: 0.95rem; font-weight: 700; margin: 0; color: #38bdf8;">Этап 2: Администратор</h4>
+                            <span style="font-size: 0.72rem; color: var(--text-muted);">Middle AI Admin</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.78rem; color: #cbd5e1; margin-bottom: 0.75rem; line-height: 1.4;">
+                        100% автономия в рутине. Запись 24/7, переносы и выдача косметики без отвлечения мастера.
+                    </p>
+                    <div style="font-size: 0.76rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 0.6rem; margin-bottom: 0.75rem;">
+                        <div style="font-weight: 600; color: #a78bfa; margin-bottom: 0.35rem;">🎯 Вехи этапа:</div>
+                        <div style="color: #94a3b8; margin-bottom: 3px;"><i class="far fa-circle"></i> Бета-тест на 10 постоянных</div>
+                        <div style="color: #94a3b8; margin-bottom: 3px;"><i class="far fa-circle"></i> Подключение WhatsApp & Insta</div>
+                        <div style="color: #94a3b8; margin-bottom: 3px;"><i class="far fa-circle"></i> Handover Rate &lt; 20%</div>
+                        <div style="color: #94a3b8;"><i class="far fa-circle"></i> Накопить 150+ эталонов</div>
+                    </div>
+                    <div style="background: rgba(56, 189, 248, 0.1); border-radius: 8px; padding: 6px 8px; font-size: 0.72rem; color: #38bdf8;">
+                        <strong>Шлюз ➔ 3:</strong> 10 клиентов без сбоев + Quality Gate &ge; 85%.
+                    </div>
+                </div>
+
+                <!-- STAGE 3 CARD -->
+                <div style="background: rgba(21, 28, 40, 0.75); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 1.1rem; position: relative;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem;">
+                        <span style="font-size: 1.4rem;">🌟</span>
+                        <div>
+                            <h4 style="font-size: 0.95rem; font-weight: 700; margin: 0; color: #a78bfa;">Этап 3: Консьерж</h4>
+                            <span style="font-size: 0.72rem; color: var(--text-muted);">Senior Relationship Mgr</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.78rem; color: #cbd5e1; margin-bottom: 0.75rem; line-height: 1.4;">
+                        Персонализация и рост LTV. Память о вкусах, 45-дневный цикл косметики и напоминания.
+                    </p>
+                    <div style="font-size: 0.76rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 0.6rem; margin-bottom: 0.75rem;">
+                        <div style="font-weight: 600; color: #a78bfa; margin-bottom: 0.35rem;">🎯 Вехи этапа:</div>
+                        <div style="color: #94a3b8; margin-bottom: 3px;"><i class="far fa-circle"></i> Циклы кремов (45 дней)</div>
+                        <div style="color: #94a3b8; margin-bottom: 3px;"><i class="far fa-circle"></i> Памятки до и после визита</div>
+                        <div style="color: #94a3b8; margin-bottom: 3px;"><i class="far fa-circle"></i> Handover Rate &lt; 10%</div>
+                        <div style="color: #94a3b8;"><i class="far fa-circle"></i> Накопить 300+ эталонов</div>
+                    </div>
+                    <div style="background: rgba(167, 139, 250, 0.1); border-radius: 8px; padding: 6px 8px; font-size: 0.72rem; color: #a78bfa;">
+                        <strong>Шлюз ➔ 4:</strong> Quality Gate &ge; 85% (столпы &ge; 80%) + 0 жалоб на навязчивость.
+                    </div>
+                </div>
+
+                <!-- STAGE 4 CARD -->
+                <div style="background: rgba(21, 28, 40, 0.75); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 16px; padding: 1.1rem; position: relative;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem;">
+                        <span style="font-size: 1.4rem;">👑</span>
+                        <div>
+                            <h4 style="font-size: 0.95rem; font-weight: 700; margin: 0; color: #10b981;">Этап 4: Управляющий</h4>
+                            <span style="font-size: 0.72rem; color: var(--text-muted);">AI Co-Pilot Partner</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.78rem; color: #cbd5e1; margin-bottom: 0.75rem; line-height: 1.4;">
+                        Управление выручкой кабинета. Автономная реактивация базы и закрытие окон расписания.
+                    </p>
+                    <div style="font-size: 0.76rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 0.6rem; margin-bottom: 0.75rem;">
+                        <div style="font-weight: 600; color: #10b981; margin-bottom: 0.35rem;">🎯 Финальные вехи:</div>
+                        <div style="color: #94a3b8; margin-bottom: 3px;"><i class="far fa-circle"></i> <b>500+ Золотых эталонов</b></div>
+                        <div style="color: #94a3b8; margin-bottom: 3px;"><i class="far fa-circle"></i> Сегментация базы (депозиты)</div>
+                        <div style="color: #94a3b8; margin-bottom: 3px;"><i class="far fa-circle"></i> Ликвидация дыр в календаре</div>
+                        <div style="color: #94a3b8;"><i class="far fa-circle"></i> Quality Gate &ge; 85% (Zero Risk, столпы &ge; 80%)</div>
+                    </div>
+                    <div style="background: rgba(16, 185, 129, 0.15); border-radius: 8px; padding: 6px 8px; font-size: 0.72rem; color: #10b981; font-weight: 600;">
+                        <strong>Результат:</strong> Полная автономия рассылок и рост прибыли!
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FOOTER WITH CLOSE BUTTON -->
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+                <span style="font-size: 0.78rem; color: var(--text-muted);">
+                    💡 Каждый лайк или правка в ЛК приближает стажёра к полной автономии.
+                </span>
+                <button type="button" class="btn-primary" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); padding: 0.6rem 1.5rem;" onclick="closeEvolutionRoadmapModal()">
+                    Понятно, продолжаем обучение!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- ONBOARDING MODAL: KIRA SMART INTERN & RSI FRAMEWORK                  -->
+    <!-- ==================================================================== -->
+    <div class="modal-overlay" id="onboardingModal" style="align-items: center; justify-content: center; display: none;" onclick="if(event.target === this) closeOnboardingModal()">
+        <div class="modal" style="max-width: 920px; max-height: 90vh; overflow-y: auto; background: #0b0f19; border: 1px solid rgba(167, 139, 250, 0.35); box-shadow: 0 25px 60px rgba(0,0,0,0.75); border-radius: 20px; padding: 1.75rem;">
+            
+            <!-- HEADER -->
+            <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 1rem; margin-bottom: 1.25rem;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 0.6rem;">
+                        <span style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #a78bfa, #6366f1); color: white;">
+                            <i class="fas fa-graduation-cap"></i>
+                        </span>
+                        <h2 style="font-size: 1.35rem; font-family: 'Outfit', sans-serif; margin: 0; color: #f8fafc;">
+                            Фреймворк запуска: Умный стажёр Кира (AIDA)
+                        </h2>
+                    </div>
+                    <p style="font-size: 0.84rem; color: var(--text-muted); margin: 0.35rem 0 0 0;">
+                        Методология безопасного внедрения ИИ-ассистента и памятка наставника
+                    </p>
+                </div>
+                <button class="btn-close" onclick="closeOnboardingModal()" style="font-size: 1.4rem; color: var(--text-muted); background: transparent; border: none; cursor: pointer;">✕</button>
+            </div>
+
+            <!-- IDENTITY & MENTOR MINDSET -->
+            <div style="background: rgba(167, 139, 250, 0.08); border: 1px solid rgba(167, 139, 250, 0.25); border-radius: 14px; padding: 1.1rem 1.35rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap;">
+                <img src="/static/kira_avatar.jpg" alt="Кира" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid #a78bfa; flex-shrink: 0;" onerror="this.src='/static/images/default_avatar.png'">
+                <div style="flex: 1; min-width: 260px;">
+                    <div style="font-weight: 700; color: #f8fafc; font-size: 0.95rem; margin-bottom: 0.25rem;">
+                        Роль мастера — мудрый и требовательный наставник
+                    </div>
+                    <div style="font-size: 0.82rem; color: #cbd5e1; line-height: 1.45;">
+                        Вместо сложного программирования нейросети вы принимаете на стажировку смышлёную сотрудницу. В отличие от человека, Кира запоминает каждую поправку с первого раза и навсегда.
+                    </div>
+                </div>
+                <a href="/onboarding" target="_blank" style="padding: 0.55rem 1.15rem; background: linear-gradient(135deg, #a78bfa, #6366f1); border-radius: 10px; color: white; text-decoration: none; font-size: 0.82rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; flex-shrink: 0; box-shadow: 0 4px 12px rgba(99,102,241,0.35);">
+                    <span>Полный гайд</span>
+                    <i class="fas fa-external-link-alt" style="font-size: 0.72rem;"></i>
+                </a>
+            </div>
+
+            <!-- VPN REQUIREMENT NOTICE -->
+            <div style="background: rgba(251, 191, 36, 0.08); border: 1px solid rgba(251, 191, 36, 0.28); border-radius: 12px; padding: 0.85rem 1.15rem; margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.85rem;">
+                <i class="fas fa-shield-alt" style="color: #fbbf24; font-size: 1.25rem; flex-shrink: 0;"></i>
+                <div style="font-size: 0.82rem; color: #fef3c7; line-height: 1.45;">
+                    <strong style="color: #fbbf24;">Обязательное условие для телефона:</strong> на смартфоне, который привязывается к платформе Аида (шлюз WhatsApp), обязательно должен быть активен <strong>платный VPN (например, Browsec)</strong>. Это исключает обрывы сессии и гарантирует бесперебойную доставку сообщений 24/7.
+                </div>
+            </div>
+
+            <!-- DUAL SIM & ESIM LIFEHACK NOTICE -->
+            <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 12px; padding: 0.85rem 1.15rem; margin-bottom: 1.35rem; display: flex; align-items: center; justify-content: space-between; gap: 0.85rem; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 0.85rem; flex: 1; min-width: 250px;">
+                    <i class="fas fa-sim-card" style="color: #38bdf8; font-size: 1.25rem; flex-shrink: 0;"></i>
+                    <div style="font-size: 0.82rem; color: #e0f2fe; line-height: 1.45;">
+                        <strong style="color: #38bdf8;">Один телефон для двух номеров:</strong> не покупайте второй смартфон! Рабочий номер подключается за 2 минуты через одну SMS на телефоне близкого или через eSIM.
+                    </div>
+                </div>
+                <a href="/onboarding#esim-guide" target="_blank" style="color: #38bdf8; font-size: 0.78rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.75rem; background: rgba(56, 189, 248, 0.12); border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.3); transition: all 0.2s ease;">
+                    <span>Экспресс-гайд</span>
+                    <i class="fas fa-arrow-right" style="font-size: 0.7rem;"></i>
+                </a>
+            </div>
+
+            <!-- 4 PHASES COMPACT GRID -->
+            <div style="margin-bottom: 1.5rem;">
+                <h4 style="font-size: 0.92rem; color: #a78bfa; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.75rem;">
+                    🗺️ 4 Этапа внедрения
+                </h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.85rem;">
+                    
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 0.9rem;">
+                        <div style="color: #38bdf8; font-weight: 700; font-size: 0.82rem; margin-bottom: 0.35rem;">
+                            1. Создание & Связь
+                        </div>
+                        <div style="font-size: 0.78rem; color: #cbd5e1; line-height: 1.4;">
+                            Оцифровка прайса, Critic-рантайм. На привязываемом к Аида телефоне обязателен платный VPN (Browsec).
+                        </div>
+                    </div>
+
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 0.9rem;">
+                        <div style="color: #fbbf24; font-weight: 700; font-size: 0.82rem; margin-bottom: 0.35rem;">
+                            2. Наставничество
+                        </div>
+                        <div style="font-size: 0.78rem; color: #cbd5e1; line-height: 1.4;">
+                            Мастер тестирует бота в закрытом чате, ставит 👍/👎 и правит ответы в ЛК в 1 клик.
+                        </div>
+                    </div>
+
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 0.9rem;">
+                        <div style="color: #34d399; font-weight: 700; font-size: 0.82rem; margin-bottom: 0.35rem;">
+                            3. Практика (10 гостей)
+                        </div>
+                        <div style="font-size: 0.78rem; color: #cbd5e1; line-height: 1.4;">
+                            Бета-тест на лояльных клиентах. Quality Gate ≥ 85% по 3 столпам + мягкий Handover.
+                        </div>
+                    </div>
+
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 0.9rem;">
+                        <div style="color: #c084fc; font-weight: 700; font-size: 0.82rem; margin-bottom: 0.35rem;">
+                            4. Большая жизнь
+                        </div>
+                        <div style="font-size: 0.78rem; color: #cbd5e1; line-height: 1.4;">
+                            Полная автономия 24/7, реактивация базы и ночной цикл самообучения RSI.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 GOLDEN RULES OF MENTOR -->
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 1.1rem; margin-bottom: 1.5rem;">
+                <h4 style="font-size: 0.92rem; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.75rem;">
+                    🛡️ Правила безопасного наставничества
+                </h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size: 0.8rem; color: #cbd5e1;">
+                    <div style="display: flex; gap: 0.5rem; align-items: flex-start;">
+                        <i class="fas fa-hammer" style="color: #fbbf24; margin-top: 2px;"></i>
+                        <div><strong>Не бояться ломать:</strong> Задавайте каверзные вопросы на этапе 2, чтобы стажёр был надёжен в бою.</div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; align-items: flex-start;">
+                        <i class="fas fa-bullseye" style="color: #38bdf8; margin-top: 2px;"></i>
+                        <div><strong>Принцип одной правки:</strong> Исправьте только неточный факт, RSI сам обновит инструкции.</div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; align-items: flex-start;">
+                        <i class="fas fa-phone" style="color: #34d399; margin-top: 2px;"></i>
+                        <div><strong>Право на звонок другу:</strong> При риске или жалобе Кира вежливо позовёт вас в Telegram.</div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; align-items: flex-start;">
+                        <i class="fas fa-history" style="color: #c084fc; margin-top: 2px;"></i>
+                        <div><strong>1-Click Rollback:</strong> Вся история версий сохраняется с гарантией отката в 1 клик.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1rem; flex-wrap: wrap; gap: 0.75rem;">
+                <a href="/onboarding" target="_blank" style="font-size: 0.82rem; color: #a78bfa; text-decoration: none; display: flex; align-items: center; gap: 0.4rem;">
+                    <i class="fas fa-book-reader"></i>
+                    <span>Открыть интерактивную страницу методологии (онбординг) ↗</span>
+                </a>
+                <button type="button" class="btn-primary" style="background: linear-gradient(135deg, #a78bfa, #6366f1); padding: 0.6rem 1.6rem; font-weight: 600;" onclick="closeOnboardingModal()">
+                    Всё понятно, обучать Киру!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quality Flywheel Few-Shot Modal -->
+    <div class="modal-overlay" id="qualityFewShotModal">
+        <div class="modal" style="max-width: 650px;">
+            <div class="modal-header">
+                <h2 id="fewShotModalTitle"><i class="fas fa-star" style="color: #fbbf24;"></i> Эталон ответа (Few-Shot)</h2>
+                <button class="btn-close" onclick="closeFewShotModal()">✕</button>
+            </div>
+            <form id="fewShotForm" onsubmit="handleSaveFewShot(event)">
+                <input type="hidden" id="fs_id" value="">
+                <input type="hidden" id="fs_feedback_id" value="">
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem;">
+                    <div class="form-group">
+                        <label>Бизнес / Проект</label>
+                        <select id="fs_business" style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.88rem;">
+                            <option value="gladkaya">Гладкая (Косметология)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Категория эталона</label>
+                        <select id="fs_category" style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.88rem;">
+                            <option value="procedure">Процедуры и пилинги</option>
+                            <option value="pricing">Прайс и стоимость</option>
+                            <option value="consultation">Подбор ухода / Консультация</option>
+                            <option value="booking">Запись и график</option>
+                            <option value="general">Общие вопросы</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Вопрос клиента (триггер)</label>
+                    <textarea id="fs_query" required rows="2" placeholder="Например: Какие пилинги можно делать летом?" style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.88rem; font-family: inherit; resize: vertical;"></textarea>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1.25rem;">
+                    <label>Идеальный ответ ассистента (образец для нейросети)</label>
+                    <textarea id="fs_response" required rows="4" placeholder="Введите эталонный ответ без неактуальных услуг..." style="width: 100%; padding: 0.65rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.88rem; font-family: inherit; resize: vertical;"></textarea>
+                    <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 0.3rem;">
+                        💡 При похожих вопросах клиентов этот эталон будет динамически подаваться в промпт модели для формирования идеального ответа.
+                    </span>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+                    <button type="button" class="btn-secondary" onclick="closeFewShotModal()">Отмена</button>
+                    <button type="submit" id="fs_save_btn" class="btn-primary" style="background: linear-gradient(135deg, #a78bfa, #7c3aed);">
+                        <i class="fas fa-save"></i> Сохранить в Few-Shot
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quality Flywheel: Session Full Chat History Modal -->
+    <div class="modal-overlay" id="sessionChatHistoryModal" style="align-items: center; justify-content: center;" onclick="if(event.target === this) closeSessionChatModal()">
+        <div class="modal" style="max-width: 680px; max-height: 85vh; display: flex; flex-direction: column; background: #0f172a; border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 18px; padding: 1.5rem; box-shadow: 0 20px 50px rgba(0,0,0,0.6);">
+            <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.75rem; margin-bottom: 1rem;">
+                <h2 id="sessionChatModalTitle" style="font-size: 1.15rem; margin: 0; display: flex; align-items: center; gap: 0.5rem; color: #f8fafc;">
+                    <i class="fas fa-comments" style="color: #38bdf8;"></i> Полная история переписки
+                </h2>
+                <button class="btn-close" onclick="closeSessionChatModal()">✕</button>
+            </div>
+            <div id="sessionChatMessagesContainer" style="flex-grow: 1; overflow-y: auto; padding: 0.75rem; background: rgba(0,0,0,0.25); border-radius: 12px; max-height: 55vh; min-height: 250px; display: flex; flex-direction: column; gap: 0.5rem;">
+                <!-- Messages populated dynamically -->
+            </div>
+            <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
+                <button type="button" class="btn-secondary" onclick="closeSessionChatModal()">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RSI Prompt Diff Modal -->
+    <div class="modal-overlay" id="rsiDiffModal" style="align-items: center; justify-content: center;" onclick="if(event.target === this) closeRsiDiffModal()">
+        <div class="modal" style="max-width: 820px; max-height: 85vh; display: flex; flex-direction: column; background: #0b0f19; border: 1px solid rgba(244, 63, 94, 0.35); box-shadow: 0 25px 60px rgba(0,0,0,0.75); border-radius: 20px; padding: 1.5rem;">
+            <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.75rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                <h2 id="rsiDiffModalTitle" style="font-size: 1.15rem; margin: 0; display: flex; align-items: center; gap: 0.5rem; color: #f8fafc;">
+                    <i class="fas fa-code-branch" style="color: #f43f5e;"></i> Diff изменений промпта
+                </h2>
+                <button class="btn-close" type="button" onclick="closeRsiDiffModal()">✕</button>
+            </div>
+            <div style="margin-bottom: 0.75rem; font-size: 0.82rem; color: var(--text-muted);" id="rsiDiffModalSubtitle">
+                <!-- Subtitle / Hypothesis info -->
+            </div>
+            <div style="flex-grow: 1; overflow-y: auto; background: rgba(0,0,0,0.4); border-radius: 12px; padding: 1rem; border: 1px solid rgba(255,255,255,0.06); max-height: 55vh;">
+                <pre id="rsiDiffModalContent" style="white-space: pre-wrap; word-break: break-word; font-family: 'SFMono-Regular', Consolas, Menlo, monospace; font-size: 0.82rem; color: #e2e8f0; margin: 0; line-height: 1.5;"></pre>
+            </div>
+            <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
+                <button type="button" class="btn-secondary" onclick="closeRsiDiffModal()">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Booking Modal -->

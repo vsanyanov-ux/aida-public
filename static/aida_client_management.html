@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>AIDA — Клиентская база частного косметолога на автопилоте ИИ | Управление клиентами косметологии</title>
+  <meta name="description" content="AIDA (AI Dynamic Administrator) — автономная платформа управления клиентской базой для частных косметологов: запись в Mini-CRM, реактивация спящей базы, 45-дневный цикл допродажи ухода, Safe-First протокол и 152-ФЗ РФ. Только косметология.">
+  <link rel="icon" type="image/svg+xml" href="/static/images/aida_logo_icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/static/css/tailwind.min.css">
+  <style>
+    :root { color-scheme: dark; }
+    body { background: #0b0f19; }
+    html { scroll-behavior: smooth; }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.6);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .glass-card:hover {
+      border-color: rgba(139, 92, 246, 0.35);
+      transition: border-color 0.3s ease;
+    }
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+    .brand-accent {
+      background: linear-gradient(135deg, #a78bfa 0%, #34d399 50%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+      .brand-accent { color: #a78bfa; }
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+    }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .float { animation: float 7s ease-in-out infinite; }
+    .badge-pulse::after {
+      content: "";
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 10px; height: 10px;
+      background: #10b981;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="text-slate-200 font-sans antialiased selection:bg-purple-500 selection:text-white overflow-x-hidden">
+
+  <div class="blob top-[-8%] left-[-8%] w-[800px] h-[800px] bg-purple-900/20"></div>
+  <div class="blob bottom-[-8%] right-[-12%] w-[900px] h-[700px] bg-emerald-900/12"></div>
+  <div class="blob top-[25%] right-[-6%] w-[600px] h-[600px] bg-pink-900/12"></div>
+
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-[#0b0f19]/85 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <img src="/static/images/aida_logo_icon.svg" alt="AIDA Logo" class="w-9 h-9 rounded-xl shadow-lg shadow-purple-500/30 group-hover:scale-110 transition-transform duration-300">
+        <div>
+          <div class="font-display font-extrabold text-xl tracking-tight text-white">AIDA</div>
+          <span class="text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20">Косметология</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#features" class="hover:text-purple-400 transition-colors">Возможности</a>
+        <a href="#how-it-works" class="hover:text-purple-400 transition-colors">Как это работает</a>
+        <a href="#test-drive" class="hover:text-purple-400 transition-colors">Тест-драйв</a>
+        <a href="#tariffs" class="hover:text-purple-400 transition-colors">Тарифы</a>
+        <a href="#case" class="hover:text-purple-400 transition-colors">Кейс «Гладкая»</a>
+        <a href="#safety" class="hover:text-purple-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-xs text-emerald-400"></i> <span>152-ФЗ / Safe-First</span></a>
+        <a href="#faq" class="hover:text-purple-400 transition-colors">Вопросы</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="/crm" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 transition-all"><i class="fa-solid fa-lock text-xs text-purple-400"></i> <span>Личный кабинет</span></a>
+      </div>
+      <button class="lg:hidden text-slate-300 hover:text-white" id="mobile-menu-btn" aria-label="Открыть меню">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+
+    <div class="lg:hidden border-t border-slate-800/80 bg-[#0b0f19]/95 backdrop-blur-md" id="mobile-menu" style="display: none;">
+      <div class="px-4 py-6 space-y-4 text-sm font-medium">
+        <a href="#features" class="mobile-nav-link block py-2 hover:text-purple-400 transition-colors">Возможности</a>
+        <a href="#how-it-works" class="mobile-nav-link block py-2 hover:text-purple-400 transition-colors">Как это работает</a>
+        <a href="#test-drive" class="mobile-nav-link block py-2 hover:text-purple-400 transition-colors">Тест-драйв</a>
+        <a href="#tariffs" class="mobile-nav-link block py-2 hover:text-purple-400 transition-colors">Тарифы</a>
+        <a href="#case" class="mobile-nav-link block py-2 hover:text-purple-400 transition-colors">Кейс «Гладкая»</a>
+        <a href="#safety" class="mobile-nav-link block py-2 hover:text-purple-400 transition-colors">152-ФЗ / Safe-First</a>
+        <a href="#faq" class="mobile-nav-link block py-2 hover:text-purple-400 transition-colors">Вопросы</a>
+        <a href="/crm" class="mobile-nav-link block py-2 hover:text-purple-400 transition-colors">Личный кабинет</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="hero" class="relative pt-14 pb-24 md:pt-24 md:pb-32 overflow-hidden z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold mb-7 backdrop-blur-md">
+          <i class="fa-solid fa-user-md"></i>
+          <span>Только для частных косметологов — без салонов красоты и онлайн-школ</span>
+        </div>
+        <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white max-w-5xl mx-auto leading-[1.08] mb-7">
+          Клиентская база косметолога <span class="brand-accent">на автопилоте ИИ</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed mb-10">
+          Виртуальный администратор <b class="text-white">Кира</b> ведёт запись клиентов, реактивирует спящую базу, напоминает о пополнении ухода и защищает здоровье гостей по протоколу Safe-First. Работает через официальный API мессенджера <b class="text-white">MAX</b> — без серых сессий и банов номеров.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+          <a href="#test-drive" class="w-full sm:w-auto px-8 py-4 rounded-xl text-base font-bold text-white btn-primary shadow-xl shadow-purple-600/30 hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-2">
+            <span>Запустить бесплатный тест-драйв</span> <i class="fa-solid fa-play text-xs"></i>
+          </a>
+          <a href="#case" class="w-full sm:w-auto px-8 py-4 rounded-xl text-base font-semibold text-slate-200 hover:text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 transition-all duration-300 flex items-center justify-center gap-2">
+            <i class="fa-solid fa-chart-line text-purple-400"></i> <span>Реальный кейс «Гладкая»</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-left">
+          <div class="glass-card p-5 rounded-2xl">
+            <div class="text-2xl font-display font-bold text-purple-400">+21 000 ₽</div>
+            <div class="text-xs text-slate-400 mt-1 leading-tight">Потенциал с одной сервисной рассылки по спящей базе (данные «ИП Гладкая»)</div>
+          </div>
+          <div class="glass-card p-5 rounded-2xl">
+            <div class="text-2xl font-display font-bold text-emerald-400">30.3 ч</div>
+            <div class="text-xs text-slate-400 mt-1 leading-tight">Сэкономлено времени мастера в месяц</div>
+          </div>
+          <div class="glass-card p-5 rounded-2xl">
+            <div class="text-2xl font-display font-bold text-pink-400">127</div>
+            <div class="text-xs text-slate-400 mt-1 leading-tight">Ночных сообщений (20:00–08:00) без участия мастера</div>
+          </div>
+          <div class="glass-card p-5 rounded-2xl">
+            <div class="text-2xl font-display font-bold text-blue-400">277</div>
+            <div class="text-xs text-slate-400 mt-1 leading-tight">Баночек ухода под контролем 45-дневного цикла</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="features" class="py-24 border-y border-slate-800/80 bg-slate-900/40 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs uppercase font-bold tracking-widest text-purple-400">Возможности клиентского управления</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2 mb-4">Всё, что нужно частному косметологу, — в одном кабинете</h2>
+        <p class="text-slate-400 text-base">От первого сообщения клиента до повторной продажи баночки крема через 45 дней — без ручной переписки мастера.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-card p-6 rounded-3xl flex flex-col h-full group">
+          <div class="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition-transform duration-300"><i class="fa-solid fa-users"></i></div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Единая клиентская база</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Карточки клиентов, история визитов, этапы воронки AIDA (Attention → Interest → Desire → Action) и примечания мастера в Mini-CRM.</p>
+        </div>
+        <div class="glass-card p-6 rounded-3xl flex flex-col h-full group">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition-transform duration-300"><i class="fa-solid fa-calendar-check"></i></div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Онлайн-запись и календарь слотов</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Автопроверка свободных окон, бронирование без бесконечной переписки «когда вам удобно?», напоминания за 24 часа — снижение процента неявок.</p>
+        </div>
+        <div class="glass-card p-6 rounded-3xl flex flex-col h-full group border-emerald-500/20">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition-transform duration-300"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Протокол «Safe-First»</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Медицинское скрининг противопоказаний (беременность, акне, ретиноиды, ожоги) перед пилингами и чистками. При риске — мгновенная передача диалога мастоту <span class="text-white font-mono text-xs">[TRANSFER_TO_HUMAN]</span>.</p>
+        </div>
+        <div class="glass-card p-6 rounded-3xl flex flex-col h-full group">
+          <div class="w-11 h-11 rounded-xl bg-pink-500/10 border border-pink-500/20 text-pink-400 flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition-transform duration-300"><i class="fa-solid fa-bottle-droplet"></i></div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Цикл ухода 45 дней</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Автонапоминание о пополнении крема или сыворотки ровно когда банка заканчивается — повторные продажи домашнего ухода (до 30–50% маржи мастера).</p>
+        </div>
+        <div class="glass-card p-6 rounded-3xl flex flex-col h-full group">
+          <div class="w-11 h-11 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition-transform duration-300"><i class="fa-solid fa-camera"></i></div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Vision — фото баночек</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Клиент присылает фото косметики — AIDA распознаёт бренд, линейку и сверяет с каталогом мастера для точной рекомендации докупки.</p>
+        </div>
+        <div class="glass-card p-6 rounded-3xl flex flex-col h-full group">
+          <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition-transform duration-300"><i class="fa-solid fa-microphone"></i></div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">STT — голосовые сообщения</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Голосовые клиентов преобразуются в текст и обрабатываются ИИ-администратором в контексте диалога.</p>
+        </div>
+        <div class="glass-card p-6 rounded-3xl flex flex-col h-full group">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition-transform duration-300"><i class="fa-solid fa-moon"></i></div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Ночной автоотклик 24/7</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Ответы и бронирование с 20:00 до 08:00, в выходные и праздники — ни один лид не теряется, пока мастер отдыхает или на процедуре.</p>
+        </div>
+        <div class="glass-card p-6 rounded-3xl flex flex-col h-full group border-purple-500/20">
+          <div class="w-11 h-11 rounded-xl bg-slate-700/60 border border-slate-600/40 text-slate-300 flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition-transform duration-300"><i class="fa-solid fa-user-shield"></i></div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">152-ФЗ РФ и PII Guard</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Маскирование персональных данных перед отправкой в LLM, изолированная база на каждого тенанта, серверы в юрисдикции РФ.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="how-it-works" class="py-24 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs uppercase font-bold tracking-widest text-purple-400">Внедрение за 1–2 часа</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2 mb-4">От подключения до первых записей — за неделю</h2>
+        <p class="text-slate-400 text-base">Никаких сложных интеграций. Загружаете прайс — и бот говорит с клиентами по вашим ценам и правилам.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-card p-8 rounded-3xl relative overflow-hidden">
+          <div class="absolute top-0 right-0 p-6 opacity-10 text-6xl font-black pointer-events-none">1</div>
+          <div class="w-10 h-10 rounded-lg bg-purple-600/20 border border-purple-500/40 text-purple-400 flex items-center justify-center text-sm font-bold mb-6">01</div>
+          <h3 class="font-display font-bold text-xl text-white mb-3">Загружаете прайс и базу</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Присылаете прайс-лист и список клиентов. За 1–2 часа собираем бота на ваших услугах, ценах и регламентах кабинета.</p>
+        </div>
+        <div class="glass-card p-8 rounded-3xl relative overflow-hidden border-emerald-500/20">
+          <div class="absolute top-0 right-0 p-6 opacity-10 text-6xl font-black pointer-events-none">2</div>
+          <div class="w-10 h-10 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-sm font-bold mb-6">02</div>
+          <h3 class="font-display font-bold text-xl text-white mb-3">Бесплатный тест-драйв 7 дней</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Сервисная рассылка по 30–50 спящим контактам. Фиксируем каждую запись и передаём её вам — если нет записей, вы ничего не платите.</p>
+        </div>
+        <div class="glass-card p-8 rounded-3xl relative overflow-hidden border-purple-500/20">
+          <div class="absolute top-0 right-0 p-6 opacity-10 text-6xl font-black pointer-events-none">3</div>
+          <div class="w-10 h-10 rounded-lg bg-purple-600/20 border border-purple-500/40 text-purple-400 flex items-center justify-center text-sm font-bold mb-6">03</div>
+          <h3 class="font-display font-bold text-xl text-white mb-3">Автопилот и подписка</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Кира ведёт входящие 24/7: записывает, напоминает за 24 часа, направляет на консультацию и напоминает о пополнении ухода через 45 дней.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="test-drive" class="py-24 border-t border-slate-800/80 bg-[#0a0c14] relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs uppercase font-bold tracking-widest text-emerald-400 mb-3 block badge-pulse" style="position: relative; display: inline-flex; align-items: center; gap: 8px; padding-left: 10px;">
+          <i class="fa-solid fa-circle-notch fa-spin text-[10px]"></i>
+          АКЦИЯ: бесплатный тест-драйв 7 дней
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2 mb-4">Попробуйте AIDA на своей клиентской базе</h2>
+        <p class="text-slate-400 max-w-xl mx-auto text-sm leading-relaxed">Запустим сервисную рассылку по 30–50 вашим спящим контактам. Если бот не принесёт новых записей — вы ничего не платите.</p>
+      </div>
+
+      <div class="max-w-2xl mx-auto glass-card p-8 sm:p-10 rounded-[2rem] border border-slate-700/60 shadow-2xl shadow-purple-950/20">
+        <form id="test-drive-form" class="space-y-5" onsubmit="event.preventDefault(); alert('Спасибо! Заявка на тест-драйв отправлена. Мы свяжемся с вами в Telegram/MAX в ближайшие 30 минут.'); this.reset();">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Имя</label>
+              <input type="text" name="name" placeholder="Анна" required class="w-full px-4 py-3 rounded-xl bg-slate-800/60 border border-slate-600/50 text-sm text-slate-200 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all outline-none placeholder-slate-500">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Telegram / MAX</label>
+              <input type="text" name="contact" placeholder="@ivanova_anna" required class="w-full px-4 py-3 rounded-xl bg-slate-800/60 border border-slate-600/50 text-sm text-slate-200 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all outline-none placeholder-slate-500">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Ваш прайс (услуги и цены)</label>
+            <textarea name="price" rows="3" placeholder="Глубокий пилинг — 4 500 ₽, Чистка лица — 3 500 ₽..." required class="w-full px-4 py-3 rounded-xl bg-slate-800/60 border border-slate-600/50 text-sm text-slate-200 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all outline-none placeholder-slate-500"></textarea>
+          </div>
+          <div class="flex items-center gap-3">
+            <input type="checkbox" name="agree" required class="w-5 h-5 rounded bg-slate-800 border border-slate-600 text-purple-500 focus:ring-purple-500 accent-purple-500">
+            <span class="text-xs text-slate-400 leading-relaxed">Я согласен на обработку персональных данных по 152-ФЗ РФ</span>
+          </div>
+          <button type="submit" class="w-full py-4 rounded-xl text-base font-bold text-white btn-primary shadow-lg shadow-purple-600/40 hover:shadow-purple-600/60 hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-2">
+            <span>Получить бесплатный тест-драйв</span> <i class="fa-solid fa-rocket text-sm"></i>
+          </button>
+        </form>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+        <div class="glass-card p-5 rounded-2xl">
+          <div class="text-xs font-bold text-purple-400 uppercase tracking-wider mb-1">Запуск</div>
+          <div class="text-2xl font-display font-bold text-white">1–2 ч</div>
+          <div class="text-xs text-slate-500 mt-1">онбординг на тарифе «Старт»</div>
+        </div>
+        <div class="glass-card p-5 rounded-2xl">
+          <div class="text-xs font-bold text-purple-400 uppercase tracking-wider mb-1">Контакты для теста</div>
+          <div class="text-2xl font-display font-bold text-white">30–50</div>
+          <div class="text-xs text-slate-500 mt-1">спящих клиентов из вашей базы</div>
+        </div>
+        <div class="glass-card p-5 rounded-2xl">
+          <div class="text-xs font-bold text-purple-400 uppercase tracking-wider mb-1">Риск</div>
+          <div class="text-2xl font-display font-bold text-emerald-400">0 ₽</div>
+          <div class="text-xs text-slate-500 mt-1">если не будет новых записей</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="case" class="py-24 border-t border-slate-800/80 bg-[#0a0c14] relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold mb-4 uppercase tracking-wider">
+          <i class="fa-solid fa-fire"></i> Реальные данные продакшена
+        </div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2 mb-4">Кейс «ИП Гладкая» / «Гладкая про косметику»</h2>
+        <p class="text-slate-400 max-w-2xl mx-auto text-sm leading-relaxed">Как частный косметолог автоматизировал реактивацию спящей базы, перестал терять ночные заявки и освободил более 30 часов личного времени с помощью ИИ-администратора Киры.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+        <div class="glass-card p-6 rounded-2xl border border-emerald-500/30 text-center">
+          <div class="text-3xl font-display font-bold text-emerald-400">+21 000 ₽</div>
+          <div class="text-xs text-slate-400 mt-1 leading-tight">Потенциал одной сервисной рассылки</div>
+        </div>
+        <div class="glass-card p-6 rounded-2xl border border-purple-500/30 text-center">
+          <div class="text-3xl font-display font-bold text-purple-400">910</div>
+          <div class="text-xs text-slate-400 mt-1 leading-tight">Сообщений бота вместо мастера</div>
+        </div>
+        <div class="glass-card p-6 rounded-2xl border border-pink-500/30 text-center">
+          <div class="text-3xl font-display font-bold text-pink-400">30.3 ч</div>
+          <div class="text-xs text-slate-400 mt-1 leading-tight">Сэкономлено личного времени</div>
+        </div>
+        <div class="glass-card p-6 rounded-2xl border border-blue-500/30 text-center">
+          <div class="text-3xl font-display font-bold text-blue-400">127</div>
+          <div class="text-xs text-slate-400 mt-1 leading-tight">Ночных обращений перехвачено</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <div class="glass-card p-7 rounded-3xl border border-rose-500/20">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-400 mb-4"><i class="fa-solid fa-circle-xmark"></i> До запуска AIDA</div>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li class="flex items-start gap-2.5"><span class="text-rose-400 mt-0.5">•</span><span><b>Спящая база</b> без системных касаний и напоминаний.</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-rose-400 mt-0.5">•</span><span><b>0 ₽ выручки</b> с базы в текущем цикле.</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-rose-400 mt-0.5">•</span><span>Ночные сообщения и подбор окон отнимают часы личного времени мастера.</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-rose-400 mt-0.5">•</span><span>Домашний уход не допродаётся — клиентки не помнят, когда банка кончается.</span></li>
+          </ul>
+        </div>
+        <div class="glass-card p-7 rounded-3xl border border-emerald-500/30 bg-emerald-900/20">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400 mb-4"><i class="fa-solid fa-circle-check"></i> После 5 дней работы Киры</div>
+          <ul class="space-y-3 text-sm text-slate-200">
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">✓</span><span><b>2 подтверждённые записи</b> сразу в кассу (7 000 ₽) + до +14 000 ₽ на дожиме тёплых лидов.</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">✓</span><span><b>910 сообщений</b> обработано ботом, 127 из них — ночью (20:00–08:00).</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">✓</span><span><b>30.3 ч</b> сэкономлено времени мастера в месяц.</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">✓</span><span><b>277 баночек ухода</b> под контролем 45-дневного цикла допродаж.</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">✓</span><span>Всего 2 отписки из 100+ — заботливый тон не раздражает базу.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="tariffs" class="py-24 border-t border-slate-800/80 bg-slate-900/40 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs uppercase font-bold tracking-widest text-purple-400">Сетка тарифов №1 — вход на рынок</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2 mb-4">Выбирайте ступень под ваш кабинет</h2>
+        <p class="text-slate-400 text-base">Первые 3–5 клиентов на льготных условиях. Сбор кейсов и отзывов. Затем переход на Сетку №2.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-card p-8 rounded-3xl flex flex-col border border-slate-700/60 group">
+          <div class="flex items-center gap-2 mb-6">
+            <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+            <span class="font-display font-bold text-lg text-white">Старт</span>
+            <span class="ml-auto text-xs font-bold tracking-widest uppercase text-slate-400">Быстрый вход</span>
+          </div>
+          <div class="mb-6"><div class="text-4xl font-display font-bold text-white">0 ₽</div><div class="text-xs text-slate-500">разовая настройка (спецусловие под кейс)</div></div>
+          <div class="mb-8"><div class="text-3xl font-display font-bold text-emerald-400">4 000–6 000 ₽</div><div class="text-xs text-slate-500">/месяц подписки</div></div>
+          <ul class="space-y-3 text-sm text-slate-300 flex-1 mb-8">
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-0.5"></i><span>Сервисные рассылки и реактивация спящей базы</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-0.5"></i><span>Напоминания о визите за 24 часа</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-0.5"></i><span>Подключение через официальный API MAX</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-times text-rose-500 mt-0.5"></i><span class="text-slate-500">Без ИИ-диалогов, без календаря записи, без интеграций</span></li>
+          </ul>
+          <a href="#test-drive" class="w-full px-5 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:text-white bg-slate-700/80 hover:bg-slate-700 border border-slate-600/60 transition-all text-center">Подключить «Старт»</a>
+        </div>
+        <div class="glass-card p-8 rounded-3xl flex flex-col border border-purple-500/40 bg-purple-900/10 group relative">
+          <div class="absolute top-4 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-purple-500 text-[10px] font-bold uppercase tracking-wider text-white border border-purple-300">Популярный</div>
+          <div class="flex items-center gap-2 mb-6">
+            <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+            <span class="font-display font-bold text-lg text-white">Стандарт</span>
+            <span class="ml-auto text-xs font-bold tracking-widest uppercase text-purple-400">Основной ИИ-админ</span>
+          </div>
+          <div class="mb-6"><div class="text-4xl font-display font-bold text-white">10 000–15 000 ₽</div><div class="text-xs text-slate-500">разовая настройка</div></div>
+          <div class="mb-8"><div class="text-3xl font-display font-bold text-emerald-400">6 000–8 000 ₽</div><div class="text-xs text-slate-500">/месяц подписки</div></div>
+          <ul class="space-y-3 text-sm text-slate-300 flex-1 mb-8">
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-0.5"></i><span>Текстовый ИИ-администратор в официальном API MAX</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-0.5"></i><span>Запись, отмена и перенос слотов в Mini-CRM</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-0.5"></i><span>Протокол Safe-First и соответствие 152-ФЗ</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-0.5"></i><span>Напоминания за 24 часа и снижение неявок</span></li>
+          </ul>
+          <a href="#test-drive" class="w-full px-5 py-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 shadow-lg shadow-purple-600/30 transition-all text-center">Подключить «Стандарт»</a>
+        </div>
+        <div class="glass-card p-8 rounded-3xl flex flex-col border border-pink-500/40 group">
+          <div class="flex items-center gap-2 mb-6">
+            <span class="w-2 h-2 rounded-full bg-pink-400"></span>
+            <span class="font-display font-bold text-lg text-white">Про</span>
+            <span class="ml-auto text-xs font-bold tracking-widest uppercase text-pink-400">Флагманский автопилот</span>
+          </div>
+          <div class="mb-6"><div class="text-4xl font-display font-bold text-white">15 000–20 000 ₽</div><div class="text-xs text-slate-500">разовая настройка</div></div>
+          <div class="mb-8"><div class="text-3xl font-display font-bold text-emerald-400">10 000–12 000 ₽</div><div class="text-xs text-slate-500">/месяц подписки</div></div>
+          <ul class="space-y-3 text-sm text-slate-300 flex-1 mb-8">
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-0.5"></i><span>Всё из «Стандарта» + Vision (фото косметики) и STT (голосовые)</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-0.5"></i><span>Автоматический 45-дневный цикл допродаж косметики</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-0.5"></i><span>Мультиканальность (MAX, Telegram, WhatsApp, Web)</span></li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-0.5"></i><span>Бизнес-аналитика и 4-уровневый самообучение RSI</span></li>
+          </ul>
+          <a href="#test-drive" class="w-full px-5 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:text-white bg-slate-700/80 hover:bg-slate-700 border border-slate-600/60 transition-all text-center">Подключить «Про»</a>
+        </div>
+      </div>
+
+      <div class="mt-12 text-center text-xs text-slate-500">
+        Цены указаны для первой когорты (Сетка №1). После набора 5 подтверждённых кейсов вступает сила Сетка №2. Точные суммы и порядок налогов (УСН 6%) уточняются в B2B оферте.
+      </div>
+    </div>
+  </section>
+  <section id="safety" class="py-24 border-t border-slate-800/80 bg-[#0a0c14] relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <span class="text-xs uppercase font-bold tracking-widest text-emerald-400 mb-3 block">Безопасность выше чека</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-6">Safe-First: здоровье клиента важнее сиюминутной выручки</h2>
+          <p class="text-slate-400 leading-relaxed mb-6">Системный промпт Киры заложен с бескомпромиссным приоритетом здоровья клиента: строгое скрининг медицинских противопоказаний перед травматичными процедурами (пилинги, чистки, аппаратные методики), запрет слепой продажи при воспалениях и нарушениях кожного барьера.</p>
+          <ul class="space-y-3 text-sm text-slate-300 mb-8">
+            <li class="flex items-start gap-3"><i class="fa-solid fa-shield-check text-emerald-400 mt-0.5"></i><div><b class="text-white">Проверка противопоказаний</b><div class="text-xs text-slate-500 mt-1">беременность, акне, ретиноиды, ожоги, повреждение кожи</div></div></li>
+            <li class="flex items-start gap-3"><i class="fa-solid fa-user-md text-blue-400 mt-0.5"></i><div><b class="text-white">Эскалация мастоту</b><div class="text-xs text-slate-500 mt-1">мгновенный перевод диалога через команду [TRANSFER_TO_HUMAN]</div></div></li>
+            <li class="flex items-start gap-3"><i class="fa-solid fa-lock text-purple-400 mt-0.5"></i><div><b class="text-white">152-ФЗ РФ и PII Guard</b><div class="text-xs text-slate-500 mt-1">маскирование ПДн (ФИО, телефоны, адреса) перед отправкой в LLM</div></div></li>
+            <li class="flex items-start gap-3"><i class="fa-solid fa-server text-emerald-400 mt-0.5"></i><div><b class="text-white">Суверенитет данных</b><div class="text-xs text-slate-500 mt-1">изолированная SQLite на каждого тенанта, серверы в РФ, канал отписки «СТОП» по 38-ФЗ</div></div></li>
+          </ul>
+          <a href="/b2b-offer" class="inline-flex items-center gap-2 text-sm font-semibold text-purple-400 hover:text-purple-300 transition-colors">B2B оферта подключения <i class="fa-solid fa-arrow-right text-xs"></i></a>
+        </div>
+        <div class="glass-card p-8 rounded-3xl border border-slate-700/80">
+          <div class="text-center mb-6">
+            <div class="w-16 h-16 rounded-full bg-purple-600/20 border border-purple-500/40 text-purple-400 flex items-center justify-center text-2xl mx-auto mb-3"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="font-display font-bold text-xl text-white">100 % соответствие</div>
+            <div class="text-xs text-slate-400 uppercase tracking-wider mt-1">Закон № 152-ФЗ «О персональных данных»</div>
+          </div>
+          <div class="space-y-4">
+            <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-800/40 border border-slate-700/50">
+              <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+              <div class="text-sm"><b class="text-white">Хранение в РФ</b><div class="text-xs text-slate-400 mt-1">все клиентские базы физически размещены на российских серверах (Москва / Санкт-Петербург)</div></div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-800/40 border border-slate-700/50">
+              <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+              <div class="text-sm"><b class="text-white">Изоляция тенантов</b><div class="text-xs text-slate-400 mt-1">каждый кабинет косметолога — своя база SQLite, разделение доступа по тенантам</div></div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-800/40 border border-slate-700/50">
+              <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+              <div class="text-sm"><b class="text-white">PII Data Guard</b><div class="text-xs text-slate-400 mt-1">автоматическое маскирование ФИО, телефонов и адресов перед любой отправкой в LLM</div></div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-800/40 border border-slate-700/50">
+              <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+              <div class="text-sm"><b class="text-white">Официальный канал</b><div class="text-xs text-slate-400 mt-1">MAX Messenger API — без серых веб-сессий, номер мастера в безопасности</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="faq" class="py-24 border-t border-slate-800/80 bg-slate-900/40 relative z-10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="text-xs uppercase font-bold tracking-widest text-purple-400">Часто спрашивают</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2 mb-4">Ответы на вопросы косметологов</h2>
+      </div>
+
+      <div class="space-y-3">
+        <details class="glass-card p-5 rounded-2xl border border-slate-700/60 group">
+          <summary class="list-none font-display font-bold text-white cursor-pointer flex items-center justify-between">
+            <span>Только ли для косметологов подходит AIDA?</span>
+            <i class="fa-solid fa-chevron-down text-slate-500 transition-transform duration-200 group-open:rotate-180"></i>
+          </summary>
+          <div class="mt-3 text-sm text-slate-400 leading-relaxed">Да. Платформа специализируется исключительно на частных косметологах и персональных кабинетах косметологии. Мы осознанно отказываем салонам широкого профиля и онлайн-школам, чтобы не размывать экспертизу ниши.</div>
+        </details>
+        <details class="glass-card p-5 rounded-2xl border border-slate-700/60 group">
+          <summary class="list-none font-display font-bold text-white cursor-pointer flex items-center justify-between">
+            <span>Нужен ли свой WhatsApp или какие-то сложные сессии?</span>
+            <i class="fa-solid fa-chevron-down text-slate-500 transition-transform duration-200 group-open:rotate-180"></i>
+          </summary>
+          <div class="mt-3 text-sm text-slate-400 leading-relaxed">Работаем через официальный API мессенджера MAX. Серые веб-сессии WhatsApp не используются — номер мастера в безопасности, нет рисков банов и падений сессий.</div>
+        </details>
+        <details class="glass-card p-5 rounded-2xl border border-slate-700/60 group">
+          <summary class="list-none font-display font-bold text-white cursor-pointer flex items-center justify-between">
+            <span>Сколько времени занимает запуск?</span>
+            <i class="fa-solid fa-chevron-down text-slate-500 transition-transform duration-200 group-open:rotate-180"></i>
+          </summary>
+          <div class="mt-3 text-sm text-slate-400 leading-relaxed">До 2 часов онбординга на тарифе «Старт». Вы присылаете прайс и базу клиентов — мы собираем бота на ваших услугах и ценах.</div>
+        </details>
+        <details class="glass-card p-5 rounded-2xl border border-slate-700/60 group">
+          <summary class="list-none font-display font-bold text-white cursor-pointer flex items-center justify-between">
+            <span>Что если у клиента есть противопоказания к процедуре?</span>
+            <i class="fa-solid fa-chevron-down text-slate-500 transition-transform duration-200 group-open:rotate-180"></i>
+          </summary>
+          <div class="mt-3 text-sm text-slate-400 leading-relaxed">Безопасность выше чека: при ожогах, беременности, акне, ретиноидах бот не продаёт процедуру и передаёт диалог мастоту по команде [TRANSFER_TO_HUMAN].</div>
+        </details>
+        <details class="glass-card p-5 rounded-2xl border border-slate-700/60 group">
+          <summary class="list-none font-display font-bold text-white cursor-pointer flex items-center justify-between">
+            <span>Куда хранятся данные клиентов?</span>
+            <i class="fa-solid fa-chevron-down text-slate-500 transition-transform duration-200 group-open:rotate-180"></i>
+          </summary>
+          <div class="mt-3 text-sm text-slate-400 leading-relaxed">Изолированная база SQLite на каждого тенанта на российском сервере (Москва / Санкт-Петербург). ПДн маскируются модулем PII Guard перед отправкой в LLM, действует канал отписки «СТОП» по 38-ФЗ.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+  <footer class="border-t border-slate-800/80 bg-[#090c14] py-10 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex items-center gap-3">
+        <img src="/static/images/aida_logo_icon.svg" alt="AIDA" class="w-8 h-8 rounded-xl">
+        <div>
+          <div class="font-display font-bold text-white">AIDA Platform</div>
+          <div class="text-[10px] text-slate-500 uppercase tracking-wider">AI Dynamic Administrator • Только косметология</div>
+        </div>
+      </div>
+      <nav class="flex flex-wrap gap-6 text-sm text-slate-400">
+        <a href="#features" class="hover:text-white transition-colors">Возможности</a>
+        <a href="#tariffs" class="hover:text-white transition-colors">Тарифы</a>
+        <a href="#safety" class="hover:text-white transition-colors">152-ФЗ и Safe-First</a>
+        <a href="/crm" class="hover:text-white transition-colors">Личный кабинет</a>
+        <a href="/b2b-offer" class="hover:text-white transition-colors">B2B оферта</a>
+      </nav>
+      <div class="text-xs text-slate-500 text-right">
+        <div class="text-white font-medium">Основатель проекта: Иван</div>
+        <div>Связь: Telegram • MAX</div>
+        <div>Серверы: Российская Федерация</div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-slate-800/40 text-[10px] text-slate-600 text-center">
+      AIDA Platform — автономная платформа клиентского сервиса для частных косметологов. Соответствие Федеральному закону № 152-ФЗ «О персональных данных». Защита ПДн — модуль PII Guard. © 2026.
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const links = menu.querySelectorAll('.mobile-nav-link');
+    btn.addEventListener('click', () => {
+      const open = menu.style.display === 'block';
+      menu.style.display = open ? 'none' : 'block';
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+    links.forEach(link => link.addEventListener('click', () => { menu.style.display = 'none'; }));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up, .glass-card').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

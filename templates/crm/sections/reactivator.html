@@ -1,0 +1,331 @@
+        <!-- ==================================================================== -->
+        <!-- SECTION 2: REACTIVATOR & CAMPAIGN MODULE                            -->
+        <!-- ==================================================================== -->
+        <div id="section-reactivator" class="view-section">
+            <!-- Reactivator Stats Row -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon yellow"><i class="fas fa-bed"></i></div>
+                    <div class="stat-info">
+                        <h3 id="react-stat-sleeping">0</h3>
+                        <p>Спящих клиентов</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue"><i class="fas fa-robot"></i></div>
+                    <div class="stat-info">
+                        <h3 id="react-stat-active">0</h3>
+                        <p>Диалогов с ИИ</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon pink"><i class="fas fa-pause-circle"></i></div>
+                    <div class="stat-info">
+                        <h3 id="react-stat-paused">0</h3>
+                        <p>На паузе ИИ (Ждут)</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fas fa-user-check"></i></div>
+                    <div class="stat-info">
+                        <h3 id="react-stat-reactivated">0</h3>
+                        <p>Записано / Выручка</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fas fa-chart-line"></i></div>
+                    <div class="stat-info">
+                        <h3 id="react-stat-roi">0 ₽</h3>
+                        <p>Прибыль рассылки</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paused AI Warning Alert Banner -->
+            <div id="paused-alert-banner" class="paused-alert-banner" style="display: none;" onclick="filterReactivationByStatus('paused')">
+                <span id="paused-alert-text">⚠️ Внимание: Есть клиенты на паузе, ожидающие вашего ответа!</span>
+                <button class="btn-secondary" style="padding: 0.35rem 0.8rem; font-size: 0.8rem;">Посмотреть</button>
+            </div>
+
+            <!-- Campaign Control Box -->
+            <div class="campaign-panel">
+                <div class="campaign-panel-header">
+                    <h2><i class="fas fa-paper-plane" style="color: var(--accent-purple-light);"></i> Пульт рассылки и реактивации</h2>
+                </div>
+
+                <div class="quick-prompts-row">
+                    <button class="quick-prompt-btn" onclick="setQuickPrompt('promo')">
+                        <i class="fas fa-tags"></i> Акция
+                    </button>
+                    <button class="quick-prompt-btn" onclick="setQuickPrompt('cream')">
+                        <i class="fas fa-pump-soap"></i> Напомнить о креме
+                    </button>
+                    <button class="quick-prompt-btn" onclick="setQuickPrompt('procedure')">
+                        <i class="fas fa-calendar-check"></i> Напомнить о процедуре
+                    </button>
+                    <button class="quick-prompt-btn" style="background: rgba(168, 85, 247, 0.15); border-color: rgba(168, 85, 247, 0.4); color: #d8b4fe;" onclick="composeWithAI()">
+                        <i class="fas fa-magic"></i> ✨ Улучшить с ИИ
+                    </button>
+                </div>
+
+                <!-- Skill & Stage 2 Selector -->
+                <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.75rem; padding: 0.55rem 0.75rem; background: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.25); border-radius: 10px; font-size: 0.82rem;">
+                    <div style="display: flex; align-items: center; gap: 0.45rem; flex: 1; min-width: 240px;">
+                        <span style="color: #d8b4fe; font-weight: 600; white-space: nowrap;"><i class="fas fa-bolt"></i> Навык ИИ:</span>
+                        <select id="campaign-skill-id" onchange="onCampaignSkillChange()" style="flex: 1; background: rgba(15, 23, 42, 0.7); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 6px; padding: 5px 8px; font-size: 0.82rem;">
+                            <option value="">Без навыка (обычная рассылка)</option>
+                            <option value="winback_reactivation">💌 Забота без акций (Care-First)</option>
+                            <option value="reactivation_choice">🎯 Навык 1: Выбор (массаж vs губы)</option>
+                            <option value="reactivation_checkin">💬 Навык 2: Чекин (1 / 2 / 3)</option>
+                        </select>
+                    </div>
+                    <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; user-select: none; color: #34d399; font-weight: 500;" title="Отправить только тем, кто НЕ ответил на Этап 1 (прошло >= 48ч)">
+                        <input type="checkbox" id="campaign-stage-2" onchange="onCampaignSkillChange()">
+                        <span>Этап 2: только молчунам (≥48ч)</span>
+                    </label>
+                </div>
+
+                <textarea id="campaign-prompt" class="campaign-prompt-textarea" placeholder="Введите или вставьте свой текст для рассылки (например: Привет, {имя}! Дарим скидку 20% на все услуги до конца недели...) или выберите шаблон выше..." oninput="updateDraftTipVisibility()"></textarea>
+
+                <!-- Variable helper chips & options -->
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; margin-bottom: 0.85rem; font-size: 0.8rem; color: var(--text-muted);">
+                    <div style="display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap;">
+                        <span>Вставить:</span>
+                        <button type="button" class="btn-chip-var" onclick="insertVariable('{имя}')" title="Имя клиента" style="background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-color); border-radius: 6px; padding: 2px 7px; font-size: 0.75rem; font-family: monospace; color: var(--accent-purple-light); cursor: pointer;">+ {имя}</button>
+                        <button type="button" class="btn-chip-var" onclick="insertVariable('{баланс}')" title="Баланс клиента" style="background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-color); border-radius: 6px; padding: 2px 7px; font-size: 0.75rem; font-family: monospace; color: var(--accent-purple-light); cursor: pointer;">+ {баланс}</button>
+                        <button type="button" class="btn-chip-var" onclick="insertVariable('{процедура}')" title="Прошлая процедура" style="background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-color); border-radius: 6px; padding: 2px 7px; font-size: 0.75rem; font-family: monospace; color: var(--accent-purple-light); cursor: pointer;">+ {процедура}</button>
+                        <button type="button" class="btn-chip-var" onclick="insertVariable('{крем}')" title="Рекомендованный крем" style="background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-color); border-radius: 6px; padding: 2px 7px; font-size: 0.75rem; font-family: monospace; color: var(--accent-purple-light); cursor: pointer;">+ {крем}</button>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap;">
+                        <label style="display: flex; align-items: center; gap: 0.35rem; cursor: pointer; user-select: none;">
+                            <input type="checkbox" id="broadcast-opt-name" checked onchange="onBroadcastOptionChange()">
+                            <span>По имени ({имя})</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.35rem; cursor: pointer; user-select: none;">
+                            <input type="checkbox" id="broadcast-opt-footer" checked onchange="onBroadcastOptionChange()">
+                            <span>Подпись и контакты (СТОП)</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.35rem; cursor: pointer; user-select: none;" title="Отправить текст строго слово в слово без добавления приветствия и подписи">
+                            <input type="checkbox" id="broadcast-opt-raw" onchange="toggleRawMode(this.checked)">
+                            <span style="color: #fbbf24;">100% свой текст (raw)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="campaign-controls-row">
+                    <div class="campaign-inputs-group">
+                        <div class="campaign-input-item">
+                            <label>Пауза (сек):</label>
+                            <input type="number" id="campaign-delay" value="45" step="1.0" min="45" onchange="if (parseFloat(this.value) < 45 || isNaN(parseFloat(this.value))) this.value = 45;" onblur="if (parseFloat(this.value) < 45 || isNaN(parseFloat(this.value))) this.value = 45;">
+                        </div>
+                        <div class="campaign-input-item">
+                            <label>За раз (0 = макс):</label>
+                            <input type="number" id="campaign-limit" value="15" min="0">
+                        </div>
+                        <span id="campaign-daily-quota-badge" class="badge-chip" style="font-size: 0.78rem; padding: 0.35rem 0.65rem; border-radius: 8px; background: rgba(16, 185, 129, 0.12); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.28); white-space: nowrap; align-self: center;" title="Суточный антибан-лимит исходящих рассылок">Сегодня: —</span>
+                    </div>
+
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+                        <button class="btn-primary" id="btn-launch-campaign" onclick="launchCampaign()">
+                            <i class="fas fa-paper-plane"></i> Запустить рассылку <span id="launchBtnCountBadge" style="display: none; margin-left: 6px; background: rgba(255,255,255,0.25); padding: 2px 7px; border-radius: 10px; font-size: 0.8em; font-weight: 700;">0</span>
+                        </button>
+                        <button class="btn-secondary" onclick="startCampaign()">
+                            <i class="fas fa-edit"></i> Сгенерировать черновики
+                        </button>
+                        <button class="btn-secondary" onclick="exportMessages()">
+                            <i class="fas fa-download"></i> Экспорт JSON
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Terminal Console -->
+                <div id="terminal-section" class="terminal-container">
+                    <div class="terminal-header">
+                        <span><i class="fas fa-terminal"></i> Лог выполнения рассылки</span>
+                        <span style="font-size: 0.75rem; color: #4ade80;">● ONLINE</span>
+                    </div>
+                    <div id="terminal-body" class="terminal-body">
+                        <div class="terminal-row system">> Готов к запуску рассылки...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reactivator 2-Column Split Workspace -->
+            <div class="reactivator-workspace">
+                <!-- Left Column: Filterable Clients List -->
+                <div class="reactivator-clients-card">
+                    <!-- Live Pilot Cockpit: Tenant & Digital Employees Filter -->
+                    <div class="cockpit-pilot-card" style="margin-bottom: 0.85rem; padding: 0.65rem 0.85rem; background: linear-gradient(135deg, rgba(30, 27, 75, 0.4), rgba(15, 23, 42, 0.5)); border: 1px solid rgba(139, 92, 246, 0.25); border-radius: 10px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span style="font-size: 0.8rem; font-weight: 700; color: #c4b5fd; display: flex; align-items: center; gap: 6px;">
+                                <i class="fas fa-satellite-dish" style="color: #a78bfa;"></i> Live Pilot Cockpit
+                            </span>
+                            <span id="cockpit-pilot-badge" style="font-size: 0.7rem; color: #94a3b8; background: rgba(255,255,255,0.06); padding: 2px 7px; border-radius: 12px;">3 сотрудника</span>
+                        </div>
+                        <!-- Tenant Selector Buttons -->
+                        <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.45rem;">
+                            <span style="font-size: 0.72rem; color: var(--text-muted);">Кабинет:</span>
+                            <button type="button" class="btn-action active-pilot-tenant" id="pilot-t-all" onclick="selectCockpitTenant('all')" style="padding: 2px 7px; font-size: 0.72rem; border-radius: 6px; background: rgba(139, 92, 246, 0.35); border-color: #a78bfa; box-shadow: 0 0 10px rgba(139, 92, 246, 0.4); font-weight: 700;" title="Все кабинеты (Татьяна и Александра)">🌐 Все</button>
+                            <button type="button" class="btn-action" id="pilot-t-gladkaya" onclick="selectCockpitTenant('gladkaya')" style="padding: 2px 7px; font-size: 0.72rem; border-radius: 6px; border-color: rgba(16, 185, 129, 0.4); color: #34d399;" title="Татьяна Гладкая • Тариф 360°">🟢 Татьяна</button>
+                            <button type="button" class="btn-action" id="pilot-t-test" onclick="selectCockpitTenant('test')" style="padding: 2px 7px; font-size: 0.72rem; border-radius: 6px; border-color: rgba(168, 85, 247, 0.4); color: #c084fc;" title="Александра • Тариф Реактивация">🟣 Александра</button>
+                        </div>
+                        <!-- Employee Role Quick Filter -->
+                        <div style="display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap;">
+                            <span style="font-size: 0.72rem; color: var(--text-muted);">Роль:</span>
+                            <button type="button" class="btn-action" id="pilot-role-receptionist" onclick="filterByEmployeeRole('receptionist')" style="padding: 2px 6px; font-size: 0.7rem; border-radius: 5px; background: rgba(16, 185, 129, 0.12); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3);" title="Холодный поток с рекламы (MaxBot)">🛎️ Ресепшионист</button>
+                            <button type="button" class="btn-action" id="pilot-role-manager" onclick="filterByEmployeeRole('manager')" style="padding: 2px 6px; font-size: 0.7rem; border-radius: 5px; background: rgba(59, 130, 246, 0.12); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3);" title="База клиентов в личном MAX/WA">💼 Менеджер</button>
+                            <button type="button" class="btn-action" id="pilot-role-attention" onclick="filterByCockpitAttention()" style="padding: 2px 6px; font-size: 0.7rem; border-radius: 5px; background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4);" title="Эскалация Handover / Требует внимания">🔴 SOS</button>
+                        </div>
+                    </div>
+
+                    <div class="controls-panel" style="margin-bottom: 0.75rem;">
+                        <div class="sub-tabs" style="flex-wrap: wrap;">
+                            <button id="chip-all" class="sub-tab active" onclick="filterReactivationByStatus('all')">Все</button>
+                            <button id="chip-sleeping" class="sub-tab" onclick="filterReactivationByStatus('sleeping')">Спят</button>
+                            <button id="chip-active" class="sub-tab" onclick="filterReactivationByStatus('active')">ИИ</button>
+                            <button id="chip-paused" class="sub-tab" onclick="filterReactivationByStatus('paused')">Пауза</button>
+                            <button id="chip-reactivated" class="sub-tab" onclick="filterReactivationByStatus('reactivated')">Записаны</button>
+                        </div>
+                    </div>
+
+                    <div class="search-box" style="width: 100%; margin-bottom: 0.55rem;">
+                        <span class="search-icon"><i class="fas fa-search"></i></span>
+                        <input type="text" id="reactSearchInput" placeholder="Поиск по имени, телефону или тегу (волна1)..." oninput="applyReactivationFilters()">
+                    </div>
+
+                    <div class="wave-filter-row" style="display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; margin-bottom: 0.65rem;">
+                        <span style="font-size: 0.72rem; color: var(--text-muted);">Волна:</span>
+                        <button type="button" class="btn-action wave-filter-chip" data-wave="" onclick="setReactWaveFilter('')" style="padding: 2px 7px; font-size: 0.72rem; border-radius: 6px;">Все</button>
+                        <button type="button" class="btn-action wave-filter-chip" data-wave="волна1" onclick="setReactWaveFilter('волна1')" style="padding: 2px 7px; font-size: 0.72rem; border-radius: 6px; border-color: rgba(234, 179, 8, 0.4); color: #facc15;">🥇 Волна 1</button>
+                        <button type="button" class="btn-action wave-filter-chip" data-wave="волна2" onclick="setReactWaveFilter('волна2')" style="padding: 2px 7px; font-size: 0.72rem; border-radius: 6px; border-color: rgba(148, 163, 184, 0.4); color: #cbd5e1;">🥈 Волна 2</button>
+                        <button type="button" class="btn-action wave-filter-chip" data-wave="карантин" onclick="setReactWaveFilter('карантин')" style="padding: 2px 7px; font-size: 0.72rem; border-radius: 6px; border-color: rgba(56, 189, 248, 0.4); color: #7dd3fc;">🧊 Карантин</button>
+                    </div>
+
+                    <!-- Fast Selection Toolbar -->
+                    <div class="react-selection-toolbar" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; padding: 0.5rem 0.75rem; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); border-radius: 8px; font-size: 0.85rem; flex-wrap: wrap; gap: 0.5rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <span style="color: var(--text-muted);">Выбрано:</span>
+                            <span id="reactSelectedCountBadge" class="badge-chip badge-sleeping" style="font-weight: 700; font-size: 0.8rem;">0</span>
+                            <span style="color: var(--text-muted); font-size: 0.8rem;">из <span id="reactTotalCountSpan">0</span></span>
+                        </div>
+                        <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+                            <button type="button" class="btn-action" style="padding: 0.25rem 0.55rem; font-size: 0.75rem;" onclick="selectAllFilteredReactClients()" title="Выбрать все отфильтрованные контакты">
+                                <i class="fas fa-check-double"></i> Все
+                            </button>
+                            <button type="button" class="btn-action" style="padding: 0.25rem 0.55rem; font-size: 0.75rem;" onclick="selectTopNReactClients(5)" title="Выбрать первые 5 контактов">
+                                +5
+                            </button>
+                            <button type="button" class="btn-action" style="padding: 0.25rem 0.55rem; font-size: 0.75rem;" onclick="selectTopNReactClients(15)" title="Выбрать первые 15 контактов">
+                                +15
+                            </button>
+                            <button type="button" class="btn-action" style="padding: 0.25rem 0.55rem; font-size: 0.75rem; background: rgba(239, 68, 68, 0.1); color: #f87171; border-color: rgba(239, 68, 68, 0.3);" onclick="clearReactSelection()" title="Снять выделение со всех контактов">
+                                <i class="fas fa-times"></i> Сброс
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive" style="max-height: 480px; overflow-y: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width: 40px; text-align: center;">
+                                        <input type="checkbox" id="reactSelectAllCheckbox" class="react-client-cb" onchange="toggleSelectAllReactClients(this.checked)" title="Выбрать все">
+                                    </th>
+                                    <th>Имя</th>
+                                    <th>Телефон</th>
+                                    <th>Депозит</th>
+                                    <th>Статус</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reactClientsTbody">
+                                <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">Загрузка...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Chat & Dialogue Panel -->
+                <div class="chat-panel">
+                    <div id="chat-placeholder" class="chat-placeholder">
+                        <i class="far fa-comments fa-3x" style="color: var(--accent-purple-light);"></i>
+                        <p>Выберите клиента из списка слева, чтобы открыть историю диалога в WhatsApp</p>
+                    </div>
+
+                    <div id="chat-active-container" style="display: none; height: 100%; flex-direction: column;">
+                        <!-- Chat Header -->
+                        <div class="chat-header">
+                            <div class="chat-client-info">
+                                <h3 id="chat-client-name">Клиент</h3>
+                                <p id="chat-client-phone">+79990000000</p>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                                <div class="status-dropdown-wrapper" style="position: relative; display: inline-flex;">
+                                    <span id="chat-ai-status-badge" class="ai-status-indicator ai-status-on" style="cursor: pointer;" onclick="toggleStatusMenu(event)" title="Нажмите для ручной смены статуса">
+                                        ИИ активен <i class="fas fa-caret-down" style="font-size: 0.7rem; margin-left: 3px;"></i>
+                                    </span>
+                                    <div id="chat-status-menu" class="chat-status-menu" style="display: none; position: absolute; top: calc(100% + 6px); right: 0; background: #1e1b2e; border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); z-index: 100; min-width: 200px; padding: 6px 0;">
+                                        <div style="padding: 4px 12px 6px; font-size: 0.72rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Статус клиента</div>
+                                        <a href="javascript:void(0)" onclick="setManualStatus('active')" style="display: flex; align-items: center; gap: 8px; padding: 7px 14px; font-size: 0.82rem; color: var(--text-color); text-decoration: none;"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent-green);"></span> ИИ Активен</a>
+                                        <a href="javascript:void(0)" onclick="setManualStatus('paused')" style="display: flex; align-items: center; gap: 8px; padding: 7px 14px; font-size: 0.82rem; color: var(--text-color); text-decoration: none;"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent-red);"></span> Пауза ИИ (Ручной)</a>
+                                        <a href="javascript:void(0)" onclick="setManualStatus('reactivated')" style="display: flex; align-items: center; gap: 8px; padding: 7px 14px; font-size: 0.82rem; color: var(--text-color); text-decoration: none;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #c084fc);"></span> Записан</a>
+                                        <a href="javascript:void(0)" onclick="setManualStatus('sleeping')" style="display: flex; align-items: center; gap: 8px; padding: 7px 14px; font-size: 0.82rem; color: var(--text-color); text-decoration: none;"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent-yellow);"></span> Спящий</a>
+                                        <div style="border-top: 1px solid rgba(255,255,255,0.1); margin: 4px 0;"></div>
+                                        <a href="javascript:void(0)" onclick="resetClientStatusOnly()" style="display: flex; align-items: center; gap: 8px; padding: 7px 14px; font-size: 0.82rem; color: #60a5fa; text-decoration: none;"><i class="fas fa-undo"></i> Сбросить статус</a>
+                                        <a href="javascript:void(0)" onclick="resetClientFullHistory()" style="display: flex; align-items: center; gap: 8px; padding: 7px 14px; font-size: 0.82rem; color: #fca5a5; text-decoration: none;"><i class="fas fa-trash-alt"></i> Сбросить историю</a>
+                                    </div>
+                                </div>
+                                <button id="btn-toggle-ai" class="btn-secondary" style="padding: 0.4rem 0.75rem; font-size: 0.8rem;" onclick="toggleAI()">
+                                    <i class="fas fa-pause"></i> Пауза ИИ
+                                </button>
+                                <button id="btn-reset-status" class="btn-secondary" style="padding: 0.4rem 0.75rem; font-size: 0.8rem; color: #cbd5e1;" onclick="resetClientStatusOnly()" title="Сбросить статус клиента (снять запись / вернуть в диалог)">
+                                    <i class="fas fa-undo"></i> Сбросить статус
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Chat Messages History -->
+                        <div id="chat-history" class="chat-history">
+                            <!-- Populated via JS -->
+                        </div>
+
+                        <!-- Draft Tip Box -->
+                        <div id="draft-tip" class="draft-tip-box" style="display: none; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                <span id="draft-tip-text">💡 Есть сгенерированный черновик для рассылки</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0;">
+                                <button class="btn-secondary" style="padding: 0.25rem 0.65rem; font-size: 0.75rem; background: rgba(245, 158, 11, 0.25); color: #fef08a; border-color: rgba(245, 158, 11, 0.4); font-weight: 600;" onclick="useDraftMessage()">
+                                    Вставить
+                                </button>
+                                <button class="btn-secondary" style="padding: 0.25rem 0.45rem; font-size: 0.75rem; background: rgba(239, 68, 68, 0.15); color: #fca5a5; border-color: rgba(239, 68, 68, 0.3);" onclick="clearClientDraft()" title="Удалить черновик">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Chat Footer -->
+                        <div class="chat-footer">
+                            <div class="chat-input-row">
+                                <textarea id="manual-message-input" placeholder="Напишите сообщение в WhatsApp..." oninput="autoResizeTextarea(this)"></textarea>
+                                <button class="btn-primary" style="padding: 0.65rem 1rem; height: 48px; min-width: 48px;" onclick="sendManualMessage()">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+
+                            <div class="chat-actions-row" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                <button class="btn-secondary" style="font-size: 0.8rem; background: rgba(16, 185, 129, 0.15); color: var(--accent-green); border-color: rgba(16, 185, 129, 0.3);" onclick="recordClientBooking()">
+                                    <i class="fas fa-calendar-check"></i> Записать клиента
+                                </button>
+                                <button class="btn-secondary" style="font-size: 0.8rem; background: rgba(59, 130, 246, 0.15); color: #60a5fa; border-color: rgba(59, 130, 246, 0.3);" onclick="resetClientStatusOnly()" title="Сбросить статус записи или паузы (переписка сохраняется)">
+                                    <i class="fas fa-undo"></i> Сбросить статус
+                                </button>
+                                <button class="btn-secondary" style="font-size: 0.8rem; color: var(--text-muted);" onclick="resetClientFullHistory()" title="Полностью удалить переписку и сбросить клиента (для тестов)">
+                                    <i class="fas fa-trash-alt"></i> Сбросить историю
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+

@@ -1,0 +1,73 @@
+# Universal Multi-Tenant Cabinet Registry
+# Runtime custom cabinets added via scripts/create_tenant.py live in tenants/registry.yaml
+
+tenants:
+  gladkaya:
+    display_name: "AIDA • RSI Platform"
+    subtitle: "ИИ-экосистема бьюти-бизнеса"
+    db_file: "gladkaya.db"
+    specialist_name: "Татьяна"
+    cabinet_address: "пр. Строителей, 8"
+    primary_channel: "whatsapp"
+    strict_telegram_isolation: false
+    ui_profile: "full"
+    allowed_tabs:
+      - "bookings"
+      - "catalog"
+      - "clients"
+      - "reactivator"
+      - "telephony"
+      - "kb"
+      - "analytics"
+      - "quality"
+      - "models"
+    default_tab: "bookings"
+    clients_label: "База клиентов 360°"
+    show_telegram_settings: false
+    show_maxbot_settings: true
+    show_max_personal_settings: true
+    show_whatsapp: true
+    positions:
+      - "receptionist"
+      - "care_manager"
+      - "secretary"
+    aliases:
+      - "cosmetology"
+      - "salon"
+      - "default"
+    usernames:
+      - "gladkaya"
+
+
+  test:
+    display_name: "Кабинет косметолога | Александра"
+    subtitle: "ИИ-ассистент & Реактивация"
+    db_file: "test.db"
+    specialist_name: "Александра"
+    cabinet_address: "Кабинет косметолога (Александра)"
+    primary_channel: "max_personal"
+    strict_telegram_isolation: true
+    ui_profile: "compact"
+    allowed_tabs:
+      - "bookings"
+      - "catalog"
+      - "clients"
+      - "reactivator"
+      - "kb"
+    default_tab: "catalog"
+    clients_label: "База клиентов"
+    show_telegram_settings: false
+    show_maxbot_settings: true
+    show_max_personal_settings: true
+    show_whatsapp: false
+    positions:
+      - "receptionist"
+      - "care_manager"
+      - "secretary"
+    aliases:
+      - "test_max"
+      - "alexandra_rehearsal"
+      - "alexandra"
+    usernames:
+      - "test"
+      - "alexandra"

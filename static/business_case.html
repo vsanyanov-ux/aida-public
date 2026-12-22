@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Экономика Заботы — Бизнес-кейс ИИ-Администратора</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-color: #080711;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent-green: #10b981;
+            --accent-blue: #00f2fe;
+            --primary-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            --green-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --font-outfit: 'Outfit', 'Inter', sans-serif;
+            --font-inter: 'Inter', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-inter);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            padding: 3rem 0;
+        }
+
+        .bg-glow {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.05) 0%, rgba(16, 185, 129, 0.03) 50%, rgba(0, 0, 0, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header block */
+        .header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            border-radius: 9999px;
+            color: var(--accent-green);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        h1 {
+            font-family: var(--font-outfit);
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 40%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Dashboard Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.75rem;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 242, 254, 0.2);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem auto;
+            color: var(--accent-blue);
+            border: 1px solid var(--card-border);
+        }
+
+        .stat-card:hover .stat-icon {
+            background: var(--primary-gradient);
+            color: #000;
+            border-color: transparent;
+        }
+
+        .stat-value {
+            font-family: var(--font-outfit);
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            background: linear-gradient(135deg, #ffffff 60%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-card.highlight .stat-value {
+            background: var(--green-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-card.highlight {
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        /* Business case sections */
+        .case-section {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(20px);
+        }
+
+        .section-title {
+            font-family: var(--font-outfit);
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 1rem;
+        }
+
+        .section-title i {
+            color: var(--accent-green);
+        }
+
+        /* Calculations Table */
+        .calc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .calc-table th {
+            text-align: left;
+            padding: 1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            border-bottom: 2px solid var(--card-border);
+        }
+
+        .calc-table td {
+            padding: 1.25rem 1rem;
+            border-bottom: 1px solid var(--card-border);
+            font-weight: 300;
+        }
+
+        .calc-table tr:last-child td {
+            border-bottom: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .highlight-row {
+            background: rgba(16, 185, 129, 0.03);
+            color: #10b981;
+        }
+
+        /* Interactive Calculator */
+        .calculator-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .inputs-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .input-label-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .input-value {
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+            transition: var(--transition);
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .results-column {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .result-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .result-sum {
+            font-family: var(--font-outfit);
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--green-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .result-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .quote-block {
+            border-left: 3px solid var(--accent-green);
+            padding-left: 1.5rem;
+            margin-top: 2rem;
+            font-style: italic;
+            color: #d1d5db;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        /* Footer info */
+        .footer-action {
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-action p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 868px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .calculator-block {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+        @media (max-width: 560px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .case-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <div class="header">
+            <div class="badge">
+                <i data-lucide="line-chart" style="width: 14px; height: 14px;"></i>
+                <span>Экономика заботы о людях</span>
+            </div>
+            <h1>ИИ-Администратор: Финансовый расчёт</h1>
+            <p class="subtitle">Интеграция с CRM и YandexGPT для автоматического ведения лидов, снижения выгорания команды и увеличения выручки.</p>
+        </div>
+
+        <!-- Dashboard Metrics -->
+        <div class="stats-grid">
+            <div class="stat-card highlight">
+                <div class="stat-icon"><i data-lucide="plus-circle" style="color: #10b981;"></i></div>
+                <div class="stat-value">+36 000 ₽</div>
+                <div class="stat-label">Доп. доход / мес.</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i data-lucide="clock"></i></div>
+                <div class="stat-value">10 сек.</div>
+                <div class="stat-label">Скорость ответа 24/7</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i data-lucide="hourglass"></i></div>
+                <div class="stat-value">-25 часов</div>
+                <div class="stat-label">Времени админа / мес.</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i data-lucide="heart-handshake"></i></div>
+                <div class="stat-value">0%</div>
+                <div class="stat-label">Выгорания на рутине</div>
+            </div>
+        </div>
+
+        <!-- Section: Calculations -->
+        <div class="case-section">
+            <h2 class="section-title">
+                <i data-lucide="calculator"></i>
+                <span>Как складываются цифры</span>
+            </h2>
+            
+            <p style="font-weight: 300; color: var(--text-secondary); margin-bottom: 1.5rem;">
+                Многие клиенты пишут во внерабочее время (с 18:00 до 23:00 и ночью). Если не ответить им сразу, они уходят к конкурентам. ИИ-Администратор решает эту проблему, моментально квалифицируя лид и внося его в CRM.
+            </p>
+
+            <table class="calc-table">
+                <thead>
+                    <tr>
+                        <th>Показатель (в месяц)</th>
+                        <th>Без ИИ-Администратора</th>
+                        <th>С ИИ-Администратором</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Входящие заявки в нерабочее время / ночью</td>
+                        <td>40 лидов</td>
+                        <td>40 лидов</td>
+                    </tr>
+                    <tr>
+                        <td>Скорость первого ответа клиенту</td>
+                        <td>на следующее утро (10-14 часов)</td>
+                        <td><strong>до 10 секунд</strong> (круглосуточно)</td>
+                    </tr>
+                    <tr>
+                        <td>Конверсия из заявки в запись</td>
+                        <td>~15% (клиент остывает / уходит)</td>
+                        <td><strong>~45%</strong> (запись "горячим")</td>
+                    </tr>
+                    <tr class="highlight-row">
+                        <td>Успешные записи в месяц</td>
+                        <td>6 записей</td>
+                        <td><strong>18 записей (+12 новых клиентов)</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Средний чек услуги / абонемента</td>
+                        <td>3 000 руб.</td>
+                        <td>3 000 руб.</td>
+                    </tr>
+                    <tr class="highlight-row">
+                        <td><strong>Прямая дополнительная выручка</strong></td>
+                        <td>18 000 руб.</td>
+                        <td><strong>54 000 руб. (+36 000 руб./мес.)</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="quote-block">
+                «Социальный аспект: Администратор избавляется от необходимости быть на связи 24/7. Вечером они полноценно проводят время с семьями и детьми. Утром они приходят на смену счастливыми, отдохнувшими и дарят искренние улыбки клиентам, что напрямую повышает удержание гостей (LTV).»
+            </div>
+        </div>
+
+        <!-- Section: Interactive Calculator -->
+        <div class="case-section">
+            <h2 class="section-title">
+                <i data-lucide="sliders"></i>
+                <span>Интерактивный расчёт окупаемости (ROI)</span>
+            </h2>
+
+            <div class="calculator-block">
+                <div class="inputs-column">
+                    <div class="input-group">
+                        <div class="input-label-row">
+                            <span>Заявок в нерабочее время (в месяц)</span>
+                            <span class="input-value" id="leads-val">40</span>
+                        </div>
+                        <input type="range" id="leads-input" min="10" max="150" step="5" value="40" oninput="calculateROI()">
+                    </div>
+                    
+                    <div class="input-group">
+                        <div class="input-label-row">
+                            <span>Средний чек (в рублях)</span>
+                            <span class="input-value" id="price-val">3 000 ₽</span>
+                        </div>
+                        <input type="range" id="price-input" min="1000" max="15000" step="500" value="3000" oninput="calculateROI()">
+                    </div>
+                </div>
+
+                <div class="results-column">
+                    <div class="result-title">Доп. чистая прибыль в год</div>
+                    <div class="result-sum" id="roi-sum">432 000 ₽</div>
+                    <div class="result-desc">
+                        При расчете учтена конверсия ИИ в 45% по сравнению со стандартным утренним ответом в 15% за вычетом расходов на обслуживание.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer actions -->
+        <div class="footer-action">
+            <p style="margin-bottom: 1.5rem;"><a href="calculator.html" style="color: var(--accent-blue); text-decoration: none; font-weight: 500; border: 1px solid rgba(0, 242, 254, 0.25); padding: 0.6rem 1.25rem; border-radius: 12px; background: rgba(0, 242, 254, 0.05); display: inline-flex; align-items: center; gap: 0.5rem; transition: var(--transition);" onmouseover="this.style.background='rgba(0, 242, 254, 0.15)'" onmouseout="this.style.background='rgba(0, 242, 254, 0.05)'"><i data-lucide="calculator" style="width: 16px; height: 16px;"></i> Открыть калькулятор «Сильной позиции»</a></p>
+            <p>© 2026 ИИ-Администратор — Мульти-Бизнес</p>
+            <p style="font-size: 0.8rem; color: #4b5563; font-weight: 300;">Разработано для Волгодонска и всей России с любовью к людям.</p>
+        </div>
+
+    </div>
+
+    <!-- Script -->
+    <script>
+        // Init Lucide
+        lucide.createIcons();
+
+        // ROI Calculation logic
+        function calculateROI() {
+            const leads = parseInt(document.getElementById('leads-input').value);
+            const price = parseInt(document.getElementById('price-input').value);
+            
+            // Update visual inputs
+            document.getElementById('leads-val').textContent = leads;
+            document.getElementById('price-val').textContent = price.toLocaleString('ru-RU') + ' ₽';
+            
+            // Calculation model
+            // Without AI: 15% conversion. With AI: 45% conversion.
+            // Extra conversion = 30% of leads.
+            const extraClientsPerMonth = leads * 0.30;
+            const extraRevenuePerMonth = extraClientsPerMonth * price;
+            const annualExtraRevenue = extraRevenuePerMonth * 12;
+            
+            // Assuming cost is 5,000 / month = 60,000 / year
+            const annualCost = 60000;
+            let netProfit = annualExtraRevenue - annualCost;
+            if (netProfit < 0) netProfit = 0;
+
+            // Update DOM
+            document.getElementById('roi-sum').textContent = netProfit.toLocaleString('ru-RU') + ' ₽';
+        }
+    </script>
+</body>
+</html>

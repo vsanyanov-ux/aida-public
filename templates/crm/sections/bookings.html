@@ -1,0 +1,138 @@
+        <!-- ==================================================================== -->
+        <!-- SECTION 1: BOOKINGS & APPOINTMENTS MODULE                           -->
+        <!-- ==================================================================== -->
+        <div id="section-bookings" class="view-section active">
+            <!-- Live Pilot Cockpit Quick Banner -->
+            <div class="cockpit-quick-banner" style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.65rem 1rem; margin-bottom: 1rem; background: linear-gradient(135deg, rgba(30, 27, 75, 0.5), rgba(15, 23, 42, 0.6)); border: 1px solid rgba(139, 92, 246, 0.35); border-radius: 12px; cursor: pointer;" onclick="switchMainTab('reactivator')">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <span style="display: inline-flex; width: 36px; height: 36px; border-radius: 8px; background: rgba(139, 92, 246, 0.2); color: #c4b5fd; align-items: center; justify-content: center; font-size: 1.1rem;">
+                        <i class="fas fa-satellite-dish"></i>
+                    </span>
+                    <div>
+                        <div style="font-weight: 700; font-size: 0.88rem; color: #fff;">📡 Live Pilot Cockpit • Пульт контроля диалогов</div>
+                        <div style="font-size: 0.75rem; color: #94a3b8;">3 цифровых сотрудника на связи: 🛎️ Ресепшионист (MaxBot), 💼 Менеджер (MAX/WA), 📝 Секретарь</div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <button class="btn-primary" style="padding: 0.35rem 0.85rem; font-size: 0.8rem; background: #8b5cf6;" onclick="switchMainTab('reactivator'); event.stopPropagation();">
+                        <i class="fas fa-comments"></i> Открыть диалоги
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bookings Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon pink"><i class="fas fa-calendar-day"></i></div>
+                    <div class="stat-info">
+                        <h3 id="stat-today">0</h3>
+                        <p>Записей на сегодня</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon yellow"><i class="fas fa-clock"></i></div>
+                    <div class="stat-info">
+                        <h3 id="stat-pending">0</h3>
+                        <p>Требуют подтверждения</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-info">
+                        <h3 id="stat-total-bookings">0</h3>
+                        <p>Всего записей</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fas fa-users"></i></div>
+                    <div class="stat-info">
+                        <h3 id="stat-clients">0</h3>
+                        <p>Клиентов в базе</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls Panel -->
+            <div class="controls-panel">
+                <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+                    <!-- View Toggle: List vs Calendar -->
+                    <div class="view-toggle-group">
+                        <button id="viewToggleList" class="view-toggle-btn active" onclick="switchBookingsView('list')">
+                            <i class="fas fa-th-large"></i> Список
+                        </button>
+                        <button id="viewToggleCalendar" class="view-toggle-btn" onclick="switchBookingsView('calendar')">
+                            <i class="fas fa-calendar-alt"></i> Календарь
+                        </button>
+                    </div>
+
+                    <!-- Sub-tabs for List View -->
+                    <div class="sub-tabs" id="bookingsSubTabs">
+                        <button class="sub-tab active" onclick="switchBookingSubTab('all', this)">Все записи</button>
+                        <button class="sub-tab" onclick="switchBookingSubTab('new', this)">Ожидают</button>
+                        <button class="sub-tab" onclick="switchBookingSubTab('confirmed', this)">Подтвержденные</button>
+                        <button class="sub-tab" onclick="switchBookingSubTab('no_show', this)"><i class="fas fa-user-slash"></i> Неявки</button>
+                        <button class="sub-tab" onclick="switchBookingSubTab('completed', this)">История</button>
+                    </div>
+
+                    <!-- Filter buttons for Calendar View -->
+                    <div class="sub-tabs" id="calendarFilterTabs" style="display: none;">
+                        <button class="sub-tab active" onclick="switchCalendarFilter('all', this)">Все статусы</button>
+                        <button class="sub-tab" onclick="switchCalendarFilter('new', this)">Ожидают</button>
+                        <button class="sub-tab" onclick="switchCalendarFilter('confirmed', this)">Подтвержденные</button>
+                        <button class="sub-tab" onclick="switchCalendarFilter('no_show', this)"><i class="fas fa-user-slash"></i> Неявки</button>
+                        <button class="sub-tab" onclick="switchCalendarFilter('completed', this)">Проведенные</button>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+                    <div class="search-box">
+                        <span class="search-icon"><i class="fas fa-search"></i></span>
+                        <input type="text" id="bookingSearchInput" placeholder="Поиск записи..." oninput="handleBookingSearch()">
+                    </div>
+                    <button class="btn-primary" onclick="openBookingModal()" style="white-space: nowrap;">
+                        <i class="fas fa-plus"></i> Новая запись
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bookings List/Cards Container -->
+            <div id="bookingsGrid" class="bookings-grid">
+                <div class="empty-state">Загрузка данных...</div>
+            </div>
+
+            <!-- Bookings Interactive Calendar Container -->
+            <div id="bookingsCalendarContainer" class="calendar-container" style="display: none;">
+                <!-- Calendar Toolbar -->
+                <div class="cal-toolbar">
+                    <div class="cal-nav-group">
+                        <button class="btn-cal-nav" onclick="navigateCalendar(-1)" title="Предыдущий период">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="btn-cal-today" onclick="goToTodayCalendar()">Сегодня</button>
+                        <button class="btn-cal-nav" onclick="navigateCalendar(1)" title="Следующий период">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <h3 id="calCurrentPeriodTitle" class="cal-period-title">Август 2026</h3>
+                    </div>
+
+                    <div class="cal-stats-summary" id="calStatsSummary">
+                        <span class="cal-stat-chip"><i class="fas fa-calendar-check"></i> Записей: <b id="calPeriodTotal">0</b></span>
+                        <span class="cal-stat-chip green"><i class="fas fa-check-circle"></i> Подтверждено: <b id="calPeriodConfirmed">0</b></span>
+                        <span class="cal-stat-chip yellow"><i class="fas fa-clock"></i> Ожидают: <b id="calPeriodPending">0</b></span>
+                        <span class="cal-stat-chip purple"><i class="fas fa-ruble-sign"></i> Сумма: <b id="calPeriodRevenue">0 ₽</b></span>
+                    </div>
+
+                    <div class="cal-view-modes">
+                        <button id="calModeMonth" class="cal-mode-btn active" onclick="switchCalendarMode('month')">Месяц</button>
+                        <button id="calModeWeek" class="cal-mode-btn" onclick="switchCalendarMode('week')">Неделя</button>
+                        <button id="calModeDay" class="cal-mode-btn" onclick="switchCalendarMode('day')">День</button>
+                    </div>
+                </div>
+
+                <!-- Calendar View Dynamic Area -->
+                <div id="calViewArea" class="cal-view-area">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </div>
+

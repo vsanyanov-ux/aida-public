@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="100%" height="100%">
+  <defs>
+    <linearGradient id="full-facet-violet" x1="15%" y1="85%" x2="50%" y2="10%">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="60%" stop-color="#A855F7" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+    <linearGradient id="full-facet-pink" x1="85%" y1="85%" x2="50%" y2="10%">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="50%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="full-ribbon-grad" x1="20%" y1="50%" x2="80%" y2="50%">
+      <stop offset="0%" stop-color="#A855F7" />
+      <stop offset="50%" stop-color="#EC4899" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="text-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="80%" stop-color="#F1F5F9" />
+      <stop offset="100%" stop-color="#CBD5E1" />
+    </linearGradient>
+    <filter id="full-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Left Icon Mark (x offset 20, y offset 20, scaled) -->
+  <g transform="translate(20, 20) scale(0.39)">
+    <rect x="16" y="16" width="480" height="480" rx="108" fill="#0F172A" stroke="#334155" stroke-width="3" stroke-opacity="0.4"/>
+    <path d="M256 82 L120 404 C112 422 134 438 152 424 L256 348 L360 424 C378 438 400 422 392 404 L256 82 Z" 
+          fill="none" stroke="url(#full-facet-violet)" stroke-width="28" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M256 82 L392 404 C400 422 378 438 360 424 L256 348" 
+          fill="none" stroke="url(#full-facet-pink)" stroke-width="28" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M174 290 C216 244 296 244 338 290 C296 336 216 336 174 290 Z" 
+          fill="url(#full-ribbon-grad)" fill-opacity="0.9" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.5"/>
+    <g filter="url(#full-glow)">
+      <polygon points="256,228 266,256 294,266 266,276 256,304 246,276 218,266 246,256" fill="#FFFFFF"/>
+      <circle cx="256" cy="266" r="6" fill="#FDE047"/>
+    </g>
+    <circle cx="256" cy="82" r="10" fill="#EC4899" filter="url(#full-glow)"/>
+  </g>
+
+  <!-- Wordmark "AIDA" -->
+  <text x="250" y="125" font-family="-apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="900" font-size="96" fill="url(#text-grad)" letter-spacing="-2">AIDA</text>
+
+  <!-- Badge "RSI PLATFORM" -->
+  <g transform="translate(535, 60)">
+    <rect width="165" height="34" rx="17" fill="#8B5CF6" fill-opacity="0.15" stroke="#8B5CF6" stroke-opacity="0.3" stroke-width="1.5"/>
+    <text x="82.5" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-weight="800" font-size="12" fill="#C4B5FD" letter-spacing="2" text-anchor="middle">RSI PLATFORM</text>
+  </g>
+
+  <!-- Subtitle Tagline -->
+  <text x="254" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-weight="600" font-size="20" fill="#94A3B8" letter-spacing="5">AI DYNAMIC ADMINISTRATOR</text>
+</svg>

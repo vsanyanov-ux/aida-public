@@ -1,0 +1,213 @@
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Новая запись клиента</h2>
+                <button class="btn-close" onclick="closeBookingModal()">✕</button>
+            </div>
+            <form id="bookingForm" onsubmit="saveBooking(event)">
+                <div class="form-group">
+                    <label>ФИО Клиента</label>
+                    <input type="text" id="m_name" required placeholder="Например: Анна Смирнова">
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" id="m_phone" required placeholder="79991234567">
+                </div>
+                <div class="form-group">
+                    <label>Услуга</label>
+                    <input type="text" id="m_service" required placeholder="Маникюр + Покрытие">
+                </div>
+                <div style="display: flex; gap: 0.75rem;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Дата</label>
+                        <input type="date" id="m_date" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Время</label>
+                        <input type="time" id="m_time" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Примечание / Заметка</label>
+                    <textarea id="m_notes" rows="2" placeholder="Доп. пожелания..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Сумма чека / услуги (₽)</label>
+                    <input type="number" id="m_amount" placeholder="0" min="0" step="100">
+                </div>
+                <div class="form-group">
+                    <label>Способ записи</label>
+                    <select id="m_source" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.75rem; color: white; outline: none;">
+                        <option value="manual" selected>✍️ Вручную (Администратор)</option>
+                        <option value="ai_assistant">🤖 Ассистент</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 0.5rem;">
+                    Сохранить запись
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Client Modal -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal" style="max-width: 400px; text-align: center;">
+            <div class="modal-header">
+                <h2>Подтверждение</h2>
+                <button class="btn-close" onclick="closeConfirmModal()">✕</button>
+            </div>
+            <p id="confirmModalText" style="color: var(--text-muted); margin: 1rem 0 1.5rem 0; font-size: 1rem;">
+                Вы уверены, что хотите отменить?
+            </p>
+            <div style="display: flex; gap: 0.75rem; justify-content: center;">
+                <button class="btn-primary" onclick="confirmDeleteBooking()" style="background: var(--accent-red); box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3); flex: 1; justify-content: center;">
+                    Да
+                </button>
+                <button class="btn-action" onclick="closeConfirmModal()" style="flex: 1; justify-content: center; background: rgba(255, 255, 255, 0.05); color: var(--text-main); border: 1px solid var(--border-color);">
+                    Отмена
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Client Modal -->
+    <div class="modal-overlay" id="bookingDetailsModal">
+        <div class="modal" style="max-width: 520px;">
+            <div class="modal-header">
+                <h2>Детали записи #<span id="bd_id"></span></h2>
+                <button class="btn-close" onclick="closeBookingDetailsModal()">✕</button>
+            </div>
+            
+            <div class="booking-details-grid">
+                <div class="booking-detail-row">
+                    <span class="label"><i class="fas fa-user"></i> Клиент:</span>
+                    <span class="value" id="bd_client_name">—</span>
+                </div>
+                <div class="booking-detail-row">
+                    <span class="label"><i class="fas fa-phone"></i> Телефон:</span>
+                    <span class="value" id="bd_client_phone">—</span>
+                </div>
+                <div class="booking-detail-row">
+                    <span class="label"><i class="fas fa-spa"></i> Услуга / Товар:</span>
+                    <span class="value" id="bd_service_name">—</span>
+                </div>
+                <div class="booking-detail-row">
+                    <span class="label"><i class="fas fa-calendar-alt"></i> Дата и время:</span>
+                    <span class="value" id="bd_datetime" style="color: var(--accent-purple-light);">—</span>
+                </div>
+                <div class="booking-detail-row">
+                    <span class="label"><i class="fas fa-ruble-sign"></i> Сумма чека:</span>
+                    <span class="value" id="bd_amount" style="color: var(--accent-green);">—</span>
+                </div>
+                <div class="booking-detail-row">
+                    <span class="label"><i class="fas fa-info-circle"></i> Статус:</span>
+                    <span class="value" id="bd_status_badge">—</span>
+                </div>
+                <div class="booking-detail-row">
+                    <span class="label"><i class="fas fa-robot"></i> Источник записи:</span>
+                    <span class="value" id="bd_source_badge">—</span>
+                </div>
+                <div class="booking-detail-row" id="bd_notes_row">
+                    <span class="label"><i class="fas fa-sticky-note"></i> Заметка:</span>
+                    <span class="value" id="bd_notes" style="font-weight: 400; color: var(--text-muted); max-width: 250px; text-align: right;">—</span>
+                </div>
+            </div>
+
+            <!-- Quick Contacts -->
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 1.25rem;">
+                <a id="bd_wa_link" href="#" target="_blank" class="btn-action" style="background: rgba(37, 211, 102, 0.15); color: #25d366; border-color: rgba(37, 211, 102, 0.3); display: flex; align-items: center; justify-content: center; gap: 0.4rem; text-decoration: none;">
+                    <i class="fab fa-whatsapp"></i> Чат WhatsApp
+                </a>
+                <a id="bd_tel_link" href="#" class="btn-action" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; border-color: rgba(59, 130, 246, 0.3); display: flex; align-items: center; justify-content: center; gap: 0.4rem; text-decoration: none;">
+                    <i class="fas fa-phone-alt"></i> Позвонить
+                </a>
+            </div>
+
+            <!-- Action buttons -->
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <button id="bd_btn_confirm" class="btn-action confirm" onclick="handleDetailsConfirm()">
+                    <i class="fas fa-check"></i> Подтвердить
+                </button>
+                <button id="bd_btn_complete" class="btn-action complete" onclick="handleDetailsComplete()">
+                    <i class="fas fa-check-double"></i> Проведено
+                </button>
+                <button id="bd_btn_reschedule" class="btn-action reschedule" onclick="handleDetailsReschedule()" style="display: none;">
+                    <i class="fas fa-calendar-plus"></i> Перезаписать
+                </button>
+                <button id="bd_btn_noshow" class="btn-action noshow" onclick="handleDetailsNoShow()" style="display: none;">
+                    <i class="fas fa-user-slash"></i> Не пришел
+                </button>
+                <button class="btn-action" style="background: var(--bg-card-hover); color: white;" onclick="handleDetailsEdit()">
+                    <i class="fas fa-edit"></i> Изменить
+                </button>
+                <button id="bd_btn_cancel" class="btn-action cancel" onclick="handleDetailsCancel()">
+                    <i class="fas fa-times"></i> Отменить
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Booking Modal -->
+    <div class="modal-overlay" id="editBookingModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Редактировать запись</h2>
+                <button class="btn-close" onclick="closeEditBookingModal()">✕</button>
+            </div>
+            <form id="editBookingForm" onsubmit="saveBookingEdit(event)">
+                <input type="hidden" id="eb_id">
+                <div class="form-group">
+                    <label>ФИО Клиента</label>
+                    <input type="text" id="eb_name" required placeholder="ФИО клиента">
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" id="eb_phone" required placeholder="79991234567">
+                </div>
+                <div class="form-group">
+                    <label>Услуга / Процедура</label>
+                    <input type="text" id="eb_service" required placeholder="Услуга">
+                </div>
+                <div style="display: flex; gap: 0.75rem;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Дата</label>
+                        <input type="date" id="eb_date" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Время</label>
+                        <input type="time" id="eb_time" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Статус записи</label>
+                    <select id="eb_status" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.75rem; color: white; outline: none;">
+                        <option value="new">⏳ Ожидает подтверждения</option>
+                        <option value="confirmed">✅ Подтверждена</option>
+                        <option value="completed">💼 Проведено</option>
+                        <option value="no_show">🚫 Неявка (клиент не пришел)</option>
+                        <option value="cancelled">❌ Отменено</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Способ записи</label>
+                    <select id="eb_source" style="width: 100%; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.75rem; color: white; outline: none;">
+                        <option value="ai_assistant">🤖 Ассистент</option>
+                        <option value="manual">✍️ Вручную (Администратор)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Сумма чека (₽)</label>
+                    <input type="number" id="eb_amount" placeholder="0" min="0" step="100">
+                </div>
+                <div class="form-group">
+                    <label>Примечание / Заметка</label>
+                    <textarea id="eb_notes" rows="2" placeholder="Доп. информация..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 0.5rem;">
+                    Сохранить изменения
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================================================================== -->

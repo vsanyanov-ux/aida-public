@@ -1,0 +1,468 @@
+        <!-- ==================================================================== -->
+        <!-- SECTION 6: QUALITY FLYWHEEL & FAILURE TRIAGE MODULE                  -->
+        <!-- ==================================================================== -->
+        <div id="section-quality" class="view-section">
+            <!-- Header Controls Panel -->
+            <div class="controls-panel" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                <div>
+                    <h2 style="font-size: 1.3rem; font-family: 'Outfit', sans-serif; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-bullseye" style="color: #a78bfa;"></i> Маховик качества диалогов (Quality Flywheel)
+                    </h2>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0.25rem 0 0 0;">
+                        Аудит оценок операторов, разбор ошибок бота (дизлайков), выгрузка датасетов и мгновенное обучение на эталонах Few-Shot
+                    </p>
+                </div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button class="btn-secondary" onclick="openOnboardingModal()" title="Фреймворк запуска, 4 этапа и правила наставника" style="background: rgba(167, 139, 250, 0.12); border: 1px solid rgba(167, 139, 250, 0.35); color: #c084fc; font-weight: 600; display: inline-flex; align-items: center; gap: 0.45rem;">
+                        <i class="fas fa-graduation-cap"></i> Онбординг Киры
+                    </button>
+                    <button class="btn-primary" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);" onclick="openEvolutionRoadmapModal()" title="Пошаговый путь и вехи от стажёра до цифрового управляющего">
+                        <i class="fas fa-route"></i> Дорожная карта эволюции
+                    </button>
+                    <button class="btn-primary" style="background: linear-gradient(135deg, #a78bfa, #7c3aed);" onclick="openNewFewShotModal()">
+                        <i class="fas fa-plus-circle"></i> Добавить эталон
+                    </button>
+                    <button class="btn-secondary" onclick="exportQualityFlywheelDataset()" title="Скачать тестовый JSON датасет">
+                        <i class="fas fa-file-download"></i> Экспорт Golden Dataset
+                    </button>
+                    <button class="btn-secondary" onclick="loadQualityFlywheelData()" title="Обновить данные">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ═══ ЕДИНЫЙ КОМПАКТНЫЙ ВИДЖЕТ QUALITY GATE ═══ -->
+            <div id="card-q-gate" style="background: var(--glass-bg); backdrop-filter: blur(14px); border: 1px solid var(--glass-border); border-radius: 18px; overflow: hidden; margin-bottom: 1.5rem; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);">
+
+                <!-- ШАПКА: Аватар + Должность/Прогресс + Датасет + Handover Rate + Карта званий -->
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 0.85rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.06); flex-wrap: wrap;">
+                    
+                    <!-- Блок 1: Аватар + Должность + Прогресс-бар (укорочен наполовину: 220px) -->
+                    <div style="display: flex; align-items: center; gap: 1.15rem; flex-shrink: 0;">
+                        <img src="/static/kira_avatar.jpg" alt="Кира" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: top center; border: 2.5px solid rgba(167,139,250,0.5); flex-shrink: 0; box-shadow: 0 0 16px rgba(167,139,250,0.25);">
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 5px;">
+                                <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; color: #94a3b8; font-weight: 600;">Должность:</span>
+                                <h3 id="stat-q-stage" style="color: #c084fc; font-size: 1.05rem; font-weight: 700; line-height: 1.2; margin: 0; white-space: nowrap;">Стажёр</h3>
+                                <span id="stat-q-stage-tag" style="font-size: 0.68rem; padding: 1px 7px; border-radius: 4px; background: rgba(167, 139, 250, 0.18); color: #d8b4fe; font-weight: 600;">Junior</span>
+                            </div>
+                            <!-- Прогресс-бар до звания Управляющего (220px) -->
+                            <div style="width: 220px; max-width: 100%;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.71rem; margin-bottom: 4px; color: #94a3b8;">
+                                    <span id="stat-q-stage-desc" style="color: #fbbf24; font-weight: 500;">До «Управляющего»: 500 эт.</span>
+                                    <span id="stat-q-stage-pct" style="color: #a78bfa; font-weight: 600;">0%</span>
+                                </div>
+                                <div style="width: 100%; height: 7px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden;">
+                                    <div id="q-bar-dataset" style="height: 100%; width: 0%; background: linear-gradient(90deg, #a78bfa, #818cf8); border-radius: 4px; transition: width 0.5s ease; box-shadow: 0 0 8px rgba(167,139,250,0.5);"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Разделитель -->
+                    <div style="width: 1px; height: 48px; background: rgba(255,255,255,0.08); flex-shrink: 0;"></div>
+
+                    <!-- Блок 2: Параметр Датасет -->
+                    <div style="display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0;">
+                        <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.25); display: flex; align-items: center; justify-content: center; color: #fbbf24; font-size: 1.05rem; flex-shrink: 0;">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div>
+                            <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; color: #94a3b8; font-weight: 600; line-height: 1.2; margin-bottom: 2px;">Датасет</div>
+                            <div style="display: flex; align-items: baseline; gap: 0.35rem;">
+                                <span id="stat-q-dataset-total" style="color: #fbbf24; font-size: 1.2rem; font-weight: 800; line-height: 1;">0</span>
+                                <span id="stat-q-dataset-badge" style="color: #94a3b8; font-size: 0.74rem; font-weight: 500;">/ 500 (0%)</span>
+                            </div>
+                            <div style="font-size: 0.67rem; color: #64748b; margin-top: 1px;">Золотой эталон</div>
+                        </div>
+                    </div>
+
+                    <!-- Разделитель -->
+                    <div style="width: 1px; height: 48px; background: rgba(255,255,255,0.08); flex-shrink: 0;"></div>
+
+                    <!-- Блок 3: Параметр Handover Rate -->
+                    <div style="display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0;">
+                        <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.25); display: flex; align-items: center; justify-content: center; color: #38bdf8; font-size: 1.05rem; flex-shrink: 0;">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div>
+                            <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; color: #94a3b8; font-weight: 600; line-height: 1.2; margin-bottom: 2px;">Handover Rate</div>
+                            <div style="display: flex; align-items: baseline; gap: 0.45rem;">
+                                <span id="stat-q-handover" style="color: #38bdf8; font-size: 1.2rem; font-weight: 800; line-height: 1;">--%</span>
+                                <span id="stat-q-handover-badge" style="font-size: 0.68rem; padding: 1px 6px; border-radius: 5px; background: rgba(245, 158, 11, 0.18); color: #f59e0b; font-weight: 600; line-height: 1.4;">Цель &lt; 10% ⏳</span>
+                            </div>
+                            <div style="font-size: 0.67rem; color: #64748b; margin-top: 1px;">Эскалации человеку</div>
+                        </div>
+                    </div>
+
+                    <!-- Блок 4: Кнопка «Карта званий» -->
+                    <div style="display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; margin-left: auto;">
+                        <button class="btn-secondary" onclick="openEvolutionRoadmapModal()" style="font-size: 0.75rem; padding: 0.45rem 0.9rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(167, 139, 250, 0.1); border: 1px solid rgba(167, 139, 250, 0.25); color: #c084fc; cursor: pointer; transition: all 0.2s ease;" title="Посмотреть карту всех званий и карьерного роста">
+                            <i class="fas fa-crown" style="color: #fbbf24;"></i> Карта званий
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ТЕЛО: Скор (30%) | Декомпозиция (70%) -->
+                <div style="display: grid; grid-template-columns: auto 1fr; gap: 0;">
+
+                    <!-- ЛЕВАЯ КОЛОНКА: Итоговый скор -->
+                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.25rem 1.5rem; border-right: 1px solid rgba(255,255,255,0.06); min-width: 210px;">
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 0.25rem;">
+                            <div class="stat-icon green" id="stat-q-gate-icon" style="width: 42px; height: 42px; font-size: 1.25rem; margin-bottom: 0; flex-shrink: 0;"><i class="fas fa-shield-alt"></i></div>
+                            <h3 id="stat-q-gate" style="color: #10b981; font-size: 2.8rem; line-height: 1; font-weight: 800; margin: 0;">--%</h3>
+                        </div>
+                        
+                        <!-- Микро-тренд (Дельта недели) -->
+                        <div id="stat-q-gate-delta-container" style="display: flex; align-items: center; gap: 0.35rem; margin: 2px 0 4px 0;">
+                            <span id="stat-q-gate-delta" style="font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); color: #94a3b8;">--%</span>
+                            <span style="font-size: 0.68rem; color: #94a3b8;">за неделю</span>
+                        </div>
+
+                        <!-- Sparkline мини-динамики -->
+                        <div style="margin: 3px 0 6px 0; width: 140px; height: 26px;">
+                            <svg id="stat-q-sparkline" width="140" height="26" style="overflow: visible; display: block;"></svg>
+                        </div>
+
+                        <p style="font-size: 0.76rem; font-weight: 600; color: #10b981; margin: 2px 0 2px 0; text-align: center;">Composite Quality Gate (<span id="stat-q-cases-count">36</span> кейсов)</p>
+                        <div style="font-size: 0.68rem; color: #94a3b8; text-align: center; margin-bottom: 5px;">Порог &ge; 85% • Столпы &ge; 80%</div>
+                        <span id="stat-q-gate-badge" style="font-size: 0.72rem; padding: 3px 8px; border-radius: 6px; background: rgba(245, 158, 11, 0.2); color: #f59e0b; font-weight: 700;">Калибровка ⏳</span>
+                        <p id="stat-q-gate-desc" style="display: none;"></p>
+                    </div>
+
+                    <!-- ПРАВАЯ КОЛОНКА: Декомпозиция -->
+                    <div style="padding: 1rem 1.25rem; display: flex; flex-direction: column; justify-content: center; gap: 0.65rem;">
+
+                        <!-- Заголовок декомпозиции (кликабельный: переключает и скроллит к графику слоев) -->
+                        <div id="compositeQualityBreakdown" onclick="switchTrendMode('breakdown'); document.getElementById('qualityTrendsCard')?.scrollIntoView({ behavior: 'smooth' });" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.1rem; cursor: pointer;" title="Нажмите, чтобы развернуть график слоев 3-Pillars">
+                            <div style="display: flex; align-items: center; gap: 0.4rem;">
+                                <span style="font-size: 0.78rem; font-weight: 700; color: #f8fafc;">Декомпозиция (Текущий срез)</span>
+                                <span style="cursor: help; color: #818cf8; font-size: 0.8rem;" title="Шлюз допуска Quality Gate: общий балл ≥ 85%, при этом ни один из 3 столпов не должен быть ниже 80%.">ⓘ</span>
+                            </div>
+                            <span style="font-size: 0.7rem; color: #a78bfa; background: rgba(167, 139, 250, 0.12); border: 1px solid rgba(167, 139, 250, 0.25); padding: 1px 7px; border-radius: 6px; transition: all 0.2s ease;">
+                                <i class="fas fa-sitemap"></i> Слои 3-Pillars &darr;
+                            </span>
+                        </div>
+
+                        <!-- PILLAR 1: EVALS -->
+                        <div onclick="switchTrendMode('breakdown'); document.getElementById('qualityTrendsCard')?.scrollIntoView({ behavior: 'smooth' });" style="cursor: pointer;" title="Слой 1: Эвалы тестов (40%) - нажмите для просмотра динамики">
+                            <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 0.76rem; margin-bottom: 3px;">
+                                <span style="color: #38bdf8;">
+                                    <b>🧪 Эвалы</b> <span style="color: #64748b;">(40%)</span>
+                                    <span id="q-warn-evals" style="display: none; margin-left: 6px; font-size: 0.65rem; color: #f43f5e; background: rgba(244,63,94,0.18); border: 1px solid rgba(244,63,94,0.3); padding: 1px 5px; border-radius: 4px; font-weight: 700;">⚠️ &lt; 80%</span>
+                                </span>
+                                <span style="display: flex; align-items: baseline; gap: 0.4rem;">
+                                    <span id="q-pillar-evals" style="font-weight: 700; color: #38bdf8;">--%</span>
+                                    <span id="q-sub-evals" style="font-size: 0.68rem; color: #64748b;">· -- из -- кейсов</span>
+                                </span>
+                            </div>
+                            <div style="height: 5px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden;">
+                                <div id="q-bar-evals" style="height: 100%; width: 0%; background: #38bdf8; border-radius: 3px; transition: width 0.5s ease;"></div>
+                            </div>
+                        </div>
+
+                        <!-- PILLAR 2: OPERATOR FEEDBACK -->
+                        <div onclick="switchTrendMode('breakdown'); document.getElementById('qualityTrendsCard')?.scrollIntoView({ behavior: 'smooth' });" style="cursor: pointer;" title="Слой 2: Оценки наставника (40%) - нажмите для просмотра динамики">
+                            <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 0.76rem; margin-bottom: 3px;">
+                                <span style="color: #ec4899;">
+                                    <b>👤 Оценки</b> <span style="color: #64748b;">(40%)</span>
+                                    <span id="q-warn-operator" style="display: none; margin-left: 6px; font-size: 0.65rem; color: #f43f5e; background: rgba(244,63,94,0.18); border: 1px solid rgba(244,63,94,0.3); padding: 1px 5px; border-radius: 4px; font-weight: 700;">⚠️ &lt; 80%</span>
+                                </span>
+                                <span style="display: flex; align-items: baseline; gap: 0.4rem;">
+                                    <span id="q-pillar-operator" style="font-weight: 700; color: #ec4899;">--%</span>
+                                    <span id="q-sub-operator" style="font-size: 0.68rem; color: #64748b;">· 👍 0 / 👎 0</span>
+                                </span>
+                            </div>
+                            <div style="height: 5px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden;">
+                                <div id="q-bar-operator" style="height: 100%; width: 0%; background: #ec4899; border-radius: 3px; transition: width 0.5s ease;"></div>
+                            </div>
+                        </div>
+
+                        <!-- PILLAR 3: AUTONOMY / HANDOVER -->
+                        <div onclick="switchTrendMode('breakdown'); document.getElementById('qualityTrendsCard')?.scrollIntoView({ behavior: 'smooth' });" style="cursor: pointer;" title="Слой 3: Автономность агента (20%) - нажмите для просмотра динамики">
+                            <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 0.76rem; margin-bottom: 3px;">
+                                <span style="color: #10b981;">
+                                    <b>🛡️ Автономность</b> <span style="color: #64748b;">(20%)</span>
+                                    <span id="q-warn-autonomy" style="display: none; margin-left: 6px; font-size: 0.65rem; color: #f43f5e; background: rgba(244,63,94,0.18); border: 1px solid rgba(244,63,94,0.3); padding: 1px 5px; border-radius: 4px; font-weight: 700;">⚠️ &lt; 80%</span>
+                                </span>
+                                <span style="display: flex; align-items: baseline; gap: 0.4rem;">
+                                    <span id="q-pillar-autonomy" style="font-weight: 700; color: #10b981;">--%</span>
+                                    <span id="q-sub-autonomy" style="font-size: 0.68rem; color: #64748b;">· Handover --% (цель &lt;10%)</span>
+                                </span>
+                            </div>
+                            <div style="height: 5px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden;">
+                                <div id="q-bar-autonomy" style="height: 100%; width: 0%; background: #10b981; border-radius: 3px; transition: width 0.5s ease;"></div>
+                            </div>
+                        </div>
+
+                        <!-- БЛОК ПРЕДУПРЕЖДЕНИЙ QUALITY GATE (ПОРОГИ: ОБЩИЙ >= 90%, СТОЛПЫ >= 80%) -->
+                        <div id="q-gate-warnings-box" style="display: none; margin-top: 0.4rem; padding: 0.5rem 0.85rem; border-radius: 8px; font-size: 0.72rem; line-height: 1.4; transition: all 0.3s ease;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hidden stat holders for JS compatibility -->
+            <span id="stat-q-total" style="display:none;"></span>
+            <span id="stat-q-dislikes" style="display:none;"></span>
+
+            <!-- WEEKLY TRENDS & EVOLUTION CHART CARD -->
+            <div id="qualityTrendsCard" style="background: var(--glass-bg); backdrop-filter: blur(14px); border: 1px solid var(--glass-border); border-radius: 18px; padding: 1.5rem; margin-bottom: 1.75rem; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 1rem;">
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 0.6rem;">
+                            <span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: rgba(56, 189, 248, 0.15); color: #38bdf8;">
+                                <i class="fas fa-chart-line"></i>
+                            </span>
+                            <h3 style="font-size: 1.15rem; font-weight: 700; margin: 0; font-family: 'Outfit', sans-serif;">
+                                Динамика эволюции: Handover Rate, Quality Gate и Датасет по неделям
+                            </h3>
+                        </div>
+                        <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0.35rem 0 0 0;">
+                            Отслеживание сокращения передачи человеку (цель &lt; 10%), роста надежности тестов (цель &gt; 95%) и накопления 500+ эталонов
+                        </p>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                        <span id="qReadinessBadge" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.85rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3);">
+                            <i class="fas fa-check-circle"></i> Этап 4: Допущен к автономным рассылкам
+                        </span>
+                        
+                        <button id="qRunEvalsBtn" onclick="runLiveEvalsFromUI()" style="font-size: 0.8rem; font-weight: 600; background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; padding: 0.42rem 0.95rem; border-radius: 20px; display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3); transition: all 0.2s ease;">
+                            <i class="fas fa-play"></i> <span>Запустить аттестацию (36 тестов)</span>
+                        </button>
+                        
+                        <!-- Toggle: Общий вид vs Декомпозиция компонентов -->
+                        <div class="segmented-nav-group" style="padding: 3px;">
+                            <button id="qTrendModeOverviewBtn" class="sub-tab active" onclick="switchTrendMode('overview')" style="font-size: 0.76rem; padding: 0.35rem 0.7rem;" title="Сводный обзор: Gate Score, Handover и Датасет">
+                                <i class="fas fa-layer-group"></i> Сводный
+                            </button>
+                            <button id="qTrendModeBreakdownBtn" class="sub-tab" onclick="switchTrendMode('breakdown')" style="font-size: 0.76rem; padding: 0.35rem 0.7rem;" title="Декомпозиция тренда: Эвалы (40%), Оценки (40%), Автономность (20%)">
+                                <i class="fas fa-sitemap"></i> Слои 3-Pillars
+                            </button>
+                        </div>
+
+                        <div class="segmented-nav-group" style="padding: 3px;">
+                            <button id="qTrendViewChartBtn" class="sub-tab active" onclick="switchTrendView('chart')" style="font-size: 0.78rem; padding: 0.35rem 0.75rem;">
+                                <i class="fas fa-chart-area"></i> График
+                            </button>
+                            <button id="qTrendViewTableBtn" class="sub-tab" onclick="switchTrendView('table')" style="font-size: 0.78rem; padding: 0.35rem 0.75rem;">
+                                <i class="fas fa-table"></i> Таблица
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Фазы зрелости агента (Maturity Phase Ladder) -->
+                <div id="qMaturityPhasesBar" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-bottom: 1rem; font-size: 0.75rem;">
+                    <div id="phase-card-training" style="padding: 0.45rem 0.75rem; border-radius: 8px; background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.2); display: flex; align-items: center; justify-content: space-between;">
+                        <div>
+                            <span style="font-weight: 700; color: #f43f5e;">🛑 0% – 70%: Обучение</span>
+                            <div style="font-size: 0.68rem; color: #94a3b8;">Песочница / Shadow mode</div>
+                        </div>
+                        <span id="phase-badge-training" style="display:none; font-size: 0.65rem; background: #f43f5e; color: #fff; padding: 1px 6px; border-radius: 10px; font-weight: 700;">ТЕКУЩАЯ</span>
+                    </div>
+                    <div id="phase-card-calibration" style="padding: 0.45rem 0.75rem; border-radius: 8px; background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.2); display: flex; align-items: center; justify-content: space-between;">
+                        <div>
+                            <span style="font-weight: 700; color: #f59e0b;">⏳ 70% – 85%: Калибровка</span>
+                            <div style="font-size: 0.68rem; color: #94a3b8;">Под надзором наставника</div>
+                        </div>
+                        <span id="phase-badge-calibration" style="display:none; font-size: 0.65rem; background: #f59e0b; color: #000; padding: 1px 6px; border-radius: 10px; font-weight: 700;">ТЕКУЩАЯ</span>
+                    </div>
+                    <div id="phase-card-pilot" style="padding: 0.45rem 0.75rem; border-radius: 8px; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.2); display: flex; align-items: center; justify-content: space-between;">
+                        <div>
+                            <span style="font-weight: 700; color: #38bdf8;">🚀 85% – 95%: Пилот</span>
+                            <div style="font-size: 0.68rem; color: #94a3b8;">Ограниченный доступ к клиентам</div>
+                        </div>
+                        <span id="phase-badge-pilot" style="display:none; font-size: 0.65rem; background: #38bdf8; color: #000; padding: 1px 6px; border-radius: 10px; font-weight: 700;">ТЕКУЩАЯ</span>
+                    </div>
+                    <div id="phase-card-prod" style="padding: 0.45rem 0.75rem; border-radius: 8px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.2); display: flex; align-items: center; justify-content: space-between;">
+                        <div>
+                            <span style="font-weight: 700; color: #10b981;">🛡️ &ge; 95%: Автономный прод</span>
+                            <div style="font-size: 0.68rem; color: #94a3b8;">Полный допуск без модерации</div>
+                        </div>
+                        <span id="phase-badge-prod" style="display:none; font-size: 0.65rem; background: #10b981; color: #000; padding: 1px 6px; border-radius: 10px; font-weight: 700;">ДОПУЩЕН</span>
+                    </div>
+                </div>
+
+                <!-- Chart Legend (Динамическая для Общего вида и Декомпозиции) -->
+                <div id="qChartLegend" style="display: flex; gap: 1.25rem; flex-wrap: wrap; align-items: center; justify-content: flex-start; margin-bottom: 1rem; font-size: 0.82rem; padding: 0.5rem 0.75rem; background: rgba(15, 23, 42, 0.5); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05);">
+                    <div id="legItemDataset" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: #fbbf24; opacity: 0.7;"></span>
+                        <span style="color: var(--text-muted);">Золотой Датасет (шт., правая шкала)</span>
+                    </div>
+                    <div id="legItemHandover" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="display: inline-block; width: 18px; height: 3px; background: #f43f5e; border-radius: 2px;"></span>
+                        <span style="color: #f43f5e; font-weight: 600;">Handover Rate % (&lt; 10%)</span>
+                    </div>
+                    <div id="legItemGate" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="display: inline-block; width: 18px; height: 3px; background: #10b981; border-radius: 2px;"></span>
+                        <span style="color: #10b981; font-weight: 600;">Composite Quality Gate % (&ge; 85%, столпы &ge; 80%)</span>
+                    </div>
+                    <!-- Дополнительные элементы для режима декомпозиции -->
+                    <div id="legItemEvals" style="display: none; align-items: center; gap: 0.5rem;">
+                        <span style="display: inline-block; width: 18px; height: 3px; background: #38bdf8; border-radius: 2px;"></span>
+                        <span style="color: #38bdf8; font-weight: 600;">🧪 Эвалы (40%)</span>
+                    </div>
+                    <div id="legItemOp" style="display: none; align-items: center; gap: 0.5rem;">
+                        <span style="display: inline-block; width: 18px; height: 3px; background: #ec4899; border-radius: 2px;"></span>
+                        <span style="color: #ec4899; font-weight: 600;">👤 Оценки (40%)</span>
+                    </div>
+                    <div id="legItemAut" style="display: none; align-items: center; gap: 0.5rem;">
+                        <span style="display: inline-block; width: 18px; height: 3px; background: #a78bfa; border-radius: 2px;"></span>
+                        <span style="color: #a78bfa; font-weight: 600;">🛡️ Автономность (20%)</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="color: #c084fc; font-size: 0.85rem;"><i class="fas fa-flag"></i></span>
+                        <span style="color: #c084fc; font-size: 0.75rem;">Релизы &amp; Вехи</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-left: auto;">
+                        <span style="display: inline-block; width: 14px; border-top: 2px dashed rgba(255,255,255,0.3);"></span>
+                        <span style="color: var(--text-muted); font-size: 0.75rem;">Пороги допуска</span>
+                    </div>
+                </div>
+
+                <!-- SVG Interactive Chart Container -->
+                <div id="qTrendChartContainer" style="position: relative; width: 100%; height: 280px; overflow: hidden; border-radius: 12px; background: rgba(11, 15, 23, 0.6); border: 1px solid rgba(255,255,255,0.05);">
+                    <svg id="qTrendSvg" width="100%" height="100%" viewBox="0 0 800 280" preserveAspectRatio="none" style="display: block;"></svg>
+                    <!-- Floating Tooltip -->
+                    <div id="qChartTooltip" style="position: absolute; display: none; pointer-events: none; background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 0.6rem 0.85rem; font-size: 0.78rem; color: #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.5); z-index: 10; backdrop-filter: blur(8px); max-width: 330px; box-sizing: border-box;"></div>
+                </div>
+
+                <!-- Table View (hidden by default) -->
+                <div id="qTrendTableContainer" style="display: none; overflow-x: auto; margin-top: 0.5rem;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1); color: var(--text-muted);">
+                                <th style="padding: 0.75rem 0.5rem;">Неделя</th>
+                                <th style="padding: 0.75rem 0.5rem;">Золотой датасет</th>
+                                <th style="padding: 0.75rem 0.5rem;">Handover Rate</th>
+                                <th style="padding: 0.75rem 0.5rem;">Gate Score (Декомпозиция)</th>
+                                <th style="padding: 0.75rem 0.5rem;">Фаза допуска</th>
+                                <th style="padding: 0.75rem 0.5rem;">Релиз / Веха</th>
+                            </tr>
+                        </thead>
+                        <tbody id="qualityTrendsTableBody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+            <!-- Tabs selector for Quality Module: Feedback Feed vs Few-Shot Database -->
+            <div style="display: flex; gap: 0.75rem; margin-bottom: 1.25rem; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+                <div class="segmented-nav-group">
+                    <button id="q-subtab-feedbacks" class="filter-chip active" onclick="switchQualitySubTab('feedbacks')">
+                        <i class="fas fa-list-ul"></i> Журнал фидбека и ошибок <span id="q-subtab-feedbacks-count" style="font-size: 0.72rem; padding: 1px 6px; border-radius: 8px; background: rgba(255,255,255,0.1); margin-left: 4px;">0</span> <span class="active-indicator"></span>
+                    </button>
+                    <button id="q-subtab-fewshots" class="filter-chip" onclick="switchQualitySubTab('fewshots')">
+                        <i class="fas fa-brain"></i> База эталонов Few-Shot <span id="q-subtab-fewshots-count" style="font-size: 0.72rem; padding: 1px 6px; border-radius: 8px; background: rgba(167,139,250,0.2); color: #c4b5fd; margin-left: 4px;">0</span> <span class="active-indicator"></span>
+                    </button>
+                    <button id="q-subtab-rsi" class="filter-chip" onclick="switchQualitySubTab('rsi')">
+                        <i class="fas fa-history"></i> Версии &amp; 1-Click Rollback <span id="q-subtab-rsi-count" style="font-size: 0.72rem; padding: 1px 6px; border-radius: 8px; background: rgba(244,63,94,0.2); color: #fda4af; margin-left: 4px;">0</span> <span class="active-indicator"></span>
+                    </button>
+                </div>
+
+                <!-- Filters & Search -->
+                <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                    <select id="qFilterBusiness" onchange="loadQualityFlywheelData()" style="padding: 0.5rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.82rem;">
+                        <option value="gladkaya">Гладкая (Косметология)</option>
+                    </select>
+
+                    <select id="qFilterType" onchange="renderQualityData()" style="padding: 0.5rem 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.82rem;">
+                        <option value="all">Все типы откликов</option>
+                        <option value="negative">👎 Только ошибки (дизлайки)</option>
+                        <option value="unpromoted">⚠️ Необработанные ошибки (ждут эталона)</option>
+                        <option value="correction">✏️ Исправления операторов</option>
+                        <option value="positive">👍 Положительные</option>
+                    </select>
+
+                    <div class="search-box" style="margin: 0; min-width: 220px;">
+                        <span class="search-icon"><i class="fas fa-search"></i></span>
+                        <input type="text" id="qSearchInput" placeholder="Поиск по диалогу..." oninput="renderQualityData()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW 1: FEEDBACKS TABLE -->
+            <div id="q-view-feedbacks" style="background: var(--glass-bg); border-radius: 16px; border: 1px solid var(--glass-border); padding: 1.25rem;">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">#</th>
+                                <th style="width: 140px;">Дата / Сессия</th>
+                                <th style="width: 110px;">Статус</th>
+                                <th style="width: 30%;">Запрос клиента</th>
+                                <th>Ответ ассистента / Правка оператора</th>
+                                <th style="width: 190px; text-align: right;">Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="qualityFeedbackTbody">
+                            <tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 2.5rem;">Загрузка оценок качества...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW 2: FEW-SHOT DATABASE TABLE -->
+            <div id="q-view-fewshots" style="display: none; background: var(--glass-bg); border-radius: 16px; border: 1px solid var(--glass-border); padding: 1.25rem;">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 75px;">№ / ID</th>
+                                <th style="width: 130px;">Категория</th>
+                                <th style="width: 32%;">Паттерн вопроса клиента</th>
+                                <th>Утвержденный эталонный ответ (Few-Shot)</th>
+                                <th style="width: 100px; text-align: center;">Статус</th>
+                                <th style="width: 120px; text-align: right;">Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="qualityFewShotTbody">
+                            <tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 2.5rem;">Загрузка базы эталонов...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW 3: RSI VERSION HISTORY & 1-CLICK ROLLBACK -->
+            <div id="q-view-rsi" style="display: none; background: var(--glass-bg); border-radius: 16px; border: 1px solid var(--glass-border); padding: 1.25rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem;">
+                    <div>
+                        <h3 style="font-size: 1.1rem; font-weight: 600; color: #fff; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-shield-alt" style="color: #f43f5e;"></i> История версий промпта и гарантия отката (1-Click Rollback)
+                        </h3>
+                        <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0.35rem 0 0 0;">
+                            Каждая оптимизация промпта сохраняется со снимком до изменений. При любых аномалиях верните стабильную версию ассистента одним нажатием.
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                        <button type="button" class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 6px;" onclick="loadRsiHistory()">
+                            <i class="fas fa-sync-alt"></i> Обновить историю
+                        </button>
+                        <button type="button" id="btnTriggerRsi" class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #10b981, #059669); border: none; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);" onclick="triggerManualRsiCycle()">
+                            <i class="fas fa-bolt"></i> <span>Запустить оптимизацию (RSI)</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 85px;">Итерация</th>
+                                <th style="width: 130px;">Дата</th>
+                                <th style="width: 130px;">Статус</th>
+                                <th style="width: 140px; text-align: center;">Экзамен допуска</th>
+                                <th>Гипотеза &amp; Внесенное правило</th>
+                                <th style="width: 190px; text-align: right;">Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody id="qualityRsiTbody">
+                            <tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 2.5rem;">Загрузка истории версий RSI...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+

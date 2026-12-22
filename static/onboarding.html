@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Методология Онбординга — Умный стажёр Кира | AIDA</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-color: #080711;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent-purple: #a78bfa;
+            --accent-cyan: #00f2fe;
+            --accent-amber: #fbbf24;
+            --accent-emerald: #10b981;
+            --primary-gradient: linear-gradient(135deg, #a78bfa 0%, #6366f1 100%);
+            --cyan-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            --amber-gradient: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            --emerald-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --font-outfit: 'Outfit', 'Inter', sans-serif;
+            --font-inter: 'Inter', sans-serif;
+            --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-inter);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            padding-bottom: 5rem;
+        }
+
+        .bg-glow-top {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80vw;
+            height: 40vw;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.08) 0%, rgba(99, 102, 241, 0.04) 50%, rgba(0, 0, 0, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .bg-glow-mid {
+            position: absolute;
+            top: 45%;
+            right: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.05) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-family: var(--font-outfit);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .nav-brand-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(167, 139, 250, 0.35);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.55rem 1.15rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .nav-btn-outline {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+        }
+
+        .nav-btn-outline:hover {
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .nav-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 0 4rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.45rem 1.25rem;
+            background: rgba(167, 139, 250, 0.1);
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            border-radius: 9999px;
+            color: var(--accent-purple);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        h1 {
+            font-family: var(--font-outfit);
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.25rem;
+            background: linear-gradient(135deg, #ffffff 40%, #c4b5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            font-weight: 300;
+            max-width: 780px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.6;
+        }
+
+        .identity-banner {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(167, 139, 250, 0.25);
+            border-radius: 20px;
+            padding: 1.5rem 2rem;
+            max-width: 820px;
+            margin: 0 auto 3.5rem;
+            backdrop-filter: blur(16px);
+            text-align: left;
+        }
+
+        .identity-avatar {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(167, 139, 250, 0.6);
+            box-shadow: 0 0 24px rgba(167, 139, 250, 0.35);
+            flex-shrink: 0;
+        }
+
+        .identity-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 0.35rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .identity-tag {
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: rgba(167, 139, 250, 0.18);
+            color: #d8b4fe;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .identity-desc {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .section-header {
+            text-align: center;
+            margin: 4rem 0 2.5rem;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-outfit);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #f8fafc;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .rsi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .rsi-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.75rem;
+            backdrop-filter: blur(15px);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rsi-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(167, 139, 250, 0.35);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+        }
+
+        .rsi-card-level {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .level-1 { background: rgba(0, 242, 254, 0.12); color: var(--accent-cyan); border: 1px solid rgba(0, 242, 254, 0.25); }
+        .level-2 { background: rgba(251, 191, 36, 0.12); color: var(--accent-amber); border: 1px solid rgba(251, 191, 36, 0.25); }
+        .level-3 { background: rgba(167, 139, 250, 0.12); color: var(--accent-purple); border: 1px solid rgba(167, 139, 250, 0.25); }
+        .level-4 { background: rgba(16, 185, 129, 0.12); color: var(--accent-emerald); border: 1px solid rgba(16, 185, 129, 0.25); }
+
+        .rsi-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .rsi-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        .stages-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+            margin-bottom: 4rem;
+        }
+
+        .stage-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(15px);
+            display: grid;
+            grid-template-columns: 80px 1fr 260px;
+            gap: 1.75rem;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .stage-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateX(4px);
+        }
+
+        .stage-num-badge {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-outfit);
+            font-weight: 800;
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        .stage-num-badge span {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .stage-badge-1 { background: rgba(0, 242, 254, 0.12); color: var(--accent-cyan); border: 1px solid rgba(0, 242, 254, 0.3); }
+        .stage-badge-2 { background: rgba(251, 191, 36, 0.12); color: var(--accent-amber); border: 1px solid rgba(251, 191, 36, 0.3); }
+        .stage-badge-3 { background: rgba(16, 185, 129, 0.12); color: var(--accent-emerald); border: 1px solid rgba(16, 185, 129, 0.3); }
+        .stage-badge-4 { background: rgba(167, 139, 250, 0.12); color: var(--accent-purple); border: 1px solid rgba(167, 139, 250, 0.3); }
+
+        .stage-content h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 0.4rem;
+        }
+
+        .stage-role-tag {
+            font-size: 0.78rem;
+            color: var(--accent-purple);
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            display: inline-block;
+        }
+
+        .stage-content p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+            line-height: 1.5;
+        }
+
+        .stage-checklist {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+
+        .stage-checklist li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stage-sidebar-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 1.25rem;
+            font-size: 0.82rem;
+        }
+
+        .stage-sidebar-title {
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .stage-sidebar-desc {
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .rule-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 1.75rem;
+            backdrop-filter: blur(15px);
+            position: relative;
+        }
+
+        .rule-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(167, 139, 250, 0.1);
+            color: var(--accent-purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .rule-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 0.5rem;
+        }
+
+        .rule-card p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        .cta-banner {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(167, 139, 250, 0.1) 100%);
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .cta-banner h2 {
+            font-family: var(--font-outfit);
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            color: #f8fafc;
+        }
+
+        .cta-banner p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 650px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 860px) {
+            .stages-container .stage-card {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+            .rsi-grid, .rules-grid {
+                grid-template-columns: 1fr;
+            }
+            h1 { font-size: 2.3rem; }
+            .identity-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .identity-title {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow-top"></div>
+    <div class="bg-glow-mid"></div>
+
+    <header class="nav-bar">
+        <a href="/" class="nav-brand">
+            <div class="nav-brand-badge">✨</div>
+            <span>AIDA • Онбординг</span>
+        </a>
+        <div class="nav-links">
+            <a href="/crm" class="nav-btn nav-btn-outline">
+                <i data-lucide="layout-dashboard"></i>
+                Личный Кабинет CRM
+            </a>
+            <a href="/static/manifesto.html" class="nav-btn nav-btn-outline">
+                <i data-lucide="book-open"></i>
+                Манифест
+            </a>
+            <a href="/crm" class="nav-btn nav-btn-primary">
+                <i data-lucide="sparkles"></i>
+                Начать обучение
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <div class="hero-badge">
+                <i data-lucide="graduation-cap"></i>
+                Методология внедрения «Умный стажёр 2.0»
+            </div>
+            <h1>Фреймворк запуска Киры</h1>
+            <p class="subtitle">
+                Как без страха и технических сложностей передать рутину клиентского сервиса автономному AI-ассистенту с контуром самообучения <strong>RSI</strong>.
+            </p>
+
+            <div class="identity-banner">
+                <img src="/static/kira_avatar.jpg" alt="Кира" class="identity-avatar" onerror="this.src='/static/images/default_avatar.png'">
+                <div>
+                    <div class="identity-title">
+                        <span>Кира</span>
+                        <span class="identity-tag">powered by AIDA</span>
+                    </div>
+                    <p class="identity-desc">
+                        «Выступайте в роли <strong>опытного наставника</strong>. Кира перенимает ваш авторский стиль, знает регламенты студии и, в отличие от человека, запоминает каждую поправку с первого раза и навсегда».
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <h2>🧬 Четыре уровня самообучения RSI</h2>
+                <p>Почему Кира не галлюцинирует и развивается каждый день без привлечения программистов</p>
+            </div>
+
+            <div class="rsi-grid">
+                <div class="rsi-card">
+                    <span class="rsi-card-level level-1">Уровень 1 • Рантайм</span>
+                    <h3>
+                        <i data-lucide="shield-check" style="color: var(--accent-cyan);"></i>
+                        Внутренний цензор (Critic)
+                    </h3>
+                    <p>
+                        Перед отправкой каждого сообщения ассистент «на лету» проверяет дерматологическую безопасность (отказ от агрессивных пилингов при ожогах и повреждённой коже), заземляет цены до копейки и добавляет мягкий Call-to-Action.
+                    </p>
+                </div>
+
+                <div class="rsi-card">
+                    <span class="rsi-card-level level-2">Уровень 2 • Наставничество</span>
+                    <h3>
+                        <i data-lucide="sparkles" style="color: var(--accent-amber);"></i>
+                        Умная память (Few-Shot Curator)
+                    </h3>
+                    <p>
+                        Лайк или исправление наставника в Личном Кабинете автоматически попадают в базу знаний. Алгоритм разрешает смысловые конфликты и архивирует старые прайсы, сохраняя эталонные ответы.
+                    </p>
+                </div>
+
+                <div class="rsi-card">
+                    <span class="rsi-card-level level-3">Уровень 3 • Автономность</span>
+                    <h3>
+                        <i data-lucide="cpu" style="color: var(--accent-purple);"></i>
+                        Ночной экзамен (Meta-Optimizer)
+                    </h3>
+                    <p>
+                        Кира самостоятельно находит трудные диалоги за неделю, улучшает системные инструкции и проходит внутренний «экзамен» на Golden Dataset. Обновление применяется только при скоре 95%+ и нуле регрессий.
+                    </p>
+                </div>
+
+                <div class="rsi-card">
+                    <span class="rsi-card-level level-4">Уровень 4 • Контроль</span>
+                    <h3>
+                        <i data-lucide="award" style="color: var(--accent-emerald);"></i>
+                        Шлюз допуска & 1-Click Rollback
+                    </h3>
+                    <p>
+                        Интегральный индекс <strong>Composite Quality Gate</strong> (85%+) контролирует три столпа (Эвалы, Оценки мастера, Автономность). В любой момент мастер может вернуть прежнюю версию одним нажатием кнопки.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <h2>📌 Четыре этапа внедрения в бизнес</h2>
+                <p>Пошаговый регламент от настройки до автономного извлечения прибыли</p>
+            </div>
+
+            <div class="stages-container">
+                <div class="stage-card">
+                    <div class="stage-num-badge stage-badge-1">
+                        01
+                        <span>Этап</span>
+                    </div>
+                    <div class="stage-content">
+                        <span class="stage-role-tag">Зона ответственности: Разработчик</span>
+                        <h3>Создание стажёра и цифровая безопасность</h3>
+                        <p>Оцифровка прайса, графика, регламентов и включение строгих протоколов безопасности.</p>
+                        <ul class="stage-checklist">
+                            <li><i data-lucide="check" style="color: var(--accent-cyan);"></i> Синхронизация каталога услуг, косметики и прайса</li>
+                            <li><i data-lucide="check" style="color: var(--accent-cyan);"></i> Подключение шлюза WhatsApp и уведомлений в Telegram</li>
+                            <li style="background: rgba(251, 191, 36, 0.08); padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(251, 191, 36, 0.25); margin: 3px 0;">
+                                <i data-lucide="shield-alert" style="color: var(--accent-amber); flex-shrink: 0;"></i>
+                                <span style="color: #fef08a; font-size: 0.83rem;">
+                                    <strong>Обязательно:</strong> на телефоне, который привязывается к Аида, должен быть <strong>платный VPN</strong> (например, <strong>Browsec</strong>) для исключения сбоев и обрывов WhatsApp
+                                </span>
+                            </li>
+                            <li style="background: rgba(56, 189, 248, 0.08); padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.25); margin: 3px 0;">
+                                <i data-lucide="smartphone" style="color: var(--accent-cyan); flex-shrink: 0;"></i>
+                                <span style="color: #e0f2fe; font-size: 0.83rem;">
+                                    <strong>Один телефон для двух номеров:</strong> рабочий номер легко запускается на вашем личном смартфоне за 2 минуты (метод одной SMS или eSIM). <a href="#esim-guide" style="color: var(--accent-cyan); text-decoration: underline; font-weight: 600;">Открыть экспресс-гайд ↓</a>
+                                </span>
+                            </li>
+                            <li><i data-lucide="check" style="color: var(--accent-cyan);"></i> Активация Cognitive Critic и Golden Dataset бенчмарка</li>
+                        </ul>
+                    </div>
+                    <div class="stage-sidebar-box">
+                        <div class="stage-sidebar-title">
+                            <i data-lucide="flag" style="color: var(--accent-cyan);"></i>
+                            Результат этапа
+                        </div>
+                        <div class="stage-sidebar-desc">
+                            Стажёр знает матчасть салона, WhatsApp стабильно подключен через платный VPN и Кира готова к безопасным тренировкам.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage-card">
+                    <div class="stage-num-badge stage-badge-2">
+                        02
+                        <span>Этап</span>
+                    </div>
+                    <div class="stage-content">
+                        <span class="stage-role-tag">Зона ответственности: Заказчик / Мастер</span>
+                        <h3>Обучение с наставником в закрытом контуре</h3>
+                        <p>Калибровка авторского стиля общения (Tone of Voice) и проверка каверзными вопросами.</p>
+                        <ul class="stage-checklist">
+                            <li><i data-lucide="check" style="color: var(--accent-amber);"></i> Мастер задаёт стрессовые вопросы в тестовом чате</li>
+                            <li><i data-lucide="check" style="color: var(--accent-amber);"></i> Одобрение лучших ответов лайком (👍) в CRM</li>
+                            <li><i data-lucide="check" style="color: var(--accent-amber);"></i> Быстрая правка неточных ответов в 1 клик</li>
+                        </ul>
+                    </div>
+                    <div class="stage-sidebar-box">
+                        <div class="stage-sidebar-title">
+                            <i data-lucide="heart" style="color: var(--accent-amber);"></i>
+                            Главная ценность
+                        </div>
+                        <div class="stage-sidebar-desc">
+                            Кира схватывает нюансы вашего авторского подхода и больше никогда не повторяет ошибку.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage-card">
+                    <div class="stage-num-badge stage-badge-3">
+                        03
+                        <span>Этап</span>
+                    </div>
+                    <div class="stage-content">
+                        <span class="stage-role-tag">Зона ответственности: Бета-тест на 10 гостях</span>
+                        <h3>Практика под защитой Quality Gate</h3>
+                        <p>Проверка стажёра на настоящем человеческом поведении без малейшего репутационного риска.</p>
+                        <ul class="stage-checklist">
+                            <li><i data-lucide="check" style="color: var(--accent-emerald);"></i> Подключение к 10 лояльным постоянным клиентам</li>
+                            <li><i data-lucide="check" style="color: var(--accent-emerald);"></i> Мониторинг Quality Gate (&ge; 85%) по 3 столпам</li>
+                            <li><i data-lucide="check" style="color: var(--accent-emerald);"></i> Мягкий перевод на мастера (Handover) при сомнениях</li>
+                        </ul>
+                    </div>
+                    <div class="stage-sidebar-box">
+                        <div class="stage-sidebar-title">
+                            <i data-lucide="shield" style="color: var(--accent-emerald);"></i>
+                            Критерий допуска
+                        </div>
+                        <div class="stage-sidebar-desc">
+                            Эвалы &ge; 80%, одобрение наставника &ge; 80%, автономность &ge; 80%.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage-card">
+                    <div class="stage-num-badge stage-badge-4">
+                        04
+                        <span>Этап</span>
+                    </div>
+                    <div class="stage-content">
+                        <span class="stage-role-tag">Зона ответственности: Полный прод 24/7</span>
+                        <h3>Выход в большую жизнь и автономия</h3>
+                        <p>Масштабирование входящего потока, реактивация базы и ночное самообучение.</p>
+                        <ul class="stage-checklist">
+                            <li><i data-lucide="check" style="color: var(--accent-purple);"></i> Ответ новым лидам за 10 секунд по воронке AIDA</li>
+                            <li><i data-lucide="check" style="color: var(--accent-purple);"></i> Возврат 25–35% «спящих» гостей через умные рассылки</li>
+                            <li><i data-lucide="check" style="color: var(--accent-purple);"></i> Ночной цикл RSI: самообучение на сложных кейсах</li>
+                        </ul>
+                    </div>
+                    <div class="stage-sidebar-box">
+                        <div class="stage-sidebar-title">
+                            <i data-lucide="trending-up" style="color: var(--accent-purple);"></i>
+                            Бизнес-эффект
+                        </div>
+                        <div class="stage-sidebar-desc">
+                            Рост выручки на 30%+, экономия 30+ часов в месяц и безупречный круглосуточный сервис.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <h2>🛡️ Четыре правила наставника</h2>
+                <p>Памятка для мастера для легкого и комфортного взаимодействия со стажёром</p>
+            </div>
+
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <div class="rule-icon"><i data-lucide="hammer"></i></div>
+                    <h3>1. Не бояться ломать</h3>
+                    <p>
+                        Чем больше каверзных, неудобных и стрессовых ситуаций вы смоделируете на 2-м этапе, тем увереннее и безупречнее стажёр покажет себя в бою с реальными гостями.
+                    </p>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-icon"><i data-lucide="target"></i></div>
+                    <h3>2. Принцип одного исправления</h3>
+                    <p>
+                        Не нужно переписывать весь ответ целиком. Достаточно поправить конкретный факт (например: <em>«Биоревитализацию делаем курсом от 3 процедур»</em>), и алгоритм RSI сам встроит это правило.
+                    </p>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-icon"><i data-lucide="phone-forwarded"></i></div>
+                    <h3>3. Право на звонок наставнику</h3>
+                    <p>
+                        При нестандартной жалобе или медицинском противопоказании Кира мягко скажет гостю: <em>«Уточню этот нюанс у Татьяны, она напишет вам лично»</em> и уведомит вас в Telegram.
+                    </p>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-icon"><i data-lucide="rotate-ccw"></i></div>
+                    <h3>4. Гарантия отката (1-Click Rollback)</h3>
+                    <p>
+                        Вы всегда контролируете ситуацию. В личном кабинете сохраняется полная история версий ассистента, и в любой момент можно вернуться к предыдущему стилю одним кликом.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="esim-guide" style="scroll-margin-top: 2rem;">
+            <div class="section-header">
+                <h2>📱 Практикум: Рабочий номер без второго смартфона</h2>
+                <p>Два простых способа совместить личную жизнь и бизнес на одном телефоне — без покупки лишних трубок</p>
+            </div>
+
+            <!-- HIGHLIGHT BANNER: THE 2-MINUTE SMS METHOD -->
+            <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(56, 189, 248, 0.08) 100%); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <span style="width: 42px; height: 42px; border-radius: 12px; background: rgba(16, 185, 129, 0.2); display: flex; align-items: center; justify-content: center; color: var(--accent-emerald);">
+                            <i data-lucide="zap"></i>
+                        </span>
+                        <div>
+                            <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent-emerald); font-weight: 700;">Самый быстрый способ • Рекомендуем</span>
+                            <h3 style="font-size: 1.15rem; font-family: var(--font-outfit); margin: 0; color: #f8fafc;">«Метод одной SMS» за 2 минуты (без салонов связи и без eSIM)</h3>
+                        </div>
+                    </div>
+                    <span style="padding: 0.35rem 0.85rem; border-radius: 20px; background: rgba(16, 185, 129, 0.15); color: #34d399; font-size: 0.8rem; font-weight: 600; border: 1px solid rgba(16, 185, 129, 0.3);">
+                        Никуда ехать не нужно
+                    </span>
+                </div>
+                <p style="font-size: 0.88rem; color: #cbd5e1; line-height: 1.5; margin-bottom: 1rem;">
+                    Мессенджерам (MAX, WhatsApp) сим-карта внутри телефона <strong>не нужна постоянно</strong>. Она нужна ровно на 30 секунд — чтобы принять одну входящую СМС с кодом:
+                </p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem;">
+                    <div style="background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 0.9rem;">
+                        <div style="color: #34d399; font-weight: 700; font-size: 0.84rem; margin-bottom: 0.3rem;">1. Симку — во второй телефон</div>
+                        <div style="font-size: 0.8rem; color: #94a3b8; line-height: 1.45;">
+                            Вставьте рабочую симку на пару минут в телефон мужа, дочки или любой кнопочник, просто чтобы поймать сеть.
+                        </div>
+                    </div>
+                    <div style="background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 0.9rem;">
+                        <div style="color: #38bdf8; font-weight: 700; font-size: 0.84rem; margin-bottom: 0.3rem;">2. Откройте приложение</div>
+                        <div style="font-size: 0.8rem; color: #94a3b8; line-height: 1.45;">
+                            На своём личном смартфоне в MAX нажмите <em>«Добавить аккаунт»</em> (или скачайте <strong>WhatsApp Business</strong>).
+                        </div>
+                    </div>
+                    <div style="background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 0.9rem;">
+                        <div style="color: #fbbf24; font-weight: 700; font-size: 0.84rem; margin-bottom: 0.3rem;">3. Примите код и готово!</div>
+                        <div style="font-size: 0.8rem; color: #94a3b8; line-height: 1.45;">
+                            Вводите рабочий номер, код прилетает на телефон близкого. Вводите код — рабочий мессенджер работает у вас на телефоне.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
+                <!-- Card 1: Myth & Reality -->
+                <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.85rem;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <span style="width: 40px; height: 40px; border-radius: 10px; background: rgba(56, 189, 248, 0.15); display: flex; align-items: center; justify-content: center; color: var(--accent-cyan);">
+                            <i data-lucide="smartphone"></i>
+                        </span>
+                        <h3 style="font-size: 1.05rem; font-family: var(--font-outfit); margin: 0; color: #f8fafc;">Миф: нужен второй телефон</h3>
+                    </div>
+                    <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; margin: 0;">
+                        Частый страх: <em>«У меня iPhone, в него нельзя вставить вторую симку, придется покупать второй Android»</em>. <br><br>
+                        <strong style="color: #38bdf8;">Реальность:</strong> вам вообще не нужно покупать второй аппарат! Все мессенджеры и ассистент Кира спокойно работают на одном телефоне.
+                    </p>
+                </div>
+
+                <!-- Card 2: eSIM Method -->
+                <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.85rem;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <span style="width: 40px; height: 40px; border-radius: 10px; background: rgba(167, 139, 250, 0.15); display: flex; align-items: center; justify-content: center; color: var(--accent-purple);">
+                            <i data-lucide="qr-code"></i>
+                        </span>
+                        <h3 style="font-size: 1.05rem; font-family: var(--font-outfit); margin: 0; color: #f8fafc;">Способ 2: eSIM (для звонков)</h3>
+                    </div>
+                    <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; margin: 0;">
+                        Если вы хотите принимать ещё и обычные сотовые звонки на рабочий номер прямо на Айфоне:
+                    </p>
+                    <ol style="font-size: 0.84rem; color: var(--text-secondary); line-height: 1.5; margin: 0; padding-left: 1.2rem;">
+                        <li>В салоне оператора (Билайн, МТС, Мегафон) с паспортом скажите: <em>«Замените пластик на eSIM»</em>.</li>
+                        <li>Наведите камеру смартфона на выданный QR-код ➔ нажмите <em>«Добавить тариф»</em>. Готово!</li>
+                    </ol>
+                </div>
+
+                <!-- Card 3: Dual WhatsApp -->
+                <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.5rem; display: flex-direction: column; gap: 0.85rem;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <span style="width: 40px; height: 40px; border-radius: 10px; background: rgba(16, 185, 129, 0.15); display: flex; align-items: center; justify-content: center; color: var(--accent-emerald);">
+                            <i data-lucide="message-square"></i>
+                        </span>
+                        <h3 style="font-size: 1.05rem; font-family: var(--font-outfit); margin: 0; color: #f8fafc;">Два мессенджера на одном экране</h3>
+                    </div>
+                    <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; margin: 0;">
+                        Вам не нужно смешивать личные переписки и заявки гостей:
+                    </p>
+                    <ul style="font-size: 0.86rem; color: var(--text-secondary); line-height: 1.55; margin: 0.4rem 0 0 0; padding-left: 1.2rem;">
+                        <li><strong>В MAX:</strong> несколько профилей внутри одного приложения.</li>
+                        <li><strong>В WhatsApp:</strong> обычный зеленый WhatsApp для личного + официальный бесплатный <strong>WhatsApp Business</strong> для рабочего.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 4: Phone broken right now? -->
+                <div style="background: rgba(251, 191, 36, 0.05); border: 1px solid rgba(251, 191, 36, 0.25); border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.85rem;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <span style="width: 40px; height: 40px; border-radius: 10px; background: rgba(251, 191, 36, 0.15); display: flex; align-items: center; justify-content: center; color: var(--accent-amber);">
+                            <i data-lucide="phone-forwarded"></i>
+                        </span>
+                        <h3 style="font-size: 1.05rem; font-family: var(--font-outfit); margin: 0; color: #fef08a;">Телефон в ремонте прямо сейчас?</h3>
+                    </div>
+                    <p style="font-size: 0.88rem; color: #fef3c7; line-height: 1.5; margin: 0;">
+                        Если рабочий аппарат сдан в ремонт, а на номер идет реклама с баннеров и сайта:
+                    </p>
+                    <div style="font-size: 0.84rem; color: #fef9c3; line-height: 1.5; background: rgba(251, 191, 36, 0.1); padding: 0.75rem 0.9rem; border-radius: 10px; border: 1px dashed rgba(251, 191, 36, 0.4);">
+                        ⚡ <strong>Срочный шаг:</strong> наберите команду <code>**21*+7[ваш_номер]#</code> или включите в личном кабинете <strong>переадресацию звонков</strong> на личный телефон. Звонки не потеряются!
+                    </div>
+                    <p style="font-size: 0.82rem; color: var(--text-secondary); margin: 0;">
+                        Ассистент Кира работает в облаке — когда телефон починят, повторно ничего настраивать не придётся.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin-top: 2rem;">
+            <div style="background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 16px; padding: 1.5rem;">
+                <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem;">
+                    <span style="width: 40px; height: 40px; border-radius: 10px; background: rgba(56, 189, 248, 0.15); display: flex; align-items: center; justify-content: center; color: var(--accent-cyan);">
+                        <i data-lucide="shield-alert"></i>
+                    </span>
+                    <div>
+                        <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent-cyan); font-weight: 700;">Чек-лист безопасности аккаунта</span>
+                        <h3 style="font-size: 1.1rem; font-family: var(--font-outfit); margin: 0; color: #f8fafc;">Важно перед запуском реактивации в MAX / WhatsApp</h3>
+                    </div>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.55; margin: 0 0 1rem 0;">
+                    Мы подключаем ваш рабочий номер, чтобы клиенты видели привычный контакт мастера — это даёт максимальную конверсию в запись. Но у мессенджеров строгие антиспам-фильтры для личных аккаунтов, поэтому AIDA работает в щадящем режиме: отправляет не более <strong>10–15 персонализированных сообщений в день</strong> со случайными паузами.
+                </p>
+                <ol style="font-size: 0.88rem; color: #e2e8f0; line-height: 1.6; margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem;">
+                    <li><strong>Только тёплая база с согласием:</strong> для запуска берём только тех клиентов, которые уже были у вас и давали согласие на связь (152-ФЗ и 38-ФЗ).</li>
+                    <li><strong>Отдельный номер для старых баз (500+ контактов):</strong> если вы планируете массовую рассылку по старой базе, рекомендуем завести под эти задачи отдельный рабочий номер, чтобы не подвергать риску основной телефон.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="cta-banner">
+            <h2>Готовы познакомиться с Кирой?</h2>
+            <p>
+                Перейдите в Личный Кабинет, проверьте регламенты вашей клиники и начните первый диалог со стажёром прямо сейчас.
+            </p>
+            <div class="cta-actions">
+                <a href="/crm" class="nav-btn nav-btn-primary" style="padding: 0.85rem 2rem; font-size: 1rem;">
+                    <i data-lucide="layout-dashboard"></i>
+                    Открыть Личный Кабинет CRM
+                </a>
+                <a href="/static/manifesto.html" class="nav-btn nav-btn-outline" style="padding: 0.85rem 2rem; font-size: 1rem;">
+                    <i data-lucide="sparkles"></i>
+                    Читать Бренд-манифест
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+        <!-- ==================================================================== -->
+        <!-- SECTION: AI MODELS, SMART ROUTING & PLAYGROUND                       -->
+        <!-- ==================================================================== -->
+        <div id="section-models" class="view-section">
+            <!-- Header Controls Panel -->
+            <div class="controls-panel" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                <div>
+                    <h2 style="font-size: 1.3rem; font-family: 'Outfit', sans-serif; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-microchip" style="color: #38bdf8;"></i> AI Модели, Умный Роутинг &amp; Лаборатория
+                    </h2>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0.25rem 0 0 0;">
+                        Управление каскадом нейросетей, отказоустойчивый Fallback, сравнение ответов Side-by-Side и аттестационные экзамены
+                    </p>
+                </div>
+                <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                    <span id="routerFailoverBadge" style="font-size: 0.78rem; padding: 5px 12px; border-radius: 12px; background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3);">
+                        <i class="fas fa-shield-alt"></i> Защита 100% аптайма активна
+                    </span>
+                    <button class="btn-primary" style="background: linear-gradient(135deg, #0284c7, #0369a1); font-size: 0.82rem; padding: 0.5rem 1.1rem;" onclick="saveRouterConfiguration()">
+                        <i class="fas fa-save"></i> Сохранить матрицу
+                    </button>
+                    <button class="btn-secondary" onclick="loadRouterConfiguration()" title="Обновить конфигурацию">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 1. Матрица Двухуровневого Роутинга & Fallback -->
+            <div style="background: var(--glass-bg); border-radius: 18px; border: 1px solid var(--glass-border); padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 8px 32px rgba(0,0,0,0.25);">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
+                    <div>
+                        <h3 style="margin: 0; font-size: 1.15rem; font-family: 'Outfit', sans-serif; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-network-wired" style="color: #38bdf8;"></i> Двухуровневая матрица моделей &amp; Отказоустойчивый Fallback
+                        </h3>
+                        <p style="margin: 0.35rem 0 0 0; font-size: 0.82rem; color: var(--text-muted);">
+                            Работает через единый API-ключ AI-Tunnel. При отказе или перегрузке Primary модели система автоматически за 0.2 сек подхватывает Fallback без прерывания диалога.
+                        </p>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem;">
+                    <!-- КАРТОЧКА TIER 1: РУТИНА & ЭКОНОМИЯ -->
+                    <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 14px; padding: 1.2rem;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem;">
+                            <span style="font-weight: 700; color: #38bdf8; font-size: 0.95rem; display: flex; align-items: center; gap: 0.4rem;">
+                                <i class="fas fa-bolt"></i> Уровень 1: Быстрый &amp; Экономный
+                            </span>
+                            <span style="font-size: 0.72rem; padding: 2px 8px; border-radius: 6px; background: rgba(56, 189, 248, 0.15); color: #7dd3fc;">~85% трафика</span>
+                        </div>
+                        <p style="font-size: 0.78rem; color: #94a3b8; margin-bottom: 1rem; line-height: 1.4;">
+                            FAQ, запись, график работы, уточнения времени, короткие ответы. Максимальная скорость и минимальная стоимость.
+                        </p>
+                        <div style="margin-bottom: 0.85rem;">
+                            <label style="display: block; font-size: 0.75rem; color: #cbd5e1; margin-bottom: 4px;">Основная модель (Primary):</label>
+                            <select id="sel_tier1_primary" style="width: 100%; padding: 0.5rem 0.65rem; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff; font-size: 0.82rem;">
+                                <option value="deepseek-v4-flash" selected>DeepSeek V4 Flash (3.36 ₽ / 1M токенов — рекордная экономия)</option>
+                                <option value="qwen3.7-flash">Qwen 3.7 Flash (12 ₽ / 1M)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 0.75rem; color: #f59e0b; margin-bottom: 4px;">
+                                <i class="fas fa-life-ring"></i> Резерв при сбое / 503 (Fallback):
+                            </label>
+                            <select id="sel_tier1_fallback" style="width: 100%; padding: 0.5rem 0.65rem; background: rgba(0,0,0,0.4); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 8px; color: #fbbf24; font-size: 0.82rem;">
+                                <option value="qwen3.7-flash" selected>Qwen 3.7 Flash (Мгновенный подхват Alibaba)</option>
+                                <option value="deepseek-v4-flash">DeepSeek V4 Flash</option>
+                                <option value="qwen3.7-plus">Qwen 3.7 Plus</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- КАРТОЧКА TIER 2: СЛОЖНЫЕ ПЕРЕГОВОРЫ & ВОЗРАЖЕНИЯ -->
+                    <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(167, 139, 250, 0.25); border-radius: 14px; padding: 1.2rem;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem;">
+                            <span style="font-weight: 700; color: #c084fc; font-size: 0.95rem; display: flex; align-items: center; gap: 0.4rem;">
+                                <i class="fas fa-brain"></i> Уровень 2: Эксперт &amp; Сложные переговоры
+                            </span>
+                            <span style="font-size: 0.72rem; padding: 2px 8px; border-radius: 6px; background: rgba(167, 139, 250, 0.15); color: #d8b4fe;">~15% трафика</span>
+                        </div>
+                        <p style="font-size: 0.78rem; color: #94a3b8; margin-bottom: 1rem; line-height: 1.4;">
+                            Претензии, возражения по ценам, торг, сложные медицинские консультации по коже, длинные диалоги.
+                        </p>
+                        <div style="margin-bottom: 0.85rem;">
+                            <label style="display: block; font-size: 0.75rem; color: #cbd5e1; margin-bottom: 4px;">Основная модель (Primary):</label>
+                            <select id="sel_tier2_primary" style="width: 100%; padding: 0.5rem 0.65rem; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff; font-size: 0.82rem;">
+                                <option value="deepseek-v4-flash" selected>DeepSeek V4 Flash (Оптимум: скорость, эмпатия, точность)</option>
+                                <option value="deepseek-v4-pro">DeepSeek V4 Pro (Флагманский ризонер)</option>
+                                <option value="qwen3.7-plus">Qwen 3.7 Plus</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 0.75rem; color: #f59e0b; margin-bottom: 4px;">
+                                <i class="fas fa-life-ring"></i> Резерв при сбое / 503 (Fallback):
+                            </label>
+                            <select id="sel_tier2_fallback" style="width: 100%; padding: 0.5rem 0.65rem; background: rgba(0,0,0,0.4); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 8px; color: #fbbf24; font-size: 0.82rem;">
+                                <option value="qwen3.7-plus" selected>Qwen 3.7 Plus (Флагманский резерв Alibaba)</option>
+                                <option value="deepseek-v4-pro">DeepSeek-V3</option>
+                                <option value="qwen3.7-flash">Qwen 3.7 Flash</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. ИНТЕРАКТИВНЫЙ PLAYGROUND (Сравнение моделей Side-by-Side) -->
+            <div style="background: var(--glass-bg); border-radius: 18px; border: 1px solid var(--glass-border); padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 8px 32px rgba(0,0,0,0.25);">
+                <div style="margin-bottom: 1.25rem;">
+                    <h3 style="margin: 0; font-size: 1.15rem; font-family: 'Outfit', sans-serif; display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-balance-scale" style="color: #fbbf24;"></i> AI Playground: Сравнение DeepSeek vs Qwen Бок о Бок
+                    </h3>
+                    <p style="margin: 0.35rem 0 0 0; font-size: 0.82rem; color: var(--text-muted);">
+                        Введите реальную фразу клиента и нажмите «Запустить сравнение». Обе модели ответят параллельно через единый API-ключ с замером скорости (сек) и точной стоимости в рублях.
+                    </p>
+                </div>
+
+                <!-- Ввод запроса -->
+                <div style="margin-bottom: 1.25rem;">
+                    <div style="display: flex; gap: 0.5rem; margin-bottom: 0.6rem;">
+                        <textarea id="pgUserMessage" rows="2" placeholder="Например: Здравствуйте! Сколько стоит чистка лица и есть ли запись на субботу после 15:00?" style="width: 100%; padding: 0.75rem 1rem; background: rgba(0,0,0,0.35); border: 1px solid var(--border-color); border-radius: 10px; color: #fff; font-size: 0.88rem; font-family: inherit; resize: vertical;"></textarea>
+                        <button id="btnRunPgCompare" class="btn-primary" style="background: linear-gradient(135deg, #f59e0b, #d97706); padding: 0 1.5rem; white-space: nowrap; font-weight: 600;" onclick="runPlaygroundComparison()">
+                            <i class="fas fa-play"></i> Сравнить модели
+                        </button>
+                    </div>
+                    <!-- Быстрые пресеты для теста -->
+                    <div style="display: flex; gap: 0.4rem; flex-wrap: align-items: center;">
+                        <span style="font-size: 0.72rem; color: var(--text-muted);">Быстрые пресеты:</span>
+                        <button type="button" class="sub-tab" style="font-size: 0.72rem; padding: 2px 8px;" onclick="setPgPreset('Запись на субботу: Здравствуйте! Хочу записаться на глубокую чистку лица в эту субботу во второй половине дня.')">📅 Запись на чистку</button>
+                        <button type="button" class="sub-tab" style="font-size: 0.72rem; padding: 2px 8px;" onclick="setPgPreset('Возражение по цене: Почему у вас чистка стоит дороже, чем в других студиях? Дайте скидку 30%, тогда приду.')">💰 Возражение: Дорого</button>
+                        <button type="button" class="sub-tab" style="font-size: 0.72rem; padding: 2px 8px;" onclick="setPgPreset('Претензия: После вчерашней процедуры у меня покраснела щека! Что делать, вы мне кожу не сожгли?')">⚠️ Претензия/Тревога</button>
+                    </div>
+                </div>
+
+                <!-- Параллельные колонки Side-by-Side -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+                    <!-- КОЛОНКА А -->
+                    <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 12px; padding: 1rem; display: flex; flex-direction: column;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem;">
+                            <span style="font-weight: 700; color: #38bdf8; font-size: 0.88rem;">
+                                <i class="fas fa-robot"></i> Модель А:
+                            </span>
+                            <select id="pgModelA" style="padding: 3px 8px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; color: #fff; font-size: 0.78rem;">
+                                <option value="deepseek-v4-flash" selected>DeepSeek V4 Flash</option>
+                                <option value="deepseek-v4-pro">DeepSeek V4 Pro</option>
+                                <option value="qwen3.7-flash">Qwen 3.7 Flash</option>
+                                <option value="qwen3.7-plus">Qwen 3.7 Plus</option>
+                            </select>
+                        </div>
+                        <!-- Метрики Модели А -->
+                        <div id="pgMetaA" style="display: flex; gap: 1rem; font-size: 0.75rem; color: #94a3b8; margin-bottom: 0.75rem; background: rgba(0,0,0,0.3); padding: 6px 10px; border-radius: 6px;">
+                            <span>⏱ Время: <strong id="pgLatencyA" style="color: #fff;">-- сек</strong></span>
+                            <span>🪙 Токены: <strong id="pgTokensA" style="color: #fff;">--</strong></span>
+                            <span>₽ Стоимость: <strong id="pgCostA" style="color: #10b981;">-- ₽</strong></span>
+                        </div>
+                        <!-- Окно ответа Модели А -->
+                        <div id="pgResponseA" style="flex: 1; min-height: 140px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 0.85rem; font-size: 0.85rem; line-height: 1.5; color: #e2e8f0; white-space: pre-wrap;">
+                            Нажмите «Сравнить модели», чтобы сгенерировать ответ...
+                        </div>
+                    </div>
+
+                    <!-- КОЛОНКА Б -->
+                    <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(245, 158, 11, 0.2); border-radius: 12px; padding: 1rem; display: flex; flex-direction: column;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem;">
+                            <span style="font-weight: 700; color: #fbbf24; font-size: 0.88rem;">
+                                <i class="fas fa-robot"></i> Модель Б:
+                            </span>
+                            <select id="pgModelB" style="padding: 3px 8px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; color: #fff; font-size: 0.78rem;">
+                                <option value="qwen3.7-flash" selected>Qwen 3.7 Flash</option>
+                                <option value="qwen3.7-plus">Qwen 3.7 Plus</option>
+                                <option value="deepseek-v4-flash">DeepSeek V4 Flash</option>
+                                <option value="deepseek-v4-pro">DeepSeek V4 Pro</option>
+                            </select>
+                        </div>
+                        <!-- Метрики Модели Б -->
+                        <div id="pgMetaB" style="display: flex; gap: 1rem; font-size: 0.75rem; color: #94a3b8; margin-bottom: 0.75rem; background: rgba(0,0,0,0.3); padding: 6px 10px; border-radius: 6px;">
+                            <span>⏱ Время: <strong id="pgLatencyB" style="color: #fff;">-- сек</strong></span>
+                            <span>🪙 Токены: <strong id="pgTokensB" style="color: #fff;">--</strong></span>
+                            <span>₽ Стоимость: <strong id="pgCostB" style="color: #10b981;">-- ₽</strong></span>
+                        </div>
+                        <!-- Окно ответа Модели Б -->
+                        <div id="pgResponseB" style="flex: 1; min-height: 140px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 0.85rem; font-size: 0.85rem; line-height: 1.5; color: #e2e8f0; white-space: pre-wrap;">
+                            Нажмите «Сравнить модели», чтобы сгенерировать ответ...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. ЭКСПРЕСС-БЕНЧМАРК (EVALS НА ЭТАЛОНАХ КИРЫ) -->
+            <div style="background: var(--glass-bg); border-radius: 18px; border: 1px solid var(--glass-border); padding: 1.5rem; box-shadow: 0 8px 32px rgba(0,0,0,0.25);">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
+                    <div>
+                        <h3 style="margin: 0; font-size: 1.15rem; font-family: 'Outfit', sans-serif; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-check-double" style="color: #10b981;"></i> Экспресс-экзамен модели (Evals Benchmark)
+                        </h3>
+                        <p style="margin: 0.35rem 0 0 0; font-size: 0.82rem; color: var(--text-muted);">
+                            Автоматический прогон 5 контрольных сценариев Киры (запись, цены, перенос, возражения, конфликты) для проверки готовности модели к проду.
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                        <select id="bmModelSelect" style="padding: 0.45rem 0.75rem; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff; font-size: 0.82rem;">
+                            <option value="deepseek-v4-flash" selected>Тестировать DeepSeek V4 Flash</option>
+                            <option value="deepseek-v4-pro">Тестировать DeepSeek V4 Pro</option>
+                            <option value="qwen3.7-flash">Тестировать Qwen 3.7 Flash</option>
+                            <option value="qwen3.7-plus">Тестировать Qwen 3.7 Plus</option>
+                        </select>
+                        <button id="btnRunBenchmark" class="btn-primary" style="background: linear-gradient(135deg, #10b981, #059669); font-size: 0.82rem; padding: 0.45rem 1.2rem; font-weight: 600;" onclick="runModelsBenchmark()">
+                            <i class="fas fa-graduation-cap"></i> Запустить экзамен
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Результаты Бенчмарка -->
+                <div id="bmResultsContainer" style="display: none; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 12px; padding: 1.25rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.85rem;">
+                        <div>
+                            <span style="font-size: 0.82rem; color: #94a3b8;">Итоговый балл (Pass Rate):</span>
+                            <div id="bmScoreText" style="font-size: 1.6rem; font-weight: 800; color: #10b981; font-family: 'Outfit', sans-serif;">—</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <span style="font-size: 0.82rem; color: #94a3b8;">Затраты на экзамен:</span>
+                            <div id="bmCostText" style="font-size: 1.1rem; font-weight: 700; color: #fbbf24;">—</div>
+                        </div>
+                    </div>
+                    <div id="bmCasesList" style="display: flex; flex-direction: column; gap: 0.65rem;">
+                        <!-- Заполняется динамически через JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+

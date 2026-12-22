@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инженер выездного внедрения ИИ — Рост прибыли без рисков</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0b0a16;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f3f4f6;
+            --text-secondary: #a1a1aa;
+            --accent-purple: #7c4dff;
+            --accent-cyan: #00f0ff;
+            --accent-green: #10b981;
+            --purple-glow: rgba(124, 77, 255, 0.15);
+            --cyan-glow: rgba(0, 240, 255, 0.1);
+            --gradient-primary: linear-gradient(135deg, #00f0ff 0%, #7c4dff 100%);
+            --gradient-card: linear-gradient(135deg, rgba(20, 18, 38, 0.7) 0%, rgba(12, 11, 22, 0.9) 100%);
+            --font-outfit: 'Outfit', sans-serif;
+            --font-sans: 'Montserrat', 'Inter', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Glows */
+        .glow-1 {
+            position: absolute;
+            top: -10%;
+            right: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(124, 77, 255, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glow-2 {
+            position: absolute;
+            top: 40%;
+            left: -20%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glow-3 {
+            position: absolute;
+            bottom: 5%;
+            right: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.05) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--card-border);
+            background: rgba(11, 10, 22, 0.7);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-outfit);
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-nav {
+            padding: 0.6rem 1.25rem;
+            border-radius: 8px;
+            border: 1px solid var(--accent-cyan);
+            background: rgba(0, 240, 255, 0.05);
+            color: var(--accent-cyan);
+            font-weight: 600;
+            font-family: var(--font-sans);
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .btn-nav:hover {
+            background: var(--accent-cyan);
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 0 5rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .badge-hero {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            background: rgba(124, 77, 255, 0.1);
+            border: 1px solid rgba(124, 77, 255, 0.3);
+            border-radius: 9999px;
+            color: #b388ff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        h1 {
+            font-family: var(--font-outfit);
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.15;
+            max-width: 900px;
+            margin: 0 auto 1.5rem auto;
+            background: linear-gradient(135deg, #ffffff 40%, #c7d2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 750px;
+            margin: 0 auto 3rem auto;
+            font-weight: 400;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-family: var(--font-sans);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: #08070f;
+            border: none;
+            box-shadow: 0 4px 20px rgba(0, 240, 255, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Sections General */
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: var(--font-outfit);
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Problem Section (Grid of Pain) */
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .pain-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pain-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #ef4444; /* red */
+            opacity: 0.6;
+        }
+
+        .pain-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(239, 68, 68, 0.3);
+            box-shadow: 0 10px 30px rgba(239, 68, 68, 0.05);
+        }
+
+        .pain-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pain-title {
+            font-family: var(--font-outfit);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .pain-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Solution Section */
+        .sol-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+
+        .sol-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .sol-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-primary);
+        }
+
+        .sol-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .sol-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .sol-badge {
+            padding: 0.35rem 0.75rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 9999px;
+            color: var(--accent-green);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .sol-title {
+            font-family: var(--font-outfit);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .sol-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .sol-list-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .sol-list-item i {
+            color: var(--accent-cyan);
+            margin-top: 0.3rem;
+            font-size: 1.1rem;
+        }
+
+        .sol-list-text h4 {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .sol-list-text p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Comparison Table Section */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+            background: rgba(12, 11, 22, 0.6);
+        }
+
+        .compare-table th, .compare-table td {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .compare-table th {
+            background: rgba(20, 18, 38, 0.9);
+            font-family: var(--font-outfit);
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .compare-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .compare-table td.highlight, .compare-table th.highlight {
+            background: rgba(124, 77, 255, 0.08);
+            border-left: 2px solid var(--accent-purple);
+            border-right: 2px solid var(--accent-purple);
+        }
+
+        .compare-table tr:hover td {
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .compare-table tr:hover td.highlight {
+            background: rgba(124, 77, 255, 0.12);
+        }
+
+        .text-accent-cyan {
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        .text-accent-green {
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        /* Calculator Section */
+        .calc-container {
+            background: var(--gradient-card);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 3.5rem;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        @media (max-width: 900px) {
+            .calc-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                padding: 2rem;
+            }
+        }
+
+        .slider-group {
+            margin-bottom: 2.5rem;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .slider-label {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .slider-val {
+            font-family: var(--font-outfit);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            background: rgba(0, 240, 255, 0.06);
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+        }
+
+        .range-slider {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+            outline: none;
+            -webkit-appearance: none;
+            accent-color: var(--accent-cyan);
+        }
+
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+            transition: var(--transition);
+        }
+
+        .range-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .calc-results {
+            background: rgba(124, 77, 255, 0.05);
+            border: 1px solid rgba(124, 77, 255, 0.2);
+            border-radius: 16px;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calc-results::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(124, 77, 255, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+            pointer-events: none;
+        }
+
+        .result-item {
+            margin-bottom: 2rem;
+        }
+
+        .result-item:last-child {
+            margin-bottom: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+        }
+
+        .res-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .res-value {
+            font-family: var(--font-outfit);
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1;
+        }
+
+        .res-value.highlight-green {
+            color: var(--accent-green);
+            text-shadow: 0 0 15px rgba(16, 185, 129, 0.25);
+        }
+
+        .res-value.highlight-cyan {
+            color: var(--accent-cyan);
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
+        }
+
+        .payback-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-green);
+            background: rgba(16, 185, 129, 0.1);
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        /* FAQ Accordion Section */
+        .faq-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--gradient-card);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            margin-bottom: 1.25rem;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .faq-header {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .faq-question {
+            font-family: var(--font-outfit);
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .faq-icon-box {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .faq-icon-box i {
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .faq-content-inner {
+            padding: 0 2rem 2rem 2rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .faq-item.active {
+            border-color: rgba(124, 77, 255, 0.3);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .faq-item.active .faq-icon-box {
+            background: var(--accent-purple);
+            color: #fff;
+        }
+
+        .faq-item.active .faq-icon-box i {
+            transform: rotate(180deg);
+        }
+
+        /* Lead Form Section */
+        .form-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 2px;
+            background: var(--gradient-primary);
+        }
+
+        .form-title {
+            font-family: var(--font-outfit);
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .form-desc {
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .form-input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 0.9rem 1.2rem;
+            color: #fff;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+        }
+
+        .btn-submit {
+            width: 100%;
+            justify-content: center;
+            padding: 1.1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Toast feedback */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent-green);
+            color: #fff;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--card-border);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            background: rgba(5, 4, 10, 0.8);
+        }
+
+        .footer p {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            list-style: none;
+        }
+
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-link:hover {
+            color: #fff;
+        }
+
+        .footer-highlight {
+            color: var(--accent-cyan);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+    <div class="glow-3"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-brain"></i>
+                <span>AI.Администратор</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#pain" class="nav-link">Проблемы</a></li>
+                <li><a href="#solution" class="nav-link">Решение FDE</a></li>
+                <li><a href="#compare" class="nav-link">Сравнение</a></li>
+                <li><a href="#calculator" class="nav-link">Калькулятор ROI</a></li>
+                <li><a href="#faq" class="nav-link">Вопросы</a></li>
+                <li><a href="index.html" class="btn-nav"><i class="fa-solid fa-gamepad"></i> Демо-стенд</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <div class="badge-hero">
+                <i class="fa-solid fa-user-shield"></i> Внедрение с гарантией на месте
+            </div>
+            <h1>ИИ-автоматизация вашего бизнеса без посредников и рисков</h1>
+            <p class="hero-desc">
+                Разработка, настройка и запуск индивидуального ИИ-администратора в вашем офисе. 
+                Бизнес-консалтинг и кодинг в одном лице — от анализа ваших процессов до обучения сотрудников за 1–2 дня.
+            </p>
+            <div class="hero-buttons">
+                <a href="#audit" class="btn btn-primary">
+                    <i class="fa-solid fa-arrow-right"></i> Записаться на экспресс-аудит
+                </a>
+                <a href="#calculator" class="btn btn-secondary">
+                    <i class="fa-solid fa-calculator"></i> Рассчитать окупаемость
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section: Pain Points (Why cheap options fail) -->
+    <section class="section" id="pain">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Кошмар стандартных IT-внедрений</h2>
+                <p class="section-subtitle">
+                    Почему дешевые удаленные настройки за 5 000 ₽ или жесткие федеральные сервисы не приносят реальной прибыли бизнесу.
+                </p>
+            </div>
+            <div class="pain-grid">
+                <div class="pain-card">
+                    <div class="pain-icon"><i class="fa-solid fa-shuffle"></i></div>
+                    <h3 class="pain-title">Жонглирование фрилансерами</h3>
+                    <p class="pain-text">
+                        Вам приходится нанимать бизнес-аналитика для ТЗ, программиста для кода и интегратора для баз данных. 
+                        При сбое они винят друг друга, а вы теряете время и деньги на координацию.
+                    </p>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-icon"><i class="fa-solid fa-box-open"></i></div>
+                    <h3 class="pain-title">Мертвые федеральные «коробки»</h3>
+                    <p class="pain-text">
+                        Крупные компании продадут вам стандартного робота удаленно и оставят наедине с API-документацией. 
+                        Они никогда не адаптируют систему под ваши сложные офлайн-сценарии.
+                    </p>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-icon"><i class="fa-solid fa-user-slash"></i></div>
+                    <h3 class="pain-title">Саботаж со стороны сотрудников</h3>
+                    <p class="pain-text">
+                        Внедренный удаленно бот ломает привычный рабочий процесс. Персонал не понимает, как с ним работать, 
+                        боится ошибок и в итоге саботирует систему, возвращаясь к ручным Excel-таблицам.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: The FDE Solution (Goldmine) -->
+    <section class="section" id="solution" style="background: rgba(255, 255, 255, 0.01); border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Модель Forward Deployed Loop («Золотая жила»)</h2>
+                <p class="section-subtitle">
+                    Единственный способ внедрить ИИ со 100% успехом — работать с инженером, который находится здесь и сейчас.
+                </p>
+            </div>
+            <div class="sol-grid">
+                <div class="sol-card">
+                    <div class="sol-card-header">
+                        <div class="sol-icon"><i class="fa-solid fa-user-astronaut"></i></div>
+                        <div>
+                            <span class="sol-badge">Премиум-подход</span>
+                            <h3 class="sol-title">2-в-1: Бизнес-консультант + Разработчик</h3>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-secondary); max-width: 800px; font-size: 1.05rem;">
+                        Я лично приезжаю к вам в офис. Я не просто пишу код и не просто рисую презентации. Я изучаю, как ваши администраторы работают вживую, нахожу узкие места, сразу на месте переписываю логику ИИ и сам интегрирую его с вашими CRM (AlfaCRM, Битрикс24 и др.). Никаких менеджеров, никакого испорченного телефона.
+                    </p>
+                    <ul class="sol-list">
+                        <li class="sol-list-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div class="sol-list-text">
+                                <h4>Выездное внедрение под ключ</h4>
+                                <p>Вся работа делается в вашем офисе. Вы видите процесс от настройки до первой реальной заявки.</p>
+                            </div>
+                        </li>
+                        <li class="sol-list-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div class="sol-list-text">
+                                <h4>Кастомный ИИ-ассистент</h4>
+                                <p>Обучение модели (RAG) на ваших правилах, прайс-листах и скриптах продаж для идеальных ответов.</p>
+                            </div>
+                        </li>
+                        <li class="sol-list-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div class="sol-list-text">
+                                <h4>Обучение сотрудников на месте</h4>
+                                <p>Личный инструктаж администраторов, снятие страхов и передача готовых памяток.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Side-by-Side Comparison -->
+    <section class="section" id="compare">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Сравнение вариантов внедрения</h2>
+                <p class="section-subtitle">
+                    Посмотрите, почему абонентская плата 20 000 ₽ / мес выгоднее и окупается быстрее, чем любые разовые дешевые настройки.
+                </p>
+            </div>
+            
+            <div class="table-wrapper">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Параметр</th>
+                            <th>Удаленный фриланс (5 000 ₽)</th>
+                            <th>Федеральный ИИ (SaaS)</th>
+                            <th class="highlight">Наш выездной FDE-тариф (20 000 ₽ / мес)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-accent-cyan">Модель внедрения</td>
+                            <td>Удаленно по вашему ТЗ</td>
+                            <td>Сделай сам (Self-serve)</td>
+                            <td class="highlight"><strong>На месте в вашем офисе (On-site)</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="text-accent-cyan">Кастомизация ИИ</td>
+                            <td>Базовые шаблоны ботов</td>
+                            <td>Стандартные общие ответы</td>
+                            <td class="highlight"><strong>База знаний (RAG) + промпты под ваш бренд</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="text-accent-cyan">Анализ процессов</td>
+                            <td>Отсутствует</td>
+                            <td>Нет</td>
+                            <td class="highlight"><strong>Глубокий аудит рутины перед кодингом</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="text-accent-cyan">Интеграция с CRM</td>
+                            <td>Ограниченная (базовый вебхук)</td>
+                            <td>Нужен ваш программист</td>
+                            <td class="highlight"><strong>Бесшовное соединение (AlfaCRM, Битрикс24...)</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="text-accent-cyan">Управление проектом</td>
+                            <td>Вы сами координируете людей</td>
+                            <td>Нет поддержки</td>
+                            <td class="highlight"><strong>Один человек отвечает за весь результат</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="text-accent-cyan">Обучение персонала</td>
+                            <td>PDF-инструкции</td>
+                            <td>Только документация</td>
+                            <td class="highlight"><strong>Обучение на рабочих местах до принятия системы</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="text-accent-cyan">Риск провала</td>
+                            <td style="color: #ef4444;">Высокий (50-70% забросят)</td>
+                            <td style="color: #ef4444;">Высокий (купите и не внедрите)</td>
+                            <td class="highlight" style="color: var(--accent-green);"><strong>Практически нулевой</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="text-accent-cyan">Срок запуска</td>
+                            <td>Недели переписок и багов</td>
+                            <td>Недели интеграции API</td>
+                            <td class="highlight"><strong>1–2 дня до полного запуска</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: ROI Calculator -->
+    <section class="section" id="calculator" style="background: rgba(255, 255, 255, 0.01); border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Интерактивный расчет окупаемости и ROI</h2>
+                <p class="section-subtitle">
+                    Передвигайте ползунки, чтобы увидеть, за сколько дней каждого месяца окупается абонентская плата 20 000 ₽ / мес.
+                </p>
+            </div>
+
+            <div class="calc-container">
+                <div class="calc-inputs">
+                    
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Количество менеджеров / администраторов</span>
+                            <span class="slider-val" id="managers-val">2</span>
+                        </div>
+                        <input type="range" id="managers-input" class="range-slider" min="1" max="10" step="1" value="2" oninput="updateCalculations()">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Экономия рутины ИИ (часов в день на человека)</span>
+                            <span class="slider-val" id="hours-val">2.0 ч</span>
+                        </div>
+                        <input type="range" id="hours-input" class="range-slider" min="0.5" max="4" step="0.5" value="2" oninput="updateCalculations()">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Пропущенные заявки в нерабочее время (в месяц)</span>
+                            <span class="slider-val" id="leads-val">40</span>
+                        </div>
+                        <input type="range" id="leads-input" class="range-slider" min="5" max="150" step="5" value="40" oninput="updateCalculations()">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Средний чек вашей услуги / товара</span>
+                            <span class="slider-val" id="price-val">3 000 ₽</span>
+                        </div>
+                        <input type="range" id="price-input" class="range-slider" min="500" max="15000" step="500" value="3000" oninput="updateCalculations()">
+                    </div>
+
+                </div>
+
+                <div class="calc-results">
+                    <div class="result-item">
+                        <div class="res-label">Сэкономлено времени сотрудников (в месяц)</div>
+                        <div class="res-value" id="res-hours-saved">88 часов</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="res-label">Ценность сэкономленного времени</div>
+                        <div class="res-value" id="res-time-money">30 800 ₽</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="res-label">Доп. выручка от моментальных ответов ИИ</div>
+                        <div class="res-value highlight-cyan" id="res-leads-money">36 000 ₽</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="res-label">Общая фин. польза в месяц</div>
+                        <div class="res-value highlight-green" id="res-total-benefit">66 800 ₽</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="res-label">Абонплата окупается за</div>
+                        <div>
+                            <span class="res-value" id="res-payback-days" style="color: #ffffff;">первые 9 дней месяца</span>
+                            <br>
+                            <span class="payback-badge" id="payback-badge"><i class="fa-solid fa-bolt"></i> Молниеносный возврат</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: FAQ (Accordion) -->
+    <section class="section" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Отвечаем на важные вопросы</h2>
+                <p class="section-subtitle">
+                    Разбираем сомнения и объясняем технические аспекты выездного внедрения ИИ.
+                </p>
+            </div>
+
+            <div class="faq-wrapper">
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span class="faq-question">Почему подписка 20 000 ₽ / мес — это выгоднее, чем разовая настройка за 5 000 ₽?</span>
+                        <div class="faq-icon-box"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="faq-content">
+                        <div class="faq-content-inner">
+                            Дешевые настройки за 5 000 ₽ обычно сдаются в виде готовой «коробки» с шаблонными фразами ИИ. Если бот начнет ошибаться, путать цены или саботировать клиентов, удаленный фрилансер не приедет разбираться в ваш офис. Вы потратите недели на переписки. Мой выездной формат гарантирует, что система настраивается прямо у вас на глазах, тестируется на реальных сценариях ваших менеджеров и сдается в работу без багов. В абонентскую плату входит не просто запуск, но и постоянные корректировки ИИ при обновлении вашего меню, прайсов, регламентов и рекламных акций, а также поддержка 24/7. Ваша система всегда актуальна.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span class="faq-question">Как именно происходит процесс выездного внедрения?</span>
+                        <div class="faq-icon-box"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="faq-content">
+                        <div class="faq-content-inner">
+                            Внедрение проходит в 3 шага за 1–2 дня:
+                            <br><strong>1. Наблюдение:</strong> Я приезжаю, сажусь рядом с вашим администратором и 2-3 часа наблюдаю за его реальной рутиной.
+                            <br><strong>2. Разработка и интеграция:</strong> На месте пишу логику ИИ, подключаю базы знаний и синхронизирую с CRM-системой.
+                            <br><strong>3. Сдача и Обучение:</strong> Тестируем ИИ на живых заказах, обучаем персонал работе с интерфейсом, даем инструкции.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span class="faq-question">Что если у нас сложная или самописная CRM-система?</span>
+                        <div class="faq-icon-box"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="faq-content">
+                        <div class="faq-content-inner">
+                            Так как я совмещаю роли бизнес-аналитика и разработчика, я могу написать интеграцию под любую систему, имеющую открытый API (AlfaCRM, AmoCRM, Битрикс24 или кастомные базы данных). Перед началом работы мы проводим экспресс-аудит ваших систем, и я гарантирую техническую совместимость до выставления счета.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span class="faq-question">Какие технологии используются в ИИ-Администраторе?</span>
+                        <div class="faq-icon-box"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="faq-content">
+                        <div class="faq-content-inner">
+                            Система использует современные LLM (большие языковые модели) вроде YandexGPT Pro и DeepSeek, подключенные через надежный API. Для хранения точных правил вашего бизнеса используется база знаний RAG (Retrieval-Augmented Generation). Это гарантирует, что ИИ не придумывает информацию от себя, а отвечает строго по вашим прайс-листам и регламентам.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Lead Capture (Form) -->
+    <section class="section" id="audit">
+        <div class="container">
+            <div class="form-card">
+                <h2 class="form-title">Закажите бесплатный экспресс-аудит процессов</h2>
+                <p class="form-desc">
+                    Я изучу ваши каналы продаж, найду точки потери лидов и рассчитаю точный потенциал экономии времени сотрудников.
+                </p>
+                <form id="auditForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Ваше имя</label>
+                            <input type="text" id="name" class="form-input" placeholder="Александр" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Телефон / Telegram</label>
+                            <input type="text" id="phone" class="form-input" placeholder="+7 (999) 000-00-00" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="business" class="form-label">Сфера бизнеса</label>
+                            <input type="text" id="business" class="form-input" placeholder="Детская школа, салон..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="crm" class="form-label">Какую CRM используете?</label>
+                            <input type="text" id="crm" class="form-input" placeholder="АльфаCRM, Битрикс24, Excel..." required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-submit">
+                        <i class="fa-solid fa-paper-plane"></i> Получить бесплатный аудит
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>Заявка успешно отправлена! Я свяжусь с вами в ближайшее время.</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 ИИ-Администратор — Выездное внедрение под ключ.</p>
+            <p>Бизнес-консалтинг и разработка в одном лице.</p>
+            <ul class="footer-links">
+                <li><a href="index.html" class="footer-link">Презентационный стенд</a></li>
+                <li><a href="calculator.html" class="footer-link">ROI Калькулятор</a></li>
+                <li><a href="business_case.html" class="footer-link">Бизнес-кейс</a></li>
+            </ul>
+            <p style="font-size: 0.8rem; color: #52525b; margin-top: 1.5rem;">
+                Создано с фокусом на избавление от рутины и рост прибыли локального бизнеса.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // ROI Calculator Logic
+        function updateCalculations() {
+            const managers = parseInt(document.getElementById('managers-input').value);
+            const hours = parseFloat(document.getElementById('hours-input').value);
+            const leads = parseInt(document.getElementById('leads-input').value);
+            const price = parseInt(document.getElementById('price-input').value);
+
+            // Update visual slider values
+            document.getElementById('managers-val').textContent = managers;
+            document.getElementById('hours-val').textContent = hours.toFixed(1) + ' ч';
+            document.getElementById('leads-val').textContent = leads;
+            document.getElementById('price-val').textContent = price.toLocaleString('ru-RU') + ' ₽';
+
+            // Constants
+            const hourlyRate = 350; // Стоимость часа сотрудника (с налогами и арендой)
+            const workingDays = 22; // Рабочих дней в месяце
+            const aiExtraConversion = 0.30; // ИИ конвертирует на 30% больше пропущенных заявок, чем ручной утренний ответ
+
+            // Calculations
+            const totalHoursSaved = Math.round(managers * hours * workingDays);
+            const timeSavedMoneyVal = totalHoursSaved * hourlyRate;
+            const extraRevenueVal = Math.round(leads * aiExtraConversion * price);
+            const totalMonthlyBenefitVal = timeSavedMoneyVal + extraRevenueVal;
+
+            const implementationCost = 20000;
+            const paybackPeriodDays = Math.round((implementationCost / totalMonthlyBenefitVal) * 30);
+            
+            // Adjust payback days bounds
+            let paybackText = 'первые ' + paybackPeriodDays + ' дней месяца';
+            let badgeText = '<i class="fa-solid fa-bolt"></i> Молниеносный возврат';
+            let badgeColor = '#10b981';
+            let badgeBg = 'rgba(16, 185, 129, 0.1)';
+            let badgeBorder = 'rgba(16, 185, 129, 0.2)';
+
+            if (paybackPeriodDays < 3) {
+                paybackText = 'первые 2 дня месяца';
+            } else if (paybackPeriodDays > 30) {
+                paybackText = 'более 30 дней';
+                badgeText = '<i class="fa-solid fa-chart-line"></i> Стабильный ROI';
+                badgeColor = '#00f0ff';
+                badgeBg = 'rgba(0, 240, 255, 0.1)';
+                badgeBorder = 'rgba(0, 240, 255, 0.2)';
+            }
+
+            // Update DOM
+            document.getElementById('res-hours-saved').textContent = totalHoursSaved + ' часов';
+            document.getElementById('res-time-money').textContent = timeSavedMoneyVal.toLocaleString('ru-RU') + ' ₽';
+            document.getElementById('res-leads-money').textContent = extraRevenueVal.toLocaleString('ru-RU') + ' ₽';
+            document.getElementById('res-total-benefit').textContent = totalMonthlyBenefitVal.toLocaleString('ru-RU') + ' ₽';
+            document.getElementById('res-payback-days').textContent = paybackText;
+
+            const badge = document.getElementById('payback-badge');
+            badge.innerHTML = badgeText;
+            badge.style.color = badgeColor;
+            badge.style.background = badgeBg;
+            badge.style.borderColor = badgeBorder;
+        }
+
+        // FAQ Accordion Logic
+        function toggleFaq(headerElement) {
+            const item = headerElement.parentElement;
+            const content = item.querySelector('.faq-content');
+            const isActive = item.classList.contains('active');
+
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(el => {
+                el.classList.remove('active');
+                el.querySelector('.faq-content').style.maxHeight = null;
+            });
+
+            if (!isActive) {
+                item.classList.add('active');
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+
+        // Form Submit Handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            // Collect data
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const business = document.getElementById('business').value;
+            const crm = document.getElementById('crm').value;
+
+            console.log('Lead Captured:', { name, phone, business, crm });
+
+            // Show toast
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+
+            // Clear form
+            document.getElementById('auditForm').reset();
+
+            // Hide toast after 4 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // Run calculations on startup
+        updateCalculations();
+    </script>
+</body>
+</html>

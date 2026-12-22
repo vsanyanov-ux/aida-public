@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>AI Admin — Цель • Следующий шаг • График</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #121826;
+      --surface-2: #1a2234;
+      --border: #263147;
+      --text: #e6edf7;
+      --muted: #8fa1c2;
+      --accent: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.32);
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --cyan: #06b6d4;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #161e35 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 22px 20px 60px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .title-block p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      background: #202a42;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    button.primary:hover { filter: brightness(1.1); }
+
+    button.success-btn {
+      background: var(--green);
+      border-color: var(--green);
+      color: #06281e;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 11px 20px;
+    }
+
+    button.success-btn:hover { filter: brightness(1.08); }
+
+    button.ai-btn {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border-color: #8b5cf6;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    button.danger {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .badge.ok { background: var(--green-bg); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge.warn { background: var(--amber-bg); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge.bad { background: var(--red-bg); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+
+    .pillar-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    /* =====================================================
+       БЛОК №1: ГЛАВНАЯ ЦЕЛЬ ДОХОДА
+       ===================================================== */
+    .hero-goal {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.19) 0%, rgba(16, 185, 129, 0.09) 100%);
+      border: 1.5px solid rgba(99, 102, 241, 0.55);
+      border-radius: 18px;
+      padding: 22px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.32);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-goal { grid-template-columns: 1fr; padding: 18px; }
+    }
+
+    .hero-input-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-goal-input {
+      background: rgba(11, 15, 25, 0.6);
+      border: 2px dashed rgba(165, 180, 252, 0.5);
+      border-radius: 14px;
+      color: #ffffff;
+      font-size: clamp(2.8rem, 5.5vw, 4.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      padding: 6px 16px;
+      width: 310px;
+      max-width: 100%;
+      font-family: inherit;
+      text-shadow: 0 4px 24px rgba(99, 102, 241, 0.45);
+    }
+
+    .hero-goal-input:focus {
+      outline: none;
+      border-style: solid;
+      border-color: var(--green);
+      background: rgba(11, 15, 25, 0.9);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+    }
+
+    .hero-currency {
+      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      color: #34d399;
+    }
+
+    .hero-quick-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .hero-quick-btns button {
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(26, 34, 52, 0.85);
+    }
+
+    .hero-quick-btns button.active-goal {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .hero-formula-box {
+      background: rgba(18, 24, 38, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 18px;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .formula-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .formula-stat-val {
+      font-size: 1.3rem;
+      font-weight: 750;
+      color: #fff;
+    }
+
+    .formula-stat-lbl {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* =====================================================
+       БЛОК №2: СЛЕДУЮЩИЙ ШАГ + ИИ-СОВЕТНИК
+       ===================================================== */
+    .next-step-spotlight {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(99, 102, 241, 0.12) 100%);
+      border: 2px solid rgba(16, 185, 129, 0.65);
+      border-radius: 18px;
+      padding: 22px 26px;
+      margin-bottom: 22px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3), 0 0 32px rgba(16, 185, 129, 0.12);
+    }
+
+    .next-step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .next-step-input {
+      width: 100%;
+      background: rgba(11, 15, 25, 0.68);
+      border: 2px dashed rgba(52, 211, 153, 0.55);
+      border-radius: 12px;
+      color: #ffffff;
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      font-weight: 750;
+      padding: 14px 18px;
+      font-family: inherit;
+      line-height: 1.3;
+      margin-bottom: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .next-step-input:focus {
+      outline: none;
+      border-style: solid;
+      border-color: #34d399;
+      background: rgba(11, 15, 25, 0.92);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+    }
+
+    /* Блок интеллектуального разбора от ИИ-стратега */
+    .ai-advisor-panel {
+      background: rgba(11, 15, 25, 0.65);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-left: 4px solid #8b5cf6;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (max-width: 800px) {
+      .ai-advisor-panel { grid-template-columns: 1fr; }
+    }
+
+    .ai-advisor-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #c4b5fd;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ai-advisor-why {
+      font-size: 0.9rem;
+      color: #e6edf7;
+      margin-bottom: 6px;
+    }
+
+    .ai-advisor-trap {
+      font-size: 0.82rem;
+      color: #fcd34d;
+    }
+
+    .next-step-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .next-step-hint {
+      font-size: 0.85rem;
+      color: #a7f3d0;
+    }
+
+    /* =====================================================
+       БЛОК №3: ГРАФИК ПРОГРЕССА + ДИАГНОСТИКА
+       ===================================================== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      margin-bottom: 22px;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .chart-grid { grid-template-columns: 1fr; }
+    }
+
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    svg.chart {
+      width: 100%;
+      min-width: 500px;
+      height: 270px;
+      display: block;
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 18px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .fact-quick-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .fact-big-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .fact-big-val {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #34d399;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #0b0f19;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .correction-inline {
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      border: 1px solid;
+      font-size: 0.86rem;
+    }
+
+    .correction-inline.ok { background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.35); }
+    .correction-inline.warn { background: rgba(245, 158, 11, 0.09); border-color: rgba(245, 158, 11, 0.4); }
+    .correction-inline.bad { background: rgba(239, 68, 68, 0.09); border-color: rgba(239, 68, 68, 0.4); }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .preset-btn {
+      font-size: 0.76rem;
+      padding: 5px 10px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Secondary Details Grid */
+    .secondary-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 980px) {
+      .secondary-grid { grid-template-columns: 1fr; }
+    }
+
+    input[type="number"]:not(.hero-goal-input), input[type="text"]:not(.next-step-input), select {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      width: 100%;
+    }
+
+    .econ-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .funnel-stage {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+    }
+
+    .funnel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 5px;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    .funnel-nums {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      padding: 3px 9px;
+      font-size: 0.8rem;
+      border-radius: 6px;
+    }
+
+    .action-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .action-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      gap: 10px;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .action-item.ai-recommended {
+      border-color: #8b5cf6;
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.14), rgba(26, 34, 52, 0.95));
+      box-shadow: 0 0 18px rgba(139, 92, 246, 0.18);
+    }
+
+    .ai-rec-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.28);
+      color: #ddd6fe;
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      margin-left: 6px;
+    }
+
+    .action-item.done { opacity: 0.52; }
+    .action-item.done .action-text { text-decoration: line-through; }
+
+    .action-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .action-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .add-action-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    details summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 12px;
+      user-select: none;
+    }
+
+    .milestone-row {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr 0.9fr 0.8fr;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(38, 49, 71, 0.55);
+      font-size: 0.82rem;
+    }
+
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-block">
+        <h1>🎯 AI Admin — Управление целью со встроенным ИИ-стратегом</h1>
+        <p>Три главных фокуса: 1. Твоя Цель → 2. Следующий шаг (с подсказкой ИИ) → 3. График прогресса</p>
+      </div>
+      <div class="header-actions">
+        <span id="statusBadge" class="badge ok">В графике</span>
+        <button onclick="exportData()">⬇ Экспорт</button>
+        <button onclick="resetData()" class="danger">↺ Сброс</button>
+        <button onclick="window.location.href='/strategy?logout=1'">🔒 Выйти</button>
+      </div>
+    </header>
+
+    <!-- =====================================================
+         1. ГЛАВНАЯ ЦЕЛЬ ДОХОДА
+         ===================================================== -->
+    <section class="hero-goal">
+      <div>
+        <span class="pillar-tag" style="background: rgba(99,102,241,0.25); color: #c7d2fe;">1. Твоя цель дохода в месяц</span>
+        <div class="hero-input-row">
+          <input
+            type="number"
+            id="goalInput"
+            class="hero-goal-input"
+            step="5000"
+            min="5000"
+            value="50000"
+            title="Кликни, чтобы изменить целевую сумму дохода"
+          />
+          <span class="hero-currency">₽ / мес</span>
+        </div>
+        <div class="hero-quick-btns">
+          <button onclick="setGoalQuick(50000)" id="qGoal50">50 000 ₽</button>
+          <button onclick="setGoalQuick(100000)" id="qGoal100">100 000 ₽</button>
+          <button onclick="setGoalQuick(150000)" id="qGoal150">150 000 ₽</button>
+          <button onclick="setGoalQuick(250000)" id="qGoal250">250 000 ₽</button>
+          <button onclick="adjustGoalBy(-10000)">− 10 000</button>
+          <button onclick="adjustGoalBy(10000)">+ 10 000</button>
+        </div>
+      </div>
+
+      <div class="hero-formula-box">
+        <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-bottom:8px;">
+          Автопересчёт параметров под эту цель:
+        </div>
+        <div class="formula-grid">
+          <div class="formula-stat">
+            <div class="formula-stat-val" id="formulaReqClients">2</div>
+            <div class="formula-stat-lbl">Новых клиента</div>
+          </div>
+          <div class="formula-stat">
+            <div class="formula-stat-val" id="formulaReqDemos">12</div>
+            <div class="formula-stat-lbl">Демо / созвонов</div>
+          </div>
+          <div class="formula-stat">
+            <div class="formula-stat-val" id="formulaReqTouches">175</div>
+            <div class="formula-stat-lbl">Касаний по базе</div>
+          </div>
+        </div>
+        <div id="formulaSummaryText" style="font-size: 0.83rem; color: var(--muted);"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         2. СЛЕДУЮЩИЙ ШАГ + ИНТЕЛЛЕКТУАЛЬНЫЙ СОВЕТНИК
+         ===================================================== -->
+    <section class="next-step-spotlight">
+      <div class="next-step-header">
+        <div>
+          <span class="pillar-tag" style="background: rgba(16,185,129,0.25); color: #6ee7b7; margin-bottom:0;">
+            2. Твой следующий шаг (делай только его прямо сейчас)
+          </span>
+        </div>
+        <span class="muted" style="font-size: 0.8rem;" id="nextStepPhaseLabel">Этап 1: 13–20 нояб • Кликни на текст, чтобы отредактировать</span>
+      </div>
+
+      <input
+        type="text"
+        id="nextStepInput"
+        class="next-step-input"
+        value=""
+        placeholder="Напиши главное следующее действие..."
+        title="Нажми, чтобы изменить формулировку следующего шага"
+      />
+
+      <!-- Умная подсказка ИИ-стратега по текущему шагу и узкому месту -->
+      <div class="ai-advisor-panel">
+        <div>
+          <div class="ai-advisor-title" id="aiAdvisorHeader">
+            🧠 Разбор ИИ-стратега: почему этот шаг сейчас верный
+          </div>
+          <div class="ai-advisor-why" id="aiAdvisorWhy"></div>
+          <div class="ai-advisor-trap" id="aiAdvisorTrap"></div>
+        </div>
+        <div id="aiSwitchBtnWrap" style="display:none;">
+          <button class="ai-btn" id="aiApplyBestBtn" onclick="applyAiRecommendedStep()">
+            ✨ Поставить рекомендованный шаг
+          </button>
+        </div>
+      </div>
+
+      <div class="next-step-footer">
+        <div class="next-step-hint" id="nextStepCounterHint">
+          Не смотри на весь список — закрой этот 1 шаг и нажми кнопку справа 👉
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="success-btn" onclick="completeNextStep()">
+            ✅ Сделано! Подтянуть лучший следующий шаг
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         3. ГРАФИК ПРОГРЕССА (ДОСТИГАЕМ ЦЕЛИ ИЛИ КОРРЕКТИРУЕМ ШАГ)
+         ===================================================== -->
+    <section class="card">
+      <div class="card-title">
+        <div>
+          <span class="pillar-tag" style="background: rgba(245,158,11,0.22); color: #fde68a; margin-right:8px;">3. График прогресса</span>
+          <span>Идём по плану или нужна корректировка шага?</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="muted" style="font-size:0.8rem;">Контрольная дата:</span>
+          <select id="currentCheckpointSelect" style="width:auto; font-size:0.82rem;" onchange="updateCheckpoint(this.value)">
+            <option value="0">13 нояб (Старт)</option>
+            <option value="1">20 нояб (Кейс #1)</option>
+            <option value="2">27 нояб (Демо + Аутрич)</option>
+            <option value="3">1 дек (Презентация)</option>
+            <option value="4">10 дек (Первые оплаты)</option>
+            <option value="5">20 дек (Выход на цель)</option>
+            <option value="6">31 дек (Итог месяца)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <div>
+          <div class="chart-wrap">
+            <svg id="trajectoryChart" class="chart" viewBox="0 0 640 250"></svg>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="dot" style="background: var(--accent);"></span>План к цели</span>
+            <span class="legend-item"><span class="dot" style="background: var(--green);"></span>Твой Факт</span>
+            <span class="legend-item"><span class="dot" style="background: var(--amber);"></span>Планка цели</span>
+          </div>
+
+          <details>
+            <summary>⚙️ Таблица точек графика (ручная правка плана/факта по датам)</summary>
+            <div style="margin-top: 10px;">
+              <div class="milestone-row" style="color:var(--muted); font-size:0.75rem;">
+                <span>Дата</span><span>План (₽)</span><span>Факт (₽)</span><span>Разница</span>
+              </div>
+              <div id="milestonesTable"></div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Панель быстрой фиксации результата и корректировки следующего шага -->
+        <div class="fact-quick-panel">
+          <div style="font-size:0.78rem; text-transform:uppercase; color:var(--muted); letter-spacing:0.04em;">
+            Факт заработанных денег сейчас
+          </div>
+          <div class="fact-big-row">
+            <div class="fact-big-val" id="kpiActualDisplay">3 500 ₽</div>
+            <div class="muted" style="font-size:0.84rem;" id="kpiRemainingDisplay">Осталось: 46 500 ₽</div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="goalProgressBar" style="width: 7%"></div></div>
+
+          <div class="econ-controls">
+            <div class="field">
+              <label>Текущий клиент (3.5к)</label>
+              <select id="existingClientStatus" onchange="updateExistingClient(this.value)">
+                <option value="3500">Активен (+3 500 ₽)</option>
+                <option value="0">Ушёл (0 ₽)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Новые продажи (<span id="targetClientsHint">цель: 2</span>)</label>
+              <div style="display:flex; gap:8px; align-items:center; margin-top:2px;">
+                <button class="mini-btn" onclick="changeNewClients(-1)">−</button>
+                <strong id="newClientsCount" style="font-size:1.15rem; min-width:24px; text-align:center;">0</strong>
+                <button class="mini-btn" onclick="changeNewClients(1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Диагностика + Кнопки замены следующего шага -->
+          <div id="correctionBox" class="correction-inline ok">
+            <strong id="correctionTitle" style="display:block; margin-bottom:4px;">✅ Ты в графике</strong>
+            <div id="correctionText"></div>
+            <div class="preset-row">
+              <span class="muted" style="font-size:0.75rem; width:100%;">Если отстаём — замени «Следующий шаг» одним кликом:</span>
+              <button class="preset-btn" onclick="setAsNextStep('Предложить 2 тёплым лидам сплит: 15 000 ₽ сейчас + 15 000 ₽ после первых записей', 'Корректировка оффера')">⚡ Сплит 15к+15к</button>
+              <button class="preset-btn" onclick="setAsNextStep('Записать 15 персональных 60-сек видео с демо-ботом косметологам в Telegram', 'Усиление аутрича')">📹 15 видео-разборов</button>
+              <button class="preset-btn" onclick="setAsNextStep('Попросить у текущего клиента 3 контакта знакомых косметологов за бонусный месяц', 'Сарафан')">🤝 Взять 3 рекомендации</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         ВТОРОСТЕПЕННЫЙ БЛОК: ОЧЕРЕДЬ БУДУЩИХ ШАГОВ (С ПОДСВЕТКОЙ ИИ) И ВОРОНКА
+         ===================================================== -->
+    <div class="secondary-grid">
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-title" style="font-size:0.98rem;">
+          <span>📋 Очередь следующих шагов (ИИ подсвечивает приоритет)</span>
+          <span class="muted" style="font-size:0.8rem;" id="actionStats">0 / 0</span>
+        </div>
+        <p class="muted" style="font-size:0.8rem; margin: -8px 0 12px;">
+          Фиолетовой рамкой <strong>«🧠 ИИ рекомендует следующим»</strong> выделен шаг с максимальным рычагом к деньгам после текущего.
+        </p>
+
+        <div class="action-list" id="actionList"></div>
+
+        <form class="add-action-form" onsubmit="addCustomAction(event)">
+          <input type="text" id="newActionText" placeholder="Добавить свой шаг в очередь..." required />
+          <button type="submit" class="primary">+ В очередь</button>
+        </form>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-title" style="font-size:0.98rem;">
+          <span id="funnelHeaderTitle">🧮 Воронка касаний и параметры чека</span>
+          <span class="muted" style="font-size:0.78rem;" id="funnelConversionHint">Демо → Оплата: 0%</span>
+        </div>
+
+        <div class="econ-controls" style="margin-bottom:14px;">
+          <div class="field">
+            <label>Чек внедрения под ключ (₽)</label>
+            <input type="number" id="setupPriceInput" step="5000" />
+          </div>
+          <div class="field">
+            <label>Абонентка (₽/мес)</label>
+            <input type="number" id="subPriceInput" step="1000" />
+          </div>
+        </div>
+
+        <div id="funnelContainer"></div>
+
+        <div style="margin-top:12px; font-size:0.82rem; color:var(--muted); display:flex; justify-content:space-between;">
+          <span id="kpiMrrDisplay">MRR: 3 500 ₽/мес</span>
+          <span id="kpiRunwayDisplay">Запас жизни: 7.0 мес.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (window.location.search.includes('pin=') || window.location.search.includes('key=')) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+
+    const STORAGE_KEY = 'ai_admin_strategy_v3';
+
+    const DEFAULT_STATE = {
+      goal: 50000,
+      existingClient: 3500,
+      newClients: 0,
+      setupPrice: 30000,
+      subPrice: 7000,
+      currentCheckpoint: 0,
+      milestones: [
+        { label: '13 нояб', plan: 3500, fact: 3500 },
+        { label: '20 нояб', plan: 3500, fact: 3500 },
+        { label: '27 нояб', plan: 3500, fact: 3500 },
+        { label: '1 дек',   plan: 3500, fact: 3500 },
+        { label: '10 дек',  plan: 40500, fact: 3500 },
+        { label: '20 дек',  plan: 77500, fact: 3500 },
+        { label: '31 дек',  plan: 77500, fact: 3500 }
+      ],
+      funnel: [
+        { id: 'touches', name: '1. Целевые касания / рассылка', fact: 115, target: 175 },
+        { id: 'demos',   name: '2. Созвоны / демо / лиды с 1 дек', fact: 1, target: 12 },
+        { id: 'pilots',  name: '3. Тесты на прайсе клиента / КП', fact: 1, target: 4 },
+        { id: 'deals',   name: '4. Оплаты под ключ', fact: 0, target: 2 }
+      ],
+      actions: [
+        { id: 1, phase: 'Этап 1: 13–20 нояб', text: 'Исправить баги в коде после рассылки на 115 человек', done: false },
+        { id: 2, phase: 'Этап 1: 13–20 нояб', text: 'Посчитать результаты рассылки (ответы → записи → деньги) и показать текущему клиенту её выгоду', done: false },
+        { id: 3, phase: 'Этап 1: 13–20 нояб', text: 'Настроить авто-возврат спящих клиентов у первого заказчика, чтобы сохранить подписку', done: false },
+        { id: 4, phase: 'Этап 2: 21–30 нояб', text: 'Собрать презентацию на 1 дек («Браузер + Телефон + Мессенджер») + QR на демо-бота', done: false },
+        { id: 5, phase: 'Этап 2: 21–30 нояб', text: 'Сделать 60 точечных касаний косметологам с коротким демо на их прайсе', done: false, dynamicId: 'outreach_task' },
+        { id: 6, phase: 'Этап 3: 1–15 дек',   text: 'Выступить 1 декабря и записать 5–10 предпринимателей на 15-минутный разбор переписок', done: false },
+        { id: 7, phase: 'Этап 3: 1–15 дек',   text: 'Провести демо-созвоны и закрыть первую волну клиентов (к 10 декабря)', done: false, dynamicId: 'wave1_task' },
+        { id: 8, phase: 'Этап 4: 16–31 дек',  text: 'Взять рекомендации и закрыть вторую волну клиентов для выхода на цель', done: false, dynamicId: 'wave2_task' }
+      ]
+    };
+
+    let state = loadState();
+    let currentAiRecommendedCandidate = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ai_admin_strategy_v2');
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render();
+    }
+
+    function formatRub(num) {
+      return new Intl.NumberFormat('ru-RU').format(Math.round(num)) + ' ₽';
+    }
+
+    function computeUnitDealValue() {
+      return Math.max(1000, state.setupPrice + state.subPrice);
+    }
+
+    function computeRequiredClients() {
+      const neededMoney = Math.max(0, state.goal - state.existingClient);
+      if (neededMoney === 0) return 0;
+      return Math.max(1, Math.ceil(neededMoney / computeUnitDealValue()));
+    }
+
+    function computeActualRevenue() {
+      return state.existingClient + state.newClients * computeUnitDealValue();
+    }
+
+    function computeMrr() {
+      return state.existingClient + state.newClients * state.subPrice;
+    }
+
+    function getActiveNextStep() {
+      let firstUndone = state.actions.find(a => !a.done);
+      if (!firstUndone) {
+        firstUndone = {
+          id: Date.now(),
+          phase: 'Новый шаг',
+          text: 'Масштабировать продажи и удерживать планку дохода',
+          done: false
+        };
+        state.actions.push(firstUndone);
+      }
+      return firstUndone;
+    }
+
+    // Интеллектуальный скоринг задач по текущей стадии, воронке и узким местам
+    function scoreActionByStrategy(action) {
+      const t = (action.text || '').toLowerCase();
+      let score = 50;
+      const cp = state.currentCheckpoint;
+      const demos = state.funnel.find(f => f.id === 'demos')?.fact || 0;
+      const touches = state.funnel.find(f => f.id === 'touches')?.fact || 0;
+      const reqClients = computeRequiredClients();
+
+      // На старте (ноябрь, точки 0-1): самый высокий приоритет у починки рассылки и упаковки кейса первого клиента
+      if (cp <= 1) {
+        if (t.includes('баг') || t.includes('ошибк') || t.includes('рассылк')) score += 45;
+        if (t.includes('результат') || t.includes('выгод') || t.includes('посчитать') || t.includes('цифр')) score += 40;
+        if (t.includes('спящ') || t.includes('возврат') || t.includes('подписк')) score += 32;
+      }
+
+      // Ближе к 1 декабря (точки 2-3): приоритет у презентации, QR-воронки и точечных касаний
+      if (cp === 2 || cp === 3) {
+        if (t.includes('1 дек') || t.includes('презентац') || t.includes('выступ')) score += 50;
+        if (t.includes('касан') || t.includes('видео') || t.includes('демо')) score += 38;
+      }
+
+      // После 1 декабря (точки 4-6): приоритет у созвонов, сплита оплаты и закрытия сделок
+      if (cp >= 4) {
+        if (t.includes('закрыть') || t.includes('оплат') || t.includes('сплит') || t.includes('волн')) score += 55;
+        if (t.includes('созвон') || t.includes('демо') || t.includes('рекомендац')) score += 42;
+      }
+
+      // Если мало демо в воронке — повышаем вес задач про аутрич/видео/разборы
+      if (demos < reqClients * 3 && (t.includes('касан') || t.includes('видео') || t.includes('разбор') || t.includes('qr'))) {
+        score += 20;
+      }
+
+      return score;
+    }
+
+    // Генерирует интеллектуальный комментарий ИИ-стратега по текущему шагу и следующему кандидату
+    function evaluateStrategyAdvisor(activeStep, queue) {
+      const t = (activeStep.text || '').toLowerCase();
+      const cp = state.milestones[state.currentCheckpoint];
+      const diff = cp.fact - cp.plan;
+      const reqClients = computeRequiredClients();
+      const demos = state.funnel.find(f => f.id === 'demos')?.fact || 0;
+
+      // Находим лучший следующий шаг в очереди
+      let bestQueueItem = null;
+      let bestScore = -1;
+      queue.filter(a => !a.done).forEach(a => {
+        const s = scoreActionByStrategy(a);
+        if (s > bestScore) {
+          bestScore = s;
+          bestQueueItem = a;
+        }
+      });
+
+      let header = '🧠 Разбор ИИ-стратега: этот шаг сейчас на 100% верный';
+      let why = '';
+      let trap = '';
+      let suggestSwitch = false;
+
+      if (t.includes('баг') || t.includes('ошибк') || t.includes('рассылк')) {
+        why = 'Без стабильной рассылки на 115 человек ты не сможешь: 1) показать прибыль текущему клиенту (3 500 ₽) и удержать её, 2) уверенно продавать систему по 30 000 ₽ новым косметологам и показывать кейс 1 декабря.';
+        trap = '⚠️ Главная ловушка программиста: не уйди в «вылизывание кода» на две недели! Исправь только те ошибки, которые мешают доставке сообщений и записи клиентов, и сразу переходи к подсчёту денег/записей.';
+      } else if (t.includes('результат') || t.includes('выгод') || t.includes('цифр') || t.includes('спящ')) {
+        why = 'Косметолог платит не за «ИИ-код», а за записи в календаре. Как только ты покажешь ей конкретные цифры с рассылки (ответы → записи → выручка), у тебя появится твёрдый кейс для продажи за 30 000 ₽.';
+        trap = '💡 Совет: даже 2–3 вернувшихся клиента по 5 000 ₽ уже окупают твоего администратора в глазах заказчицы.';
+      } else if (t.includes('презентац') || t.includes('1 дек') || t.includes('выступ')) {
+        why = `Выступление 1 декабря — твой самый быстрый рычаг получить сразу 5–10 тёплых лидов без холодного спама и закрыть из них ${reqClients} клиентов.`;
+        trap = '💡 Не забудь вставить на последний слайд большой QR-код на демо-бота и призыв записаться на 15-минутный разбор переписок!';
+      } else if (t.includes('касан') || t.includes('видео') || t.includes('аутрич')) {
+        why = `Сейчас в воронке ${demos} демо из нужных ${reqClients * 6}. Короткие 60-секундные видео с демонстрацией бота на прайсе конкретного косметолога дают лучшую конверсию в созвон.`;
+        trap = '💡 Правило темпа: лучше отправить 15 неидеальных персональных сообщений сегодня, чем неделю готовить идеальный скрипт.';
+      } else {
+        why = `Этот шаг напрямую двигает воронку к цели ${formatRub(state.goal)} (${reqClients} продаж под ключ). Держи фокус только на нём, пока не доведёшь до результата.`;
+        trap = '💡 Отсекай всё лишнее (мастер-классы, новые фичи), что не приносит оплату в ближайшие 14 дней.';
+      }
+
+      // Если на графике сильное отставание, а в фокусе техническая задача — ИИ мягко подскажет переключиться на продажи
+      if (diff < -15000 && (t.includes('баг') || t.includes('код') || t.includes('настро')) && bestQueueItem) {
+        header = '⚡ ИИ-стратег: внимание, по графику отставание по деньгам!';
+        trap = `🚨 На контрольной точке «${cp.label}» отставание ${formatRub(diff)}. Завершай правки кода как можно быстрее и переключайся на прямые продажи / сплит-оффер.`;
+        suggestSwitch = true;
+      }
+
+      return { header, why, trap, bestQueueItem, suggestSwitch };
+    }
+
+    function recalculateSystemFromGoal() {
+      const reqClients = computeRequiredClients();
+      const dealVal = computeUnitDealValue();
+      const wave1Clients = Math.ceil(reqClients / 2);
+      const totalPlannedRevenue = state.existingClient + reqClients * dealVal;
+      const wave1Revenue = state.existingClient + wave1Clients * dealVal;
+
+      state.milestones[0].plan = state.existingClient;
+      state.milestones[1].plan = state.existingClient;
+      state.milestones[2].plan = state.existingClient;
+      state.milestones[3].plan = state.existingClient;
+      state.milestones[4].plan = wave1Revenue;
+      state.milestones[5].plan = totalPlannedRevenue;
+      state.milestones[6].plan = totalPlannedRevenue;
+
+      const dealsStage = state.funnel.find(f => f.id === 'deals');
+      const pilotsStage = state.funnel.find(f => f.id === 'pilots');
+      const demosStage = state.funnel.find(f => f.id === 'demos');
+      const touchesStage = state.funnel.find(f => f.id === 'touches');
+
+      if (dealsStage) dealsStage.target = reqClients;
+      if (pilotsStage) pilotsStage.target = reqClients * 2;
+      if (demosStage) demosStage.target = reqClients * 6;
+      if (touchesStage) touchesStage.target = 115 + reqClients * 30;
+
+      const extraTouches = reqClients * 30;
+      const outreachTask = state.actions.find(a => a.dynamicId === 'outreach_task');
+      if (outreachTask) {
+        outreachTask.text = `Сделать ${extraTouches} точечных касаний косметологам с коротким демо под цель ${formatRub(state.goal)}`;
+      }
+      const wave1Task = state.actions.find(a => a.dynamicId === 'wave1_task');
+      if (wave1Task) {
+        wave1Task.text = `Провести ${reqClients * 6} демо-созвонов и закрыть первую волну: ${wave1Clients} кл. на ${formatRub(wave1Revenue)} (к 10 дек)`;
+      }
+      const wave2Task = state.actions.find(a => a.dynamicId === 'wave2_task');
+      if (wave2Task) {
+        const wave2Clients = Math.max(0, reqClients - wave1Clients);
+        wave2Task.text = wave2Clients > 0
+          ? `Дожать ещё ${wave2Clients} кл. (всего ${reqClients} кл.) и выйти на ${formatRub(totalPlannedRevenue)}`
+          : `Закрепить результат ${formatRub(totalPlannedRevenue)} и собрать отзывы`;
+      }
+    }
+
+    function render() {
+      const actual = computeActualRevenue();
+      const mrr = computeMrr();
+      const reqClients = computeRequiredClients();
+      const dealVal = computeUnitDealValue();
+      const totalPlannedRevenue = state.existingClient + reqClients * dealVal;
+      const targetMrr = state.existingClient + reqClients * state.subPrice;
+      const pct = Math.min(100, Math.round((actual / Math.max(1, state.goal)) * 100));
+      const remaining = Math.max(0, state.goal - actual);
+
+      // 1. Цель
+      const goalInput = document.getElementById('goalInput');
+      if (document.activeElement !== goalInput) {
+        goalInput.value = state.goal;
+      }
+
+      [50000, 100000, 150000, 250000].forEach(val => {
+        const btn = document.getElementById('qGoal' + (val / 1000));
+        if (btn) btn.className = (state.goal === val) ? 'active-goal' : '';
+      });
+
+      document.getElementById('formulaReqClients').textContent = reqClients;
+      document.getElementById('formulaReqDemos').textContent = reqClients * 6;
+      document.getElementById('formulaReqTouches').textContent = 115 + reqClients * 30;
+      document.getElementById('formulaSummaryText').innerHTML =
+        `Чек: <strong>${formatRub(state.setupPrice)}</strong> + <strong>${formatRub(state.subPrice)}/мес</strong> → ` +
+        `<strong>${reqClients} кл.</strong> дадут <strong>${formatRub(totalPlannedRevenue)}</strong> сразу и <strong>${formatRub(targetMrr)}/мес</strong> базы.`;
+
+      // 2. Следующий шаг + ИИ-советник
+      const activeStep = getActiveNextStep();
+      const queue = state.actions.filter(a => a.id !== activeStep.id);
+      const advisor = evaluateStrategyAdvisor(activeStep, queue);
+      currentAiRecommendedCandidate = advisor.bestQueueItem;
+
+      const nextStepInput = document.getElementById('nextStepInput');
+      if (document.activeElement !== nextStepInput) {
+        nextStepInput.value = activeStep.text;
+      }
+      document.getElementById('nextStepPhaseLabel').textContent =
+        `${activeStep.phase || 'Текущий фокус'} • Одобрено стратегией`;
+
+      document.getElementById('aiAdvisorHeader').textContent = advisor.header;
+      document.getElementById('aiAdvisorWhy').textContent = advisor.why;
+      document.getElementById('aiAdvisorTrap').textContent = advisor.trap;
+
+      const switchWrap = document.getElementById('aiSwitchBtnWrap');
+      if (advisor.bestQueueItem && advisor.suggestSwitch) {
+        switchWrap.style.display = 'block';
+      } else {
+        switchWrap.style.display = 'none';
+      }
+
+      const undoneCount = state.actions.filter(a => !a.done).length;
+      const doneCount = state.actions.filter(a => a.done).length;
+      document.getElementById('nextStepCounterHint').textContent =
+        `Выполнено шагов: ${doneCount} из ${state.actions.length} • После этого ИИ автоматически подтянет лучший следующий шаг`;
+
+      // 3. Факт и прогресс
+      document.getElementById('kpiActualDisplay').textContent = formatRub(actual);
+      document.getElementById('goalProgressBar').style.width = pct + '%';
+      document.getElementById('kpiRemainingDisplay').textContent = remaining > 0
+        ? `Осталось до цели: ${formatRub(remaining)}`
+        : `Цель перекрыта на +${formatRub(actual - state.goal)}! 🏆`;
+
+      document.getElementById('kpiMrrDisplay').textContent = `MRR: ${formatRub(mrr)}/мес (цель: ${formatRub(targetMrr)})`;
+      const runwayBoost = (7 * (1 + actual / 250000)).toFixed(1);
+      document.getElementById('kpiRunwayDisplay').textContent = `Запас жизни: ${runwayBoost} мес.`;
+
+      document.getElementById('existingClientStatus').value = String(state.existingClient);
+      document.getElementById('newClientsCount').textContent = state.newClients;
+      document.getElementById('targetClientsHint').textContent = `цель: ${reqClients}`;
+      document.getElementById('setupPriceInput').value = state.setupPrice;
+      document.getElementById('subPriceInput').value = state.subPrice;
+      document.getElementById('currentCheckpointSelect').value = String(state.currentCheckpoint);
+
+      renderMilestones();
+      renderChart();
+      renderDiagnostics();
+      renderFunnel();
+      renderActionsQueue(activeStep.id, advisor.bestQueueItem ? advisor.bestQueueItem.id : null);
+    }
+
+    function renderDiagnostics() {
+      const cp = state.milestones[state.currentCheckpoint];
+      const diff = cp.fact - cp.plan;
+      const reqClients = computeRequiredClients();
+      const box = document.getElementById('correctionBox');
+      const badge = document.getElementById('statusBadge');
+      const title = document.getElementById('correctionTitle');
+      const text = document.getElementById('correctionText');
+
+      box.classList.remove('ok', 'warn', 'bad');
+      badge.classList.remove('ok', 'warn', 'bad');
+
+      if (diff >= 0) {
+        box.classList.add('ok');
+        badge.classList.add('ok');
+        badge.textContent = 'В графике ✅';
+        title.textContent = `✅ Точка «${cp.label}»: идём по плану`;
+        text.textContent = `Факт (${formatRub(cp.fact)}) не отстаёт от плана (${formatRub(cp.plan)}). Спокойно выполняй текущий «Следующий шаг» наверху.`;
+      } else if (diff >= -(state.goal * 0.4)) {
+        box.classList.add('warn');
+        badge.classList.add('warn');
+        badge.textContent = 'Нужен дожим ⚠️';
+        title.textContent = `⚠️ На точке «${cp.label}» отставание ${formatRub(diff)}`;
+        text.textContent = `Чтобы выйти на ${formatRub(state.goal)} (${reqClients} кл.), скорректируй «Следующий шаг» — например, предложи сплит оплаты или запиши видео-разборы.`;
+      } else {
+        box.classList.add('bad');
+        badge.classList.add('bad');
+        badge.textContent = 'Отставание 🔴';
+        title.textContent = `🔴 Сильное отставание на точке «${cp.label}» (${formatRub(diff)})`;
+        text.textContent = `Текущие действия не дают нужного темпа. Нажми одну из кнопок ниже, чтобы немедленно заменить «Следующий шаг» на быстрое принесение денег в кассу.`;
+      }
+    }
+
+    function renderMilestones() {
+      const container = document.getElementById('milestonesTable');
+      container.innerHTML = '';
+      state.milestones.forEach((m, idx) => {
+        const diff = m.fact - m.plan;
+        const diffColor = diff >= 0 ? '#34d399' : '#f87171';
+        const row = document.createElement('div');
+        row.className = 'milestone-row';
+        row.innerHTML = `
+          <span style="font-weight:${idx === state.currentCheckpoint ? '700' : '400'}; color:${idx === state.currentCheckpoint ? '#a5b4fc' : 'inherit'}">
+            ${idx === state.currentCheckpoint ? '▶ ' : ''}${m.label}
+          </span>
+          <input type="number" step="500" value="${m.plan}" onchange="updateMilestone(${idx}, 'plan', this.value)" />
+          <input type="number" step="500" value="${m.fact}" onchange="updateMilestone(${idx}, 'fact', this.value)" />
+          <span style="color:${diffColor}; font-weight:600;">${diff >= 0 ? '+' : ''}${formatRub(diff)}</span>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function renderChart() {
+      const svg = document.getElementById('trajectoryChart');
+      const W = 640, H = 250;
+      const padL = 62, padR = 24, padT = 22, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const maxVal = Math.max(
+        state.goal * 1.25,
+        ...state.milestones.map(m => Math.max(m.plan, m.fact)),
+        60000
+      );
+
+      const x = i => padL + (i / (state.milestones.length - 1)) * plotW;
+      const y = val => padT + plotH - (val / maxVal) * plotH;
+
+      let html = '';
+
+      const step = Math.ceil((maxVal / 4) / 5000) * 5000;
+      for (let val = 0; val <= maxVal; val += step) {
+        const yy = y(val);
+        html += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="#263147" stroke-width="1" />`;
+        html += `<text x="${padL - 8}" y="${yy + 4}" text-anchor="end" fill="#8fa1c2" font-size="11">${Math.round(val / 1000)}к</text>`;
+      }
+
+      const goalY = y(state.goal);
+      html += `<line x1="${padL}" y1="${goalY}" x2="${W - padR}" y2="${goalY}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,4" />`;
+      html += `<text x="${W - padR}" y="${Math.max(14, goalY - 6)}" text-anchor="end" fill="#fbbf24" font-size="11" font-weight="700">Цель ${formatRub(state.goal)}</text>`;
+
+      const planPts = state.milestones.map((m, i) => `${x(i)},${y(m.plan)}`).join(' ');
+      html += `<polyline fill="none" stroke="#6366f1" stroke-width="2.5" stroke-dasharray="6,4" points="${planPts}" />`;
+
+      const factPts = state.milestones.map((m, i) => `${x(i)},${y(m.fact)}`).join(' ');
+      html += `<polyline fill="none" stroke="#10b981" stroke-width="3" points="${factPts}" />`;
+
+      state.milestones.forEach((m, i) => {
+        const cx = x(i);
+        const cyPlan = y(m.plan);
+        const cyFact = y(m.fact);
+        const isCurrent = i === state.currentCheckpoint;
+
+        html += `<circle cx="${cx}" cy="${cyPlan}" r="4" fill="#6366f1" />`;
+        html += `<circle cx="${cx}" cy="${cyFact}" r="${isCurrent ? 6.5 : 4.5}" fill="#10b981" stroke="#0b0f19" stroke-width="2" />`;
+        if (isCurrent) {
+          html += `<line x1="${cx}" y1="${padT}" x2="${cx}" y2="${H - padB}" stroke="rgba(165,180,252,0.3)" stroke-width="1.5" />`;
+        }
+        html += `<text x="${cx}" y="${H - 10}" text-anchor="middle" fill="${isCurrent ? '#e6edf7' : '#8fa1c2'}" font-weight="${isCurrent ? '700' : '400'}" font-size="11">${m.label}</text>`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function renderFunnel() {
+      const container = document.getElementById('funnelContainer');
+      container.innerHTML = '';
+      state.funnel.forEach((stage, idx) => {
+        const pct = Math.min(100, Math.round((stage.fact / Math.max(1, stage.target)) * 100));
+        const div = document.createElement('div');
+        div.className = 'funnel-stage';
+        div.innerHTML = `
+          <div class="funnel-top">
+            <span>${stage.name}</span>
+            <div class="funnel-nums">
+              <button class="mini-btn" onclick="changeFunnel(${idx}, -1)">−</button>
+              <strong>${stage.fact}</strong>
+              <span class="muted">/ ${stage.target}</span>
+              <button class="mini-btn" onclick="changeFunnel(${idx}, 1)">+</button>
+            </div>
+          </div>
+          <div class="progress-bar" style="margin-bottom:0; height:6px;">
+            <div class="progress-fill" style="width:${pct}%; background: ${pct >= 100 ? 'var(--green)' : 'var(--cyan)'}"></div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      const demos = state.funnel.find(f => f.id === 'demos')?.fact || 0;
+      const deals = state.funnel.find(f => f.id === 'deals')?.fact || 0;
+      const conv = demos > 0 ? Math.round((deals / demos) * 100) : 0;
+      document.getElementById('funnelConversionHint').textContent = `Демо → Оплата: ${conv}%`;
+    }
+
+    function renderActionsQueue(activeStepId, bestNextId) {
+      const list = document.getElementById('actionList');
+      list.innerHTML = '';
+
+      const queue = state.actions.filter(a => a.id !== activeStepId);
+
+      queue.forEach(a => {
+        const isRec = (!a.done && a.id === bestNextId);
+        const item = document.createElement('div');
+        item.className = 'action-item' + (a.done ? ' done' : '') + (isRec ? ' ai-recommended' : '');
+        item.innerHTML = `
+          <input type="checkbox" ${a.done ? 'checked' : ''} onchange="toggleAction(${a.id})" />
+          <div>
+            <div class="action-text" style="font-size:0.88rem;">
+              ${escapeHtml(a.text)}
+              ${isRec ? '<span class="ai-rec-badge">🧠 ИИ рекомендует следующим</span>' : ''}
+            </div>
+            <div class="action-meta">${escapeHtml(a.phase || 'Очередь')}</div>
+          </div>
+          ${!a.done ? `<button class="mini-btn" onclick="promoteToNextStep(${a.id})" title="Сделать главным следующим шагом">🎯 В фокус</button>` : '<span></span>'}
+          <button class="mini-btn danger" title="Удалить" onclick="deleteAction(${a.id})">✕</button>
+        `;
+        list.appendChild(item);
+      });
+
+      const doneCount = state.actions.filter(a => a.done).length;
+      document.getElementById('actionStats').textContent = `${doneCount} / ${state.actions.length} выполнено`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    document.getElementById('goalInput').addEventListener('input', e => {
+      const val = Number(e.target.value);
+      if (val >= 1000) {
+        state.goal = val;
+        recalculateSystemFromGoal();
+        saveState();
+      }
+    });
+
+    document.getElementById('nextStepInput').addEventListener('input', e => {
+      const step = getActiveNextStep();
+      step.text = e.target.value;
+      delete step.dynamicId;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      // Живой пересчёт совета ИИ при изменении текста шага
+      const queue = state.actions.filter(a => a.id !== step.id);
+      const advisor = evaluateStrategyAdvisor(step, queue);
+      document.getElementById('aiAdvisorHeader').textContent = advisor.header;
+      document.getElementById('aiAdvisorWhy').textContent = advisor.why;
+      document.getElementById('aiAdvisorTrap').textContent = advisor.trap;
+    });
+
+    // Когда шаг выполнен, ИИ автоматически поднимает наверх лучший по стратегии следующий шаг!
+    function completeNextStep() {
+      const step = getActiveNextStep();
+      step.done = true;
+      const remainingQueue = state.actions.filter(a => !a.done);
+      if (remainingQueue.length > 1) {
+        let best = remainingQueue[0];
+        let maxScore = scoreActionByStrategy(best);
+        remainingQueue.forEach(item => {
+          const s = scoreActionByStrategy(item);
+          if (s > maxScore) {
+            maxScore = s;
+            best = item;
+          }
+        });
+        const idx = state.actions.findIndex(a => a.id === best.id);
+        if (idx > -1) {
+          const [picked] = state.actions.splice(idx, 1);
+          state.actions.unshift(picked);
+        }
+      }
+      saveState();
+    }
+
+    function applyAiRecommendedStep() {
+      if (currentAiRecommendedCandidate) {
+        promoteToNextStep(currentAiRecommendedCandidate.id);
+      }
+    }
+
+    function promoteToNextStep(id) {
+      const idx = state.actions.findIndex(a => a.id === id);
+      if (idx === -1) return;
+      const [item] = state.actions.splice(idx, 1);
+      item.done = false;
+      state.actions.unshift(item);
+      saveState();
+    }
+
+    function setAsNextStep(text, phaseLabel) {
+      state.actions.unshift({
+        id: Date.now(),
+        phase: phaseLabel || 'Корректировка курса',
+        text,
+        done: false
+      });
+      saveState();
+    }
+
+    function setGoalQuick(val) {
+      state.goal = val;
+      document.getElementById('goalInput').value = val;
+      recalculateSystemFromGoal();
+      saveState();
+    }
+
+    function adjustGoalBy(delta) {
+      state.goal = Math.max(5000, state.goal + delta);
+      document.getElementById('goalInput').value = state.goal;
+      recalculateSystemFromGoal();
+      saveState();
+    }
+
+    document.getElementById('setupPriceInput').addEventListener('input', e => {
+      state.setupPrice = Math.max(0, Number(e.target.value) || 0);
+      recalculateSystemFromGoal();
+      syncCurrentCheckpointFact();
+      saveState();
+    });
+
+    document.getElementById('subPriceInput').addEventListener('input', e => {
+      state.subPrice = Math.max(0, Number(e.target.value) || 0);
+      recalculateSystemFromGoal();
+      syncCurrentCheckpointFact();
+      saveState();
+    });
+
+    function syncCurrentCheckpointFact() {
+      const actual = computeActualRevenue();
+      for (let i = state.currentCheckpoint; i < state.milestones.length; i++) {
+        state.milestones[i].fact = actual;
+      }
+    }
+
+    function updateExistingClient(val) {
+      state.existingClient = Number(val);
+      recalculateSystemFromGoal();
+      syncCurrentCheckpointFact();
+      saveState();
+    }
+
+    function changeNewClients(delta) {
+      state.newClients = Math.max(0, state.newClients + delta);
+      const dealsStage = state.funnel.find(f => f.id === 'deals');
+      if (dealsStage) dealsStage.fact = state.newClients;
+      syncCurrentCheckpointFact();
+      saveState();
+    }
+
+    function changeFunnel(idx, delta) {
+      state.funnel[idx].fact = Math.max(0, state.funnel[idx].fact + delta);
+      if (state.funnel[idx].id === 'deals') {
+        state.newClients = state.funnel[idx].fact;
+        syncCurrentCheckpointFact();
+      }
+      saveState();
+    }
+
+    function updateMilestone(idx, field, val) {
+      state.milestones[idx][field] = Math.max(0, Number(val) || 0);
+      saveState();
+    }
+
+    function updateCheckpoint(val) {
+      state.currentCheckpoint = Number(val);
+      saveState();
+    }
+
+    function toggleAction(id) {
+      const a = state.actions.find(x => x.id === id);
+      if (a) a.done = !a.done;
+      saveState();
+    }
+
+    function deleteAction(id) {
+      state.actions = state.actions.filter(x => x.id !== id);
+      saveState();
+    }
+
+    function addCustomAction(e) {
+      e.preventDefault();
+      const textEl = document.getElementById('newActionText');
+      if (!textEl.value.trim()) return;
+      state.actions.push({
+        id: Date.now(),
+        phase: 'В очереди',
+        text: textEl.value.trim(),
+        done: false
+      });
+      textEl.value = '';
+      saveState();
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ai-admin-strategy.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetData() {
+      if (!confirm('Сбросить дашборд к исходной стратегии?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(DEFAULT_STATE);
+      recalculateSystemFromGoal();
+      saveState();
+    }
+
+    recalculateSystemFromGoal();
+    render();
+  </script>
+</body>
+</html>

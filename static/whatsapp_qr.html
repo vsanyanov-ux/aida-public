@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WhatsApp Подключение | AI Administrator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --border-color: #30363d;
+            --accent-green: #2ea043;
+            --accent-green-hover: #3fb950;
+            --accent-amber: #d29922;
+            --accent-red: #f85149;
+            --text-primary: #f0f6fc;
+            --text-secondary: #8b949e;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 440px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .header i.fa-whatsapp {
+            font-size: 32px;
+            color: #25D366;
+        }
+        h1 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            background: rgba(210, 153, 34, 0.15);
+            color: var(--accent-amber);
+            border: 1px solid rgba(210, 153, 34, 0.3);
+        }
+        .status-badge.connected {
+            background: rgba(46, 160, 67, 0.15);
+            color: var(--accent-green);
+            border-color: rgba(46, 160, 67, 0.3);
+        }
+        .status-badge.disconnected {
+            background: rgba(248, 81, 73, 0.15);
+            color: var(--accent-red);
+            border-color: rgba(248, 81, 73, 0.3);
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            display: inline-block;
+        }
+        .qr-wrapper {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 16px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 240px;
+            min-height: 240px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            position: relative;
+        }
+        .qr-wrapper img {
+            width: 220px;
+            height: 220px;
+            display: block;
+            border-radius: 6px;
+        }
+        .instructions {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+        .instructions ol {
+            padding-left: 18px;
+        }
+        .instructions li {
+            margin-bottom: 6px;
+        }
+        .instructions li:last-child {
+            margin-bottom: 0;
+        }
+        .instructions strong {
+            color: var(--text-primary);
+        }
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .btn-primary {
+            background-color: var(--accent-green);
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: var(--accent-green-hover);
+        }
+        .btn-secondary {
+            background-color: rgba(255,255,255,0.08);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        .btn-secondary:hover {
+            background-color: rgba(255,255,255,0.12);
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .footer-link {
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .footer-link a {
+            color: #58a6ff;
+            text-decoration: none;
+        }
+        .footer-link a:hover {
+            text-decoration: underline;
+        }
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px;
+            border-radius: 8px;
+        }
+        .nav-tab {
+            flex: 1;
+            padding: 8px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+        .nav-tab.active {
+            background: var(--card-bg);
+            color: var(--text-primary);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .code-box {
+            background: rgba(37, 211, 102, 0.1);
+            border: 2px dashed #25D366;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            display: none;
+        }
+        .code-display {
+            font-family: monospace;
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: #25D366;
+            margin: 8px 0;
+            user-select: all;
+        }
+        .phone-input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .phone-input {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: rgba(0,0,0,0.3);
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+        .phone-input:focus {
+            border-color: #25D366;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <i class="fab fa-whatsapp"></i>
+            <h1>WhatsApp Bridge</h1>
+        </div>
+
+        <!-- Переключатель тенантов: Татьяна Гладкая / Ольга Потапова -->
+        <div class="tenant-switcher" style="display: flex; gap: 8px; margin-bottom: 16px; background: #0d1117; padding: 4px; border-radius: 10px; border: 1px solid var(--border-color);">
+            <button id="tenantGladkayaBtn" class="tenant-btn {{TENANT_GLADKAYA_ACTIVE}}" onclick="switchTenant('gladkaya')" style="flex: 1; padding: 8px 10px; border-radius: 8px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; background: {{TENANT_GLADKAYA_BG}}; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s;">
+                <i class="fas fa-spa" style="color: #f472b6;"></i> Гладкая
+            </button>
+            <button id="tenantFormaBtn" class="tenant-btn {{TENANT_FORMA_ACTIVE}}" onclick="switchTenant('forma')" style="flex: 1; padding: 8px 10px; border-radius: 8px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; background: {{TENANT_FORMA_BG}}; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s;">
+                <i class="fas fa-hand-sparkles" style="color: #38bdf8;"></i> Потапова («Форма»)
+            </button>
+        </div>
+        <div id="tenantSubtitle" style="font-size: 12px; color: var(--text-secondary); margin-bottom: 16px;">
+            {{TENANT_SUBTITLE}}
+        </div>
+
+        <div id="statusBadge" class="status-badge">
+            <span class="status-dot"></span>
+            <span id="statusText">{{STATUS_TEXT}}</span>
+        </div>
+
+        <div class="nav-tabs" id="authTabs">
+            <button class="nav-tab active" onclick="switchTab('qr')" id="tabBtnQr">
+                <i class="fas fa-qrcode"></i> QR-код
+            </button>
+            <button class="nav-tab" onclick="switchTab('code')" id="tabBtnCode">
+                <i class="fas fa-key"></i> По номеру (Код)
+            </button>
+        </div>
+
+        <!-- TAB 1: QR CODE -->
+        <div id="qrTabContent">
+            <div class="qr-wrapper" id="qrWrapper">
+                <div id="qrLoading" style="color: #666; font-size: 14px; {{QR_LOADING_STYLE}}">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 28px; margin-bottom: 10px; display: block;"></i>
+                    Получение QR-кода...
+                </div>
+                <img id="qrImage" src="{{QR_IMAGE_SRC}}" alt="WhatsApp QR" style="{{QR_IMAGE_STYLE}}" />
+            </div>
+
+            <div class="instructions" id="instructionsBox">
+                <div style="background: rgba(210, 153, 34, 0.15); border: 1px solid rgba(210, 153, 34, 0.4); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px; color: #f0f6fc; line-height: 1.45;">
+                    <i class="fas fa-shield-alt" style="color: #d29922; margin-right: 6px;"></i>
+                    <strong>Важное требование:</strong> на телефоне, который привязывается к Аида, обязательно должен быть включен <strong>платный VPN</strong> (например, <strong>Browsec</strong>) для стабильной работы сессии и защиты от блокировок.
+                </div>
+                <ol>
+                    <li>Откройте <strong>WhatsApp</strong> на телефоне</li>
+                    <li>Нажмите <strong>Меню (⋮)</strong> или <strong>Настройки</strong></li>
+                    <li>Выберите <strong>Связанные устройства</strong></li>
+                    <li>Нажмите <strong>Привязать устройство</strong> и наведите камеру на QR-код</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- TAB 2: PAIRING CODE (BY PHONE) -->
+        <div id="codeTabContent" style="display: none;">
+            <div style="margin-bottom: 14px; text-align: left; font-size: 13px; color: var(--text-secondary);">
+                Введите номер телефона WhatsApp для получения 8-значного кода привязки:
+            </div>
+            
+            <div class="phone-input-group">
+                <input type="tel" id="phoneInput" class="phone-input" placeholder="79XXXXXXXXX" value="" />
+                <button class="btn btn-primary" onclick="requestCode()" id="requestCodeBtn" style="white-space: nowrap;">
+                    <i class="fas fa-paper-plane"></i> Получить код
+                </button>
+            </div>
+
+            <div class="code-box" id="codeBox">
+                <div style="font-size: 12px; color: var(--text-secondary); text-transform: uppercase; font-weight: 600;">Ваш код привязки:</div>
+                <div class="code-display" id="pairingCodeDisplay">---- ----</div>
+                <div style="font-size: 12px; color: #8b949e;">Код действует 3 минуты</div>
+            </div>
+
+            <div class="instructions">
+                <div style="background: rgba(210, 153, 34, 0.15); border: 1px solid rgba(210, 153, 34, 0.4); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px; color: #f0f6fc; line-height: 1.45;">
+                    <i class="fas fa-shield-alt" style="color: #d29922; margin-right: 6px;"></i>
+                    <strong>Важное требование:</strong> на телефоне, который привязывается к Аида, обязательно должен быть включен <strong>платный VPN</strong> (например, <strong>Browsec</strong>) для стабильной работы сессии и защиты от блокировок.
+                </div>
+                <ol>
+                    <li>В WhatsApp на телефоне: <strong>Связанные устройства ➔ Привязать устройство</strong></li>
+                    <li>Внизу экрана нажмите <strong>«Привязать по номеру телефона»</strong></li>
+                    <li>Введите 8-значный код, показанный выше</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-secondary" onclick="toggleAlerts()" id="toggleAlertsBtn" style="color: #f85149; border-color: rgba(248, 81, 73, 0.4);">
+                <i class="fas fa-bell-slash"></i> Отключить оповещения о WA
+            </button>
+            <button class="btn btn-secondary" onclick="resetSession()" id="resetBtn" style="color: #d29922; border-color: rgba(210, 153, 34, 0.4);">
+                <i class="fas fa-unlink"></i> Переподключить (Сброс)
+            </button>
+            <button class="btn btn-secondary" onclick="restartBridge()" id="restartBtn">
+                <i class="fas fa-redo"></i> Перезапустить мост
+            </button>
+            <a href="/crm" class="btn btn-secondary">
+                <i class="fas fa-columns"></i> Панель CRM
+            </a>
+        </div>
+
+        <div class="footer-link">
+            Автоматическое обновление статуса каждые 2 сек.
+        </div>
+    </div>
+
+    <script>
+        let isChecking = false;
+        let currentTab = 'qr';
+        let alertsEnabled = true;
+
+        // Инициализация активного тенанта из URL параметра или серверного шаблона
+        const urlParams = new URLSearchParams(window.location.search);
+        let rawParam = urlParams.get('tenant') || urlParams.get('business_type') || '{{CURRENT_TENANT}}' || 'gladkaya';
+        let currentTenant = (rawParam.toLowerCase().includes('forma') || rawParam.toLowerCase().includes('potapova')) ? 'forma' : 'gladkaya';
+
+        function updateTenantUI() {
+            const gladBtn = document.getElementById('tenantGladkayaBtn');
+            const formaBtn = document.getElementById('tenantFormaBtn');
+            const subtitle = document.getElementById('tenantSubtitle');
+            if (currentTenant === 'forma') {
+                if (formaBtn) { formaBtn.style.background = 'var(--card-bg)'; formaBtn.style.color = '#f0f6fc'; }
+                if (gladBtn) { gladBtn.style.background = 'transparent'; gladBtn.style.color = '#8b949e'; }
+                if (subtitle) subtitle.innerHTML = 'Канал WhatsApp для <strong>Салона «Форма» (Ольга Потапова)</strong>';
+            } else {
+                if (gladBtn) { gladBtn.style.background = 'var(--card-bg)'; gladBtn.style.color = '#f0f6fc'; }
+                if (formaBtn) { formaBtn.style.background = 'transparent'; formaBtn.style.color = '#8b949e'; }
+                if (subtitle) subtitle.innerHTML = 'Канал WhatsApp для <strong>Татьяны Гладкой (Косметология)</strong>';
+            }
+        }
+
+        function switchTenant(tenant) {
+            currentTenant = tenant;
+            const newUrl = new URL(window.location);
+            newUrl.searchParams.set('tenant', tenant);
+            window.history.replaceState({}, '', newUrl);
+            updateTenantUI();
+            
+            const badge = document.getElementById('statusBadge');
+            const statusText = document.getElementById('statusText');
+            const qrImage = document.getElementById('qrImage');
+            const qrLoading = document.getElementById('qrLoading');
+            if (statusText) statusText.textContent = 'Загрузка статуса...';
+            if (badge) badge.className = 'status-badge';
+            if (qrImage) qrImage.style.display = 'none';
+            if (qrLoading) {
+                qrLoading.style.display = 'block';
+                qrLoading.innerHTML = '<i class="fas fa-spinner fa-spin" style="font-size: 28px; margin-bottom: 10px; display: block;"></i>Смена кабинета...';
+            }
+            updateStatus();
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.getElementById('tabBtnQr').className = 'nav-tab' + (tab === 'qr' ? ' active' : '');
+            document.getElementById('tabBtnCode').className = 'nav-tab' + (tab === 'code' ? ' active' : '');
+            document.getElementById('qrTabContent').style.display = tab === 'qr' ? 'block' : 'none';
+            document.getElementById('codeTabContent').style.display = tab === 'code' ? 'block' : 'none';
+        }
+
+        async function requestCode() {
+            const phoneInput = document.getElementById('phoneInput');
+            const btn = document.getElementById('requestCodeBtn');
+            const codeBox = document.getElementById('codeBox');
+            const display = document.getElementById('pairingCodeDisplay');
+            
+            const rawPhone = phoneInput.value.trim().replace(/[^0-9]/g, '');
+            if (rawPhone.length < 10) {
+                alert('Пожалуйста, введите корректный номер телефона (например, 79XXXXXXXXX)');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Запрос...';
+
+            try {
+                const res = await fetch('/api/whatsapp/request-code', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone: rawPhone, business_type: currentTenant })
+                });
+                const data = await res.json();
+                if (data.status === 'ok' && data.code) {
+                    codeBox.style.display = 'block';
+                    display.textContent = data.code;
+                } else {
+                    alert('Ошибка генерации кода: ' + (data.message || 'Попробуйте перезапустить мост'));
+                }
+            } catch (err) {
+                alert('Ошибка соединения с сервером: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Получить код';
+            }
+        }
+
+        async function updateStatus() {
+            if (isChecking) return;
+            isChecking = true;
+            try {
+                const res = await fetch(`/api/whatsapp/status?business_type=${currentTenant}`);
+                if (!res.ok) throw new Error('Status fetch failed');
+                const data = await res.json();
+
+                if (typeof data.alerts_enabled !== 'undefined') {
+                    updateAlertsButtonUI(data.alerts_enabled);
+                }
+                
+                const badge = document.getElementById('statusBadge');
+                const statusText = document.getElementById('statusText');
+                const qrWrapper = document.getElementById('qrWrapper');
+                const qrImage = document.getElementById('qrImage');
+                const qrLoading = document.getElementById('qrLoading');
+                const instructions = document.getElementById('instructionsBox');
+                const codeBox = document.getElementById('codeBox');
+                const display = document.getElementById('pairingCodeDisplay');
+
+                if (data.pairing_code && (!display.textContent || display.textContent === '---- ----')) {
+                    codeBox.style.display = 'block';
+                    display.textContent = data.pairing_code;
+                }
+
+                if (data.status === 'READY' || data.status === 'AUTHENTICATED' || data.authenticated) {
+                    badge.className = 'status-badge connected';
+                    statusText.textContent = data.phone ? `Подключен (+${data.phone})` : 'Подключен (Сессия активна)';
+                    qrLoading.style.display = 'block';
+                    qrLoading.innerHTML = '<i class="fas fa-check-circle" style="font-size: 48px; color: #2ea043; margin-bottom: 12px; display: block;"></i><span style="color: #24292f; font-weight: 600;">Сессия авторизована!</span>';
+                    qrImage.style.display = 'none';
+                    instructions.innerHTML = '<p style="color: var(--accent-green); text-align: center; font-weight: 600;"><i class="fas fa-shield-alt"></i> WhatsApp готов к приему и отправке сообщений клиентам.</p>';
+                    document.getElementById('authTabs').style.display = 'none';
+                    document.getElementById('codeTabContent').style.display = 'none';
+                    document.getElementById('qrTabContent').style.display = 'block';
+                } else if (data.status === 'QR_READY' && data.qr) {
+                    badge.className = 'status-badge';
+                    statusText.textContent = 'Ожидание привязки';
+                    qrImage.src = data.qr;
+                    qrImage.style.display = 'block';
+                    qrLoading.style.display = 'none';
+                } else if (data.status === 'INITIALIZING') {
+                    badge.className = 'status-badge';
+                    statusText.textContent = 'Инициализация WhatsApp...';
+                    qrLoading.style.display = 'block';
+                    qrLoading.innerHTML = '<i class="fas fa-circle-notch fa-spin" style="font-size: 32px; color: #d29922; margin-bottom: 10px; display: block;"></i>Запуск Chromium...';
+                    qrImage.style.display = 'none';
+                } else {
+                    badge.className = 'status-badge disconnected';
+                    statusText.textContent = data.status || 'Отключен';
+                    qrLoading.style.display = 'block';
+                    qrLoading.innerHTML = '<i class="fas fa-exclamation-triangle" style="font-size: 32px; color: #f85149; margin-bottom: 10px; display: block;"></i>' + (data.message || 'Мост отключен');
+                    qrImage.style.display = 'none';
+                }
+            } catch (err) {
+                console.error(err);
+            } finally {
+                isChecking = false;
+            }
+        }
+
+        async function resetSession() {
+            const tenantLabel = currentTenant === 'forma' ? 'Ольги Потаповой (Форма)' : 'Татьяны Гладкой';
+            if (!confirm(`Сбросить привязку WhatsApp для ${tenantLabel} и сгенерировать новый QR-код?`)) return;
+            const btn = document.getElementById('resetBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Сброс...';
+            try {
+                await fetch('/api/whatsapp/reset-session', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ business_type: currentTenant })
+                });
+                setTimeout(updateStatus, 1500);
+            } catch (e) {
+                console.error(e);
+            } finally {
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-unlink"></i> Переподключить (Сброс)';
+                }, 4000);
+            }
+        }
+
+        async function restartBridge() {
+            const btn = document.getElementById('restartBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Перезапуск...';
+            try {
+                await fetch('/api/whatsapp/restart-bridge', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ business_type: currentTenant })
+                });
+                setTimeout(updateStatus, 2000);
+            } catch (e) {
+                console.error(e);
+            } finally {
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-redo"></i> Перезапустить мост';
+                }, 4000);
+            }
+        }
+
+        function updateAlertsButtonUI(enabled) {
+            alertsEnabled = Boolean(enabled);
+            const btn = document.getElementById('toggleAlertsBtn');
+            if (!btn) return;
+            if (alertsEnabled) {
+                btn.innerHTML = '<i class="fas fa-bell-slash"></i> Отключить оповещения о WA';
+                btn.style.color = '#f85149';
+                btn.style.borderColor = 'rgba(248, 81, 73, 0.4)';
+            } else {
+                btn.innerHTML = '<i class="fas fa-bell"></i> Включить оповещения о WA';
+                btn.style.color = '#3fb950';
+                btn.style.borderColor = 'rgba(46, 160, 67, 0.4)';
+            }
+        }
+
+        async function toggleAlerts() {
+            const btn = document.getElementById('toggleAlertsBtn');
+            if (btn) btn.disabled = true;
+            try {
+                const res = await fetch('/api/whatsapp/alerts-settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ business_type: currentTenant, alerts_enabled: !alertsEnabled })
+                });
+                const data = await res.json();
+                if (data.status === 'ok') {
+                    updateAlertsButtonUI(data.alerts_enabled);
+                }
+            } catch (e) {
+                console.error(e);
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        updateTenantUI();
+        updateStatus();
+        setInterval(updateStatus, 2500);
+    </script>
+</body>
+</html>

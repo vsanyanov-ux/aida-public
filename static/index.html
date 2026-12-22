@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реактиватор Базы Данных — Салон "Форма"</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --primary-light: #a29bfe;
+            --success: #00b894;
+            --success-light: #55efc4;
+            --warning: #fdcb6e;
+            --danger: #d63031;
+            --dark: #2d3436;
+            --grey: #636e72;
+            --light-grey: #f5f6fa;
+            --white: #ffffff;
+            
+            --sleeping: #ffeaa7;
+            --sleeping-text: #d63031;
+            --active-dialog: #74b9ff;
+            --active-dialog-text: #ffffff;
+            --paused-ai: #b2bec3;
+            --paused-ai-text: #2d3436;
+            --reactivated: #00b894;
+            --reactivated-text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0c20 0%, #15102a 50%, #090714 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(25, 20, 46, 0.65);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(135deg, rgba(108, 92, 231, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            padding: 25px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #a29bfe, #e0c3fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .header-title p {
+            font-size: 0.95rem;
+            color: #a0aec0;
+            letter-spacing: 0.5px;
+        }
+
+        .stats-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            padding: 25px 30px;
+            background: rgba(10, 7, 20, 0.4);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(108, 92, 231, 0.3);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-card .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #a29bfe;
+            margin: 5px 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .stat-card .stat-label {
+            color: #cbd5e0;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 450px;
+            min-height: 600px;
+        }
+
+        @media (max-width: 1100px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Left Side: Client List & Controls */
+        .workspace-left {
+            padding: 30px;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            overflow-y: auto;
+        }
+
+        .controls-section {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .quick-action-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #e2e8f0;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .quick-action-btn:hover {
+            background: rgba(108, 92, 231, 0.2);
+            border-color: var(--primary-light);
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #cbd5e0;
+        }
+
+        #campaign-prompt {
+            width: 100%;
+            height: 90px;
+            padding: 12px;
+            background: rgba(10, 7, 20, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            resize: vertical;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        #campaign-prompt:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 10px rgba(108, 92, 231, 0.2);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6c5ce7 0%, #8e2de2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 15px;
+            color: var(--primary-light);
+            font-weight: 500;
+        }
+
+        .search-filter-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            flex-grow: 1;
+            max-width: 400px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            color: #718096;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 15px 10px 38px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .filter-chips {
+            display: flex;
+            gap: 6px;
+        }
+
+        .filter-chip {
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #cbd5e0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-chip:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .filter-chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary-light);
+        }
+
+        .client-table-container {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .client-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .client-table th {
+            background: rgba(255, 255, 255, 0.04);
+            color: #a0aec0;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .client-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #cbd5e0;
+        }
+
+        .client-table tr {
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .client-table tr:hover {
+            background: rgba(108, 92, 231, 0.06);
+        }
+
+        .client-table tr.selected {
+            background: rgba(108, 92, 231, 0.12);
+            border-left: 3px solid var(--primary-light);
+        }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .badge-sleeping {
+            background: rgba(253, 203, 110, 0.15);
+            color: #ffeaa7;
+            border: 1px solid rgba(253, 203, 110, 0.3);
+        }
+
+        .badge-active {
+            background: rgba(116, 185, 255, 0.15);
+            color: #74b9ff;
+            border: 1px solid rgba(116, 185, 255, 0.3);
+        }
+
+        .badge-paused {
+            background: rgba(214, 48, 49, 0.2);
+            color: #ff7675;
+            border: 1px solid rgba(214, 48, 49, 0.4);
+            animation: pulse-paused 2s infinite;
+        }
+
+        @keyframes pulse-paused {
+            0% { box-shadow: 0 0 0 0 rgba(214, 48, 49, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(214, 48, 49, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(214, 48, 49, 0); }
+        }
+
+        .badge-reactivated {
+            background: rgba(0, 184, 148, 0.15);
+            color: #55efc4;
+            border: 1px solid rgba(0, 184, 148, 0.3);
+        }
+
+        /* Paused Alert Banner */
+        .paused-alert-banner {
+            background: linear-gradient(135deg, rgba(214, 48, 49, 0.85), rgba(225, 112, 85, 0.85));
+            color: white;
+            padding: 10px 16px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(214, 48, 49, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .paused-alert-banner:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(214, 48, 49, 0.4);
+        }
+
+        .badge-chip-count {
+            background: #d63031;
+            color: white;
+            border-radius: 10px;
+            padding: 2px 6px;
+            font-size: 0.7rem;
+            margin-left: 4px;
+        }
+
+        /* Right Side: Chat & Interruption Controls */
+        .workspace-right {
+            background: rgba(10, 8, 22, 0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-radius: 0 0 20px 0;
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        @media (max-width: 1100px) {
+            .workspace-right {
+                border-radius: 0 0 20px 20px;
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+            }
+        }
+
+        .chat-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1;
+            padding: 40px;
+            text-align: center;
+            color: #718096;
+        }
+
+        .chat-placeholder i {
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .chat-placeholder p {
+            font-size: 0.95rem;
+            max-width: 250px;
+            line-height: 1.5;
+        }
+
+        .chat-panel {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.01);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-client-info h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .chat-client-info p {
+            font-size: 0.8rem;
+            color: #a0aec0;
+        }
+
+        .ai-status-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ai-status-indicator {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .ai-status-on {
+            background: rgba(0, 184, 148, 0.2);
+            color: #00b894;
+            border: 1px solid rgba(0, 184, 148, 0.3);
+        }
+
+        .ai-status-off {
+            background: rgba(214, 48, 49, 0.2);
+            color: #ff7675;
+            border: 1px solid rgba(214, 48, 49, 0.3);
+        }
+
+        .ai-status-sleeping {
+            background: rgba(108, 92, 231, 0.2);
+            color: #a29bfe;
+            border: 1px solid rgba(108, 92, 231, 0.3);
+        }
+
+        .btn-toggle-ai {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 0.75rem;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-toggle-ai:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .btn-reset-client {
+            background: rgba(255, 118, 117, 0.1);
+            border: 1px solid rgba(255, 118, 117, 0.3);
+            color: #ff7675;
+            font-size: 0.75rem;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            margin-left: 8px;
+        }
+
+        .btn-reset-client:hover {
+            background: rgba(255, 118, 117, 0.2);
+            box-shadow: 0 0 8px rgba(255, 118, 117, 0.2);
+        }
+
+
+        .chat-history {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .chat-bubble {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            line-height: 1.4;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+
+        .chat-bubble.client {
+            background: rgba(255, 255, 255, 0.08);
+            color: #e2e8f0;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .chat-bubble.assistant {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .chat-bubble-sender {
+            font-size: 0.7rem;
+            font-weight: bold;
+            margin-bottom: 4px;
+            opacity: 0.8;
+            display: block;
+        }
+
+        .chat-input-area {
+            padding: 15px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(10, 8, 22, 0.8);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .draft-tip {
+            background: rgba(108, 92, 231, 0.1);
+            border: 1px solid rgba(108, 92, 231, 0.2);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #cbd5e0;
+        }
+
+        .draft-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 260px;
+        }
+
+        .btn-use-draft {
+            background: var(--primary);
+            border: none;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-use-draft:hover {
+            background: #5b4bc4;
+        }
+
+        #manual-message-input {
+            width: 100%;
+            height: 130px;
+            min-height: 130px;
+            max-height: 400px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            line-height: 1.45;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        #manual-message-input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+        }
+
+        .btn-send-message {
+            align-self: flex-end;
+            background: var(--success);
+            color: white;
+            padding: 8px 16px;
+        }
+
+        .btn-send-message:hover {
+            background: #009477;
+            transform: translateY(-1px);
+        }
+
+        .terminal-section {
+            padding: 20px 30px;
+            background: rgba(10, 7, 20, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: #e2e8f0;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .terminal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .terminal-header h3 {
+            font-size: 0.95rem;
+            color: #a29bfe;
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .terminal-body {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            background: rgba(0,0,0,0.3);
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            max-height: 180px;
+            overflow-y: auto;
+        }
+
+        .terminal-row {
+            padding: 2px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .terminal-row.system { color: #74b9ff; }
+        .terminal-row.success { color: #55efc4; font-weight: bold; }
+        .terminal-row.error { color: #ff7675; }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 184, 148, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 184, 148, 0.4);
+        }
+
+        .wa-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .wa-status-ready {
+            background: rgba(0, 184, 148, 0.15);
+            color: #00b894;
+            border: 1px solid rgba(0, 184, 148, 0.4);
+        }
+
+        .wa-status-qr {
+            background: rgba(253, 203, 110, 0.15);
+            color: #fdcb6e;
+            border: 1px solid rgba(253, 203, 110, 0.4);
+            animation: pulse 1.5s infinite;
+        }
+
+        .wa-status-disconnected {
+            background: rgba(214, 48, 49, 0.15);
+            color: #ff7675;
+            border: 1px solid rgba(214, 48, 49, 0.4);
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: #15102a;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 20px;
+            background: rgba(108, 92, 231, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 { color: white; font-size: 1.1rem; }
+        .close-btn { background: none; border: none; color: #a0aec0; font-size: 1.5rem; cursor: pointer; }
+        .modal-body { padding: 25px; text-align: center; color: #e2e8f0; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-title">
+                <h1>🔥 Реактиватор Базы Данных</h1>
+                <p>Салон красоты и подологии "Форма" Ольги Потаповой</p>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <div id="wa-status-pill" class="wa-status-pill wa-status-disconnected" onclick="showQrModal()" title="Нажмите для привязки WhatsApp">
+                    <i class="fab fa-whatsapp"></i> <span id="wa-status-text">WA: Проверка...</span>
+                </div>
+                <button class="btn btn-secondary" onclick="exportMessages()">
+                    <i class="fas fa-download"></i> Экспортировать JSON
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Panel -->
+        <div class="stats-panel">
+            <div class="stat-card">
+                <div class="stat-label">Всего спящих</div>
+                <div class="stat-value" id="total-clients">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">С депозитом</div>
+                <div class="stat-value" id="with-deposit">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Активный ИИ</div>
+                <div class="stat-value" id="active-count" style="color: #74b9ff;">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">На паузе (Ручной)</div>
+                <div class="stat-value" id="paused-count" style="color: #cbd5e0;">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Реактивировано</div>
+                <div class="stat-value" id="reactivated-count" style="color: #55efc4;">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Выручка (ROI)</div>
+                <div class="stat-value" id="campaign-roi" style="color: #2ecc71;">0 ₽</div>
+            </div>
+        </div>
+
+        <!-- Main Workspace -->
+        <div class="main-layout">
+            <!-- Left Workspace -->
+            <div class="workspace-left">
+                <!-- Controls -->
+                <div class="controls-section">
+                    <div class="quick-actions">
+                        <button class="quick-action-btn" onclick="setQuickPrompt('promo')">
+                            <i class="fas fa-tags"></i> Акция
+                        </button>
+                        <button class="quick-action-btn" onclick="setQuickPrompt('cream')">
+                            <i class="fas fa-pump-soap"></i> Напомнить о креме
+                        </button>
+                        <button class="quick-action-btn" onclick="setQuickPrompt('procedure')">
+                            <i class="fas fa-calendar-check"></i> Напомнить о процедуре
+                        </button>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="campaign-prompt">Промпт/Инструкция рассылки (опционально):</label>
+                        <textarea id="campaign-prompt" placeholder="Инструкция для генерации персональных сообщений. Если пусто, используется стандартная акция августа центра «Форма»..."></textarea>
+                    </div>
+
+                    <div class="control-group" style="display: flex; gap: 15px; margin-bottom: 15px;">
+                        <div style="flex: 1;">
+                            <label for="campaign-delay" style="font-weight: 500; font-size: 13px;"><i class="fas fa-clock"></i> Пауза между сообщениями (сек):</label>
+                            <input type="number" id="campaign-delay" value="60" min="5" max="600" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+                        </div>
+                        <div style="flex: 1;">
+                            <label for="campaign-limit" style="font-weight: 500; font-size: 13px;"><i class="fas fa-users-slash"></i> Лимит отправок (0 = без лимита):</label>
+                            <input type="number" id="campaign-limit" value="15" min="0" max="1000" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" id="start-campaign" onclick="startCampaign()">
+                            <i class="fas fa-magic"></i> Сгенерировать черновики
+                        </button>
+                        <button class="btn btn-success" id="launch-campaign" onclick="launchCampaign()">
+                            <i class="fas fa-paper-plane"></i> Запустить рассылку
+                        </button>
+                        <button class="btn btn-secondary" onclick="refreshData()">
+                            <i class="fas fa-sync-alt"></i> Обновить данные
+                        </button>
+                    </div>
+
+                    <div class="loading" id="loading-indicator">
+                        <i class="fas fa-spinner fa-spin fa-lg"></i> Генерируем черновики...
+                    </div>
+                </div>
+
+                <!-- Paused Alert Banner -->
+                <div class="paused-alert-banner" id="paused-alert-banner" style="display: none;" onclick="filterByStatus('paused')">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span id="paused-alert-text">Внимание: есть клиенты на паузе, ожидающие ответа человека!</span>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="search-filter-row">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-box-input" class="search-input" placeholder="Поиск по имени или телефону..." oninput="filterClients()">
+                    </div>
+
+                    <div class="filter-chips">
+                        <div class="filter-chip active" id="chip-all" onclick="filterByStatus('all')">Все</div>
+                        <div class="filter-chip" id="chip-sleeping" onclick="filterByStatus('sleeping')">Спящие</div>
+                        <div class="filter-chip" id="chip-active" onclick="filterByStatus('active')">Активный ИИ</div>
+                        <div class="filter-chip" id="chip-paused" onclick="filterByStatus('paused')">На паузе</div>
+                        <div class="filter-chip" id="chip-reactivated" onclick="filterByStatus('reactivated')">Записаны</div>
+                    </div>
+                </div>
+
+                <!-- Client Table -->
+                <div class="client-table-container">
+                    <table class="client-table" id="client-table">
+                        <thead>
+                            <tr>
+                                <th>ФИО</th>
+                                <th>Телефон</th>
+                                <th>Баланс</th>
+                                <th>Предыдущая услуга</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody id="client-table-body">
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 40px; color: #a0aec0;">
+                                    Загрузка базы клиентов...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Right Workspace (Chat & Interruption panel) -->
+            <div class="workspace-right">
+                <!-- Placeholder when no client selected -->
+                <div class="chat-placeholder" id="chat-placeholder">
+                    <i class="far fa-comments fa-3x"></i>
+                    <p>Выберите клиента из списка слева, чтобы просмотреть диалог WhatsApp и управлять ИИ</p>
+                </div>
+
+                <!-- Live Chat Panel -->
+                <div class="chat-panel" id="chat-panel" style="display: none;">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <div class="chat-client-info">
+                            <h3 id="chat-client-name">ФИО клиента</h3>
+                            <p id="chat-client-phone">Телефон</p>
+                        </div>
+                        <div class="ai-status-control">
+                            <span id="chat-ai-status-badge" class="ai-status-indicator"></span>
+                            <button class="btn-toggle-ai" id="btn-toggle-ai" onclick="toggleAI()"></button>
+                            <button class="btn-reset-client" id="btn-reset-client" onclick="resetClientStatus()" title="Сбросить статус и переписку (для тестов)"><i class="fas fa-undo"></i> Сбросить статус</button>
+                        </div>
+                    </div>
+
+                    <!-- Chat Message Area -->
+                    <div class="chat-history" id="chat-history">
+                        <!-- Bubbles will render dynamically -->
+                    </div>
+
+                    <!-- Input Area -->
+                    <div class="chat-input-area">
+                        <!-- Draft Message Tip -->
+                        <div class="draft-tip" id="draft-tip" style="display: none;">
+                            <div class="draft-text">
+                                <strong>Черновик рассылки готов к отправке</strong>
+                            </div>
+                            <button class="btn-use-draft" onclick="useDraftMessage()">Вставить</button>
+                        </div>
+
+                        <textarea id="manual-message-input" placeholder="Наберите сообщение для отправки в WhatsApp..." oninput="autoResizeTextarea(this)"></textarea>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.75rem; color: #a0aec0;">
+                                <i class="fas fa-info-circle"></i> Отправка сообщения отключит ИИ для этого чата
+                            </span>
+                            <button class="btn btn-send-message" onclick="sendManualMessage()">
+                                <i class="fas fa-paper-plane"></i> Отправить в WA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Terminal Log -->
+        <div class="terminal-section" id="terminal-section" style="display: none;">
+            <div class="terminal-header">
+                <h3><i class="fas fa-terminal"></i> Лог операций</h3>
+                <button class="btn-toggle-ai" onclick="document.getElementById('terminal-section').style.display='none'">Скрыть</button>
+            </div>
+            <div class="terminal-body" id="terminal-body">
+                <!-- Logs print here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/crm/fio_utils.js"></script>
+    <script>
+        // Global variables
+        let allClients = [];
+        let filteredClients = [];
+        let activeFilter = 'all';
+        let selectedClientPhone = null;
+        let selectedClientName = null;
+        let selectedClientDraft = '';
+        let chatPollIntervalId = null;
+        let campaignInProgress = false;
+
+        // On document load
+        document.addEventListener('DOMContentLoaded', init);
+
+        async function init() {
+            await refreshData();
+        }
+
+        // Fetch fresh stats and client table
+        async function refreshData() {
+            addLog('Обновление данных с сервера...', 'system');
+            await refreshStats();
+            await loadClients();
+            if (selectedClientPhone) {
+                await loadChat(selectedClientPhone);
+            }
+        }
+
+        // Load stats cards
+        async function refreshStats() {
+            try {
+                const response = await fetch('/api/reactivation/stats');
+                if (!response.ok) throw new Error('Ошибка получения статистики');
+                const stats = await response.json();
+
+                document.getElementById('total-clients').textContent = stats.sleeping;
+                document.getElementById('with-deposit').textContent = stats.clients_with_deposit;
+                document.getElementById('active-count').textContent = stats.active;
+                document.getElementById('paused-count').textContent = stats.paused;
+                document.getElementById('reactivated-count').textContent = stats.reactivated;
+                document.getElementById('campaign-roi').textContent = `${stats.roi.toLocaleString()} ₽`;
+
+                // Обновляем чип "На паузе" и баннер-предупреждение
+                const pausedCount = stats.paused || 0;
+                const chipPaused = document.getElementById('chip-paused');
+                if (chipPaused) {
+                    chipPaused.innerHTML = pausedCount > 0 ? `На паузе <span class="badge-chip-count">${pausedCount}</span>` : 'На паузе';
+                }
+
+                const banner = document.getElementById('paused-alert-banner');
+                const bannerText = document.getElementById('paused-alert-text');
+                if (banner && bannerText) {
+                    if (pausedCount > 0) {
+                        banner.style.display = 'flex';
+                        bannerText.textContent = `⚠️ Внимание: ${pausedCount} клиент(ов) на паузе ожидает(ют) ответа человека! Нажмите для фильтрации.`;
+                    } else {
+                        banner.style.display = 'none';
+                    }
+                }
+            } catch (error) {
+                console.error(error);
+                addLog('Не удалось обновить статистику: ' + error.message, 'error');
+            }
+        }
+
+        // Load clients list
+        async function loadClients() {
+            try {
+                const response = await fetch('/api/reactivation/clients');
+                if (!response.ok) throw new Error('Ошибка при загрузке клиентов');
+                const data = await response.json();
+                
+                allClients = data;
+                applyFilters();
+            } catch (error) {
+                console.error(error);
+                document.getElementById('client-table-body').innerHTML = 
+                    `<tr><td colspan="5" style="text-align: center; padding: 40px; color: #ff7675;">Ошибка загрузки клиентов: ${error.message}</td></tr>`;
+            }
+        }
+
+        // Render client rows
+        function renderClients(clientsList) {
+            const tbody = document.getElementById('client-table-body');
+            tbody.innerHTML = '';
+
+            if (clientsList.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 40px; color: #a0aec0;">Клиенты не найдены</td></tr>';
+                return;
+            }
+
+            clientsList.forEach(client => {
+                const row = document.createElement('tr');
+                if (selectedClientPhone === client.phone) {
+                    row.className = 'selected';
+                }
+                
+                row.onclick = () => selectClient(client.phone, client.name);
+
+                let statusBadge = '';
+                if (client.status === 'reactivated') {
+                    statusBadge = '<span class="status-badge badge-reactivated">Записан</span>';
+                } else if (client.status === 'active') {
+                    statusBadge = '<span class="status-badge badge-active">Активен ИИ</span>';
+                } else if (client.status === 'paused') {
+                    statusBadge = '<span class="status-badge badge-paused">Пауза ИИ</span>';
+                } else {
+                    statusBadge = '<span class="status-badge badge-sleeping">Спит</span>';
+                }
+
+                row.innerHTML = `
+                    <td><strong>${client.name}</strong></td>
+                    <td><code>${client.phone}</code></td>
+                    <td>${client.balance}</td>
+                    <td>${client.previous_service}</td>
+                    <td>${statusBadge}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Filter and Search clients
+        function filterClients() {
+            applyFilters();
+        }
+
+        function filterByStatus(status) {
+            activeFilter = status;
+            
+            // Toggle chip classes
+            document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.remove('active'));
+            const activeChipMap = {
+                'all': 'chip-all',
+                'sleeping': 'chip-sleeping',
+                'active': 'chip-active',
+                'paused': 'chip-paused',
+                'reactivated': 'chip-reactivated'
+            };
+            document.getElementById(activeChipMap[status]).classList.add('active');
+            
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const searchVal = document.getElementById('search-box-input').value.toLowerCase().trim();
+            
+            filteredClients = allClients;
+
+            // 1. Filter by chip status
+            if (activeFilter !== 'all') {
+                filteredClients = filteredClients.filter(c => c.status === activeFilter);
+            }
+
+            // 2. Filter by search input
+            if (searchVal) {
+                filteredClients = filteredClients.filter(c => 
+                    c.name.toLowerCase().includes(searchVal) || 
+                    c.phone.includes(searchVal)
+                );
+            }
+
+            renderClients(filteredClients);
+        }
+
+        // Select Client & open Chat Panel
+        async function selectClient(phone, name) {
+            selectedClientPhone = phone;
+            selectedClientName = name;
+
+            // Highlight row
+            const rows = document.querySelectorAll('#client-table tr');
+            rows.forEach(r => r.classList.remove('selected'));
+            
+            // Find selected row
+            const targetRow = Array.from(rows).find(r => r.cells[1] && r.cells[1].textContent === phone);
+            if (targetRow) targetRow.classList.add('selected');
+
+            // Hide placeholder, show panel
+            document.getElementById('chat-placeholder').style.display = 'none';
+            document.getElementById('chat-panel').style.display = 'flex';
+
+            document.getElementById('chat-client-name').textContent = name;
+            document.getElementById('chat-client-phone').textContent = `+${phone}`;
+
+            // Clean input
+            document.getElementById('manual-message-input').value = '';
+
+            // Fetch and render chat logs
+            await loadChat(phone);
+
+            // Set up polling for dialogue history (every 3 seconds)
+            if (chatPollIntervalId) clearInterval(chatPollIntervalId);
+            chatPollIntervalId = setInterval(() => {
+                if (selectedClientPhone === phone) {
+                    loadChat(phone, true); // silent refresh
+                }
+            }, 3000);
+        }
+
+        // Load chat history for selected client
+        let isAiPaused = false;
+        async function loadChat(phone, silent = false) {
+            try {
+                const response = await fetch(`/api/reactivation/chat/${phone}`);
+                if (!response.ok) throw new Error('Ошибка загрузки истории переписки');
+                
+                const data = await response.json();
+                
+                isAiPaused = data.ai_paused;
+                selectedClientDraft = data.reactivation_message || '';
+
+                // Render AI status badge & button
+                const statusBadge = document.getElementById('chat-ai-status-badge');
+                const toggleBtn = document.getElementById('btn-toggle-ai');
+
+                if (data.is_sleeping || data.status === 'sleeping') {
+                    statusBadge.textContent = 'Спящий (Ждет рассылки)';
+                    statusBadge.className = 'ai-status-indicator ai-status-sleeping';
+                    toggleBtn.style.display = 'none';
+                } else if (isAiPaused) {
+                    statusBadge.textContent = 'ИИ на паузе (Ручной режим)';
+                    statusBadge.className = 'ai-status-indicator ai-status-off';
+                    toggleBtn.style.display = 'inline-flex';
+                    toggleBtn.innerHTML = '<i class="fas fa-play"></i> Включить ИИ';
+                } else {
+                    statusBadge.textContent = 'ИИ-Ассистент активен';
+                    statusBadge.className = 'ai-status-indicator ai-status-on';
+                    toggleBtn.style.display = 'inline-flex';
+                    toggleBtn.innerHTML = '<i class="fas fa-pause"></i> Пауза ИИ';
+                }
+
+                // Show Draft Message tip if draft exists
+                const draftTip = document.getElementById('draft-tip');
+                if (selectedClientDraft) {
+                    draftTip.style.display = 'flex';
+                } else {
+                    draftTip.style.display = 'none';
+                }
+
+                // Render conversation history
+                const chatHistoryContainer = document.getElementById('chat-history');
+                
+                // Save scroll position if we are at bottom
+                const isAtBottom = chatHistoryContainer.scrollHeight - chatHistoryContainer.clientHeight <= chatHistoryContainer.scrollTop + 50;
+
+                chatHistoryContainer.innerHTML = '';
+                
+                if (!data.messages || data.messages.length === 0) {
+                    chatHistoryContainer.innerHTML = '<div style="text-align: center; color: #a0aec0; padding: 40px 0; font-size: 0.85rem;">Диалог пуст. Сообщений еще не было.</div>';
+                    return;
+                }
+
+                data.messages.forEach(msg => {
+                    const bubble = document.createElement('div');
+                    const role = msg.role === 'user' ? 'client' : 'assistant';
+                    bubble.className = `chat-bubble ${role}`;
+                    
+                    const senderLabel = msg.role === 'user' ? 'Клиент' : 'Ассистент/Бот';
+                    
+                    bubble.innerHTML = `
+                        <span class="chat-bubble-sender">${senderLabel}</span>
+                        ${formatChatMessage(msg.text)}
+                    `;
+                    chatHistoryContainer.appendChild(bubble);
+                });
+
+                // Scroll to bottom if selected client changed or user was already at the bottom
+                if (!silent || isAtBottom) {
+                    chatHistoryContainer.scrollTop = chatHistoryContainer.scrollHeight;
+                }
+
+            } catch (error) {
+                console.error(error);
+                if (!silent) {
+                    addLog('Ошибка загрузки чата для ' + phone + ': ' + error.message, 'error');
+                }
+            }
+        }
+
+        // Toggle AI state
+        async function toggleAI() {
+            if (!selectedClientPhone) return;
+
+            const newAiPausedState = !isAiPaused;
+            addLog(`Переключение ИИ для +${selectedClientPhone} в состояние: ${newAiPausedState ? 'на паузу' : 'активен'}...`, 'system');
+
+            try {
+                const response = await fetch(`/api/reactivation/chat/${selectedClientPhone}/toggle_ai?ai_paused=${newAiPausedState}`, {
+                    method: 'POST'
+                });
+
+                if (!response.ok) throw new Error('Ошибка изменения статуса ИИ');
+
+                const data = await response.json();
+                isAiPaused = data.ai_paused;
+                
+                addLog(`ИИ-ассистент для +${selectedClientPhone} ${isAiPaused ? 'приостановлен' : 'включен'}`, 'success');
+                
+                // Update stats and local client status
+                await refreshStats();
+                await loadClients();
+                await loadChat(selectedClientPhone);
+            } catch (error) {
+                console.error(error);
+                addLog('Не удалось изменить статус ИИ: ' + error.message, 'error');
+            }
+        }
+
+        // Reset client status and chat history
+        async function resetClientStatus() {
+            if (!selectedClientPhone) return;
+
+            if (!confirm(`Вы действительно хотите сбросить статус "записан" и историю переписки для клиента ${selectedClientName}?`)) {
+                return;
+            }
+
+            addLog(`Сброс статуса и истории для +${selectedClientPhone}...`, 'system');
+
+            try {
+                const encodedPhone = encodeURIComponent(selectedClientPhone);
+                const response = await fetch(`/api/reactivation/chat/${encodedPhone}/reset`, {
+                    method: 'POST'
+                });
+
+                if (!response.ok) throw new Error('Ошибка сброса статуса');
+
+                const data = await response.json();
+                addLog(data.message, 'success');
+
+                // Если стоял фильтр (например "На паузе"), переключаем вкладку на "Спящие", чтобы сброшенный клиент сразу был виден
+                if (activeFilter !== 'all' && activeFilter !== 'sleeping') {
+                    filterByStatus('sleeping');
+                } else {
+                    await refreshStats();
+                    await loadClients();
+                }
+                await loadChat(selectedClientPhone);
+            } catch (error) {
+                console.error(error);
+                addLog('Не удалось сбросить статус клиента: ' + error.message, 'error');
+            }
+        }
+
+        function autoResizeTextarea(el) {
+            if (!el) return;
+            el.style.height = 'auto';
+            const newHeight = Math.min(Math.max(el.scrollHeight, 130), 400);
+            el.style.height = newHeight + 'px';
+        }
+
+        // Use Draft Message
+        function useDraftMessage() {
+            if (selectedClientDraft) {
+                const messageInput = document.getElementById('manual-message-input');
+                messageInput.value = selectedClientDraft;
+                document.getElementById('draft-tip').style.display = 'none';
+                autoResizeTextarea(messageInput);
+            }
+        }
+
+        // Send manual WhatsApp message
+        async function sendManualMessage() {
+            if (!selectedClientPhone) return;
+            
+            const messageInput = document.getElementById('manual-message-input');
+            const text = messageInput.value.trim();
+
+            if (!text) {
+                alert('Введите текст сообщения!');
+                return;
+            }
+
+            addLog(`Отправка ручного сообщения на номер +${selectedClientPhone}...`, 'system');
+
+            try {
+                const response = await fetch(`/api/reactivation/chat/${selectedClientPhone}/send`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ text: text })
+                });
+
+                if (!response.ok) throw new Error('Не удалось отправить сообщение через WhatsApp API');
+
+                addLog(`Сообщение на +${selectedClientPhone} успешно отправлено оператором! ИИ переведен на паузу.`, 'success');
+                messageInput.value = '';
+                
+                // Reload chat, list and stats
+                await refreshStats();
+                await loadClients();
+                await loadChat(selectedClientPhone);
+            } catch (error) {
+                console.error(error);
+                addLog('Ошибка при отправке ручного сообщения: ' + error.message, 'error');
+                alert('Не удалось отправить сообщение: ' + error.message);
+            }
+        }
+
+        // Templates configuration
+        function setQuickPrompt(type) {
+            const prompts = {
+                'promo': 'Специальное предложение от ИП Гладкая: скидка 15% на комплексный уход за кожей лица при записи в этом месяце.',
+                'cream': 'Напомнить о креме: проверить, каким кремом клиент пользовался в последний раз, спросить, не закончился ли он, и предложить другой крем.',
+                'procedure': 'Напомнить о процедуре: посмотреть, какой последней процедурой пользовался человек, и напомнить ему сделать еще раз эту процедуру.',
+                'july': 'Специальное предложение от ИП Гладкая: скидка 15% на комплексный уход за кожей лица при записи в этом месяце.',
+                'deposit': 'Напомнить о креме: проверить, каким кремом клиент пользовался в последний раз, спросить, не закончился ли он, и предложить другой крем.',
+                'discount': 'Напомнить о процедуре: посмотреть, какой последней процедурой пользовался человек, и напомнить ему сделать еще раз эту процедуру.'
+            };
+            document.getElementById('campaign-prompt').value = prompts[type] || '';
+        }
+
+        // Start Campaign Generation (Draft messages creation)
+        async function startCampaign() {
+            if (campaignInProgress) {
+                alert('Генерация сообщений уже в процессе!');
+                return;
+            }
+
+            campaignInProgress = true;
+            document.getElementById('loading-indicator').style.display = 'block';
+            document.getElementById('terminal-section').style.display = 'block';
+
+            const terminal = document.getElementById('terminal-body');
+            terminal.innerHTML = '<div class="terminal-row system">> Инициализация генерации черновиков...</div>';
+
+            const promptText = document.getElementById('campaign-prompt').value;
+
+            try {
+                const response = await fetch('/api/reactivation/start', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        segment: 'all',
+                        prompt: promptText
+                    })
+                });
+
+                if (!response.ok) throw new Error('Не удалось запустить генерацию');
+                const data = await response.json();
+
+                addLog(`Успешно сгенерированы черновики для ${data.clients_processed} клиентов!`, 'success');
+                addLog('Теперь вы можете выбрать любого клиента из списка и нажать "Вставить" в панели чата, чтобы отправить сгенерированное сообщение, либо скачать общий JSON файл.', 'success');
+
+                await refreshData();
+            } catch (error) {
+                console.error(error);
+                addLog(`Ошибка при запуске рассылки: ${error.message}`, 'error');
+            } finally {
+                campaignInProgress = false;
+                document.getElementById('loading-indicator').style.display = 'none';
+            }
+        }
+
+        // Export messages in JSON format
+        async function exportMessages() {
+            addLog('Подготовка экспорта сообщений...', 'system');
+            try {
+                const response = await fetch('/api/reactivation/export', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        format: 'whatsapp'
+                    })
+                });
+
+                if (!response.ok) throw new Error('Ошибка экспорта сообщений');
+                const data = await response.json();
+
+                // Download file
+                const blob = new Blob([JSON.stringify(data.messages, null, 2)], {type: 'application/json'});
+                const url = URL.createObjectURL(blob);
+                
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `forma_whatsapp_export_${new Date().toISOString().slice(0,10)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                
+                addLog('Сообщения успешно выгружены в JSON файл!', 'success');
+            } catch (error) {
+                console.error(error);
+                addLog('Не удалось экспортировать сообщения: ' + error.message, 'error');
+            }
+        }
+
+        // Print to log box
+        function addLog(text, type = 'system') {
+            const terminal = document.getElementById('terminal-body');
+            const row = document.createElement('div');
+            row.className = `terminal-row ${type}`;
+            
+            const timestamp = new Date().toLocaleTimeString();
+            row.textContent = `[${timestamp}] ${text}`;
+            
+            terminal.appendChild(row);
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        // WhatsApp Web Status & Modal Logic
+        let waStatus = 'UNKNOWN';
+        let campaignPollIntervalId = null;
+
+        function escapeHtml(text) {
+            if (text == null) return '';
+            const div = document.createElement('div');
+            div.textContent = String(text);
+            return div.innerHTML;
+        }
+
+        async function checkWhatsAppStatus() {
+            try {
+                const res = await fetch('/api/whatsapp/status');
+                if (!res.ok) return;
+                const data = await res.json();
+                waStatus = data.status;
+
+                const pill = document.getElementById('wa-status-pill');
+                const text = document.getElementById('wa-status-text');
+
+                if (data.authenticated || data.status === 'READY') {
+                    pill.className = 'wa-status-pill wa-status-ready';
+                    text.textContent = data.phone ? `WA: +${data.phone}` : 'WA: Подключен';
+                    if (document.getElementById('qr-modal').style.display === 'flex') {
+                        const qrContainer = document.getElementById('qr-container');
+                        if (qrContainer) {
+                            qrContainer.innerHTML = `
+                                <div style="padding: 10px; text-align: center;">
+                                    <i class="fas fa-check-circle" style="color: #00b894; font-size: 48px; margin-bottom: 12px; display: block;"></i>
+                                    <h4 style="color: white; margin-bottom: 6px;">WhatsApp подключен</h4>
+                                    <p style="color: #b2bec3; font-size: 13px; margin-bottom: 16px;">${data.phone ? '+' + data.phone : 'Сессия активна'}</p>
+                                    <button class="btn btn-secondary" style="font-size: 12px;" onclick="resetWhatsAppLegacyIndex()">
+                                        <i class="fas fa-sync-alt"></i> Переподключить
+                                    </button>
+                                </div>
+                            `;
+                        }
+                    }
+                } else if (data.status === 'QR_READY' && data.qr) {
+                    pill.className = 'wa-status-pill wa-status-qr';
+                    text.textContent = 'WA: Сканируйте QR';
+                    const qrContainer = document.getElementById('qr-container');
+                    qrContainer.innerHTML = `<img src="${escapeHtml(data.qr)}" alt="WhatsApp QR Code" style="width: 250px; height: 250px; border-radius: 12px; border: 4px solid white;" />`;
+                } else {
+                    pill.className = 'wa-status-pill wa-status-disconnected';
+                    text.textContent = 'WA: Отключен';
+                    const qrContainer = document.getElementById('qr-container');
+                    qrContainer.innerHTML = `<div style="color: #ff7675; padding: 20px;"><i class="fas fa-plug fa-2x"></i><br><br>${escapeHtml(data.message || 'Мост WhatsApp Web не подключен.')}</div>`;
+                }
+            } catch (e) {
+                console.error('Error checking WhatsApp status:', e);
+            }
+        }
+
+        function showQrModal() {
+            document.getElementById('qr-modal').style.display = 'flex';
+            checkWhatsAppStatus();
+        }
+
+        function closeQrModal() {
+            document.getElementById('qr-modal').style.display = 'none';
+        }
+
+        async function resetWhatsAppLegacyIndex() {
+            if (!confirm('Переподключить WhatsApp?')) return;
+            const qrContainer = document.getElementById('qr-container');
+            if (qrContainer) qrContainer.innerHTML = '<i class="fas fa-spinner fa-spin fa-3x" style="color:#a29bfe;"></i><p style="margin-top:10px;color:#b2bec3;">Сброс сессии...</p>';
+            try {
+                await fetch('/api/whatsapp/reset-session', { method: 'POST' });
+                setTimeout(checkWhatsAppStatus, 2000);
+            } catch (e) { console.error(e); }
+        }
+
+        function launchCampaign() {
+            document.getElementById('launch-confirm-modal').style.display = 'flex';
+        }
+
+        function closeLaunchConfirmModal() {
+            document.getElementById('launch-confirm-modal').style.display = 'none';
+        }
+
+        async function confirmLaunchCampaign() {
+            closeLaunchConfirmModal();
+            const promptText = document.getElementById('campaign-prompt').value;
+            const delaySec = parseFloat(document.getElementById('campaign-delay').value) || 60.0;
+            const limitVal = parseInt(document.getElementById('campaign-limit').value) || 15;
+
+            document.getElementById('terminal-section').style.display = 'block';
+            addLog(`Инициализация рассылки (пауза: ${delaySec}с, лимит: ${limitVal})...`, 'system');
+
+            try {
+                const res = await fetch('/api/reactivation/launch', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt: promptText, delay_sec: delaySec, limit: limitVal })
+                });
+                if (!res.ok) throw new Error('Не удалось запустить рассылку');
+                const data = await res.json();
+                addLog(data.message, 'success');
+
+                if (campaignPollIntervalId) clearInterval(campaignPollIntervalId);
+                campaignPollIntervalId = setInterval(pollCampaignStatus, 1500);
+            } catch (e) {
+                addLog('Ошибка запуска рассылки: ' + e.message, 'error');
+            }
+        }
+
+        let lastLogCount = 0;
+        async function pollCampaignStatus() {
+            try {
+                const res = await fetch('/api/reactivation/campaign_status');
+                if (!res.ok) return;
+                const data = await res.json();
+
+                if (data.logs && data.logs.length > lastLogCount) {
+                    for (let i = lastLogCount; i < data.logs.length; i++) {
+                        addLog(data.logs[i], 'system');
+                    }
+                    lastLogCount = data.logs.length;
+                }
+
+                if (!data.is_running && campaignPollIntervalId) {
+                    clearInterval(campaignPollIntervalId);
+                    campaignPollIntervalId = null;
+                    addLog('Фоновая рассылка завершена!', 'success');
+                    await refreshData();
+                }
+            } catch (e) {
+                console.error('Error polling campaign status:', e);
+            }
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function formatChatMessage(str) {
+            if (!str) return '';
+            let html = escapeHtml(str);
+            // Markdown bold: **text** -> <strong>text</strong>
+            html = html.replace(/\*\*(.+?)\*\*/gs, '<strong>$1</strong>');
+            // WhatsApp / single asterisk bold: *text* -> <strong>text</strong>
+            html = html.replace(/(^|[\s(.,!?:;«"'\n])\*([^\s*][^*]*?[^\s*]|[^\s*])\*(?=[\s).,!?:\n;»"']|$)/g, '$1<strong>$2</strong>');
+            // Italic: _text_ -> <em>text</em>
+            html = html.replace(/(^|[\s(.,!?:;«"'\n])_([^\s_][^_]*?[^\s_]|[^\s_])_(?=[\s).,!?:\n;»"']|$)/g, '$1<em>$2</em>');
+            // Strikethrough: ~text~ -> <del>text</del>
+            html = html.replace(/(^|[\s(.,!?:;«"'\n])~([^\s~][^~]*?[^\s~]|[^\s~])~(?=[\s).,!?:\n;»"']|$)/g, '$1<del>$2</del>');
+            // Inline code: `code` -> <code>code</code>
+            html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+            // Newlines -> <br>
+            html = html.replace(/\r\n|\n|\r/g, '<br>');
+            return html;
+        }
+
+        setInterval(checkWhatsAppStatus, 5000);
+        checkWhatsAppStatus();
+    </script>
+
+    <!-- Modal for WhatsApp QR Code -->
+    <div id="qr-modal" class="modal-backdrop" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fab fa-whatsapp"></i> Подключение WhatsApp Web</h3>
+                <button class="close-btn" onclick="closeQrModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="qr-modal-msg">Откройте WhatsApp на вашем телефоне &rarr; Связанные устройства &rarr; Привязать устройство и отсканируйте код:</p>
+                <div id="qr-container" style="text-align: center; padding: 20px;">
+                    <i class="fas fa-spinner fa-spin fa-3x" style="color:#a29bfe;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Confirm Launch Campaign -->
+    <div id="launch-confirm-modal" class="modal-backdrop" style="display: none;">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <div class="modal-header">
+                <h3><i class="fas fa-paper-plane"></i> Подтверждение рассылки</h3>
+                <button class="close-btn" onclick="closeLaunchConfirmModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 25px; font-size: 1.05rem; color: #e2e8f0;">Вы уверены, что хотите запустить рассылку?</p>
+                <div style="display: flex; gap: 10px; justify-content: center;">
+                    <button class="btn btn-success" onclick="confirmLaunchCampaign()" style="flex: 1; justify-content: center;">Да</button>
+                    <button class="btn btn-secondary" onclick="closeLaunchConfirmModal()" style="flex: 1; justify-content: center;">Отмена</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+
+    <linearGradient id="facet-violet" x1="15%" y1="85%" x2="50%" y2="10%">
+      <stop offset="0%" stop-color="#6D28D9" />
+      <stop offset="60%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#D946EF" />
+    </linearGradient>
+
+    <linearGradient id="facet-pink" x1="85%" y1="85%" x2="50%" y2="10%">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="50%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+
+    <linearGradient id="ribbon-grad" x1="20%" y1="50%" x2="80%" y2="50%">
+      <stop offset="0%" stop-color="#A855F7" />
+      <stop offset="50%" stop-color="#EC4899" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+
+    <filter id="aura" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <radialGradient id="center-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg-grad)" stroke="#334155" stroke-width="3" stroke-opacity="0.4"/>
+  <circle cx="256" cy="256" r="160" fill="url(#center-glow)" />
+
+  <g id="aida-mark">
+    <path d="M256 82 L120 404 C112 422 134 438 152 424 L256 348 L360 424 C378 438 400 422 392 404 L256 82 Z" 
+          fill="none" stroke="url(#facet-violet)" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <path d="M256 82 L392 404 C400 422 378 438 360 424 L256 348" 
+          fill="none" stroke="url(#facet-pink)" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <path d="M174 290 C216 244 296 244 338 290 C296 336 216 336 174 290 Z" 
+          fill="url(#ribbon-grad)" fill-opacity="0.9" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.4"/>
+
+    <g filter="url(#aura)">
+      <polygon points="256,228 266,256 294,266 266,276 256,304 246,276 218,266 246,256" fill="#FFFFFF"/>
+      <circle cx="256" cy="266" r="5" fill="#FDE047"/>
+    </g>
+
+    <circle cx="256" cy="82" r="9" fill="#EC4899" filter="url(#aura)"/>
+  </g>
+</svg>

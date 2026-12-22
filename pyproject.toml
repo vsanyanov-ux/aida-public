@@ -1,0 +1,43 @@
+[project]
+name = "aida-admin"
+version = "4.58.0"
+description = "AIDA (AI Dynamic Administrator) - Autonomous Customer Service & RSI Platform"
+requires-python = ">=3.11"
+readme = "README.md"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+exclude = [
+    ".git",
+    ".venv",
+    "venv",
+    "backups",
+    "scratch",
+    "deploy",
+    "deploy_staging",
+    "static",
+    "Digital Employees",
+    "whatsapp_bridge",
+    "max_bridge",
+    "node_modules",
+]
+
+[tool.ruff.lint]
+select = [
+    "E9",  # Syntax and runtime breakages
+    "F",   # Pyflakes (catches undefined variables F821, bad imports, etc.)
+]
+ignore = [
+    "F401", # imported but unused (preventing false alerts in legacy/shim modules)
+    "F841", # local variable assigned but never used
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+asyncio_mode = "auto"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]

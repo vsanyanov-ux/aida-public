@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИИ-Администратор — Интерактивный Калькулятор ROI и Скриптов</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-color: #05050a;
+            --font-outfit: 'Outfit', 'Inter', sans-serif;
+            --font-inter: 'Inter', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            
+            /* Theme Beauty Salon (Default initially) */
+            --accent-primary: #ff8a7a;
+            --accent-secondary: #e8a598;
+            --glow-color: rgba(255, 138, 122, 0.08);
+            --card-border: rgba(255, 138, 122, 0.15);
+            
+            /* UI constants */
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-dark: #111827;
+        }
+
+        /* Class overrides for Real Estate Theme */
+        .theme-realty {
+            --accent-primary: #d4af37; /* Gold */
+            --accent-secondary: #4facfe; /* Royal blue */
+            --glow-color: rgba(212, 175, 55, 0.08);
+            --card-border: rgba(212, 175, 55, 0.15);
+            --bg-color: #030611;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-inter);
+            line-height: 1.5;
+            padding: 2.5rem 0;
+            overflow-x: hidden;
+            position: relative;
+            transition: background-color 0.6s ease;
+        }
+
+        .bg-glow {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85vw;
+            height: 55vw;
+            background: radial-gradient(circle, var(--glow-color) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header design */
+        .header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 9999px;
+            color: var(--accent-primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: var(--transition);
+        }
+
+        h1 {
+            font-family: var(--font-outfit);
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, #ffffff 40%, var(--accent-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: var(--transition);
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            font-weight: 300;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        /* Sector Tabs Switcher */
+        .sector-tabs {
+            display: flex;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0.4rem;
+            border-radius: 16px;
+            max-width: 550px;
+            margin: 0 auto 3rem auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 0.85rem 1.5rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: var(--font-inter);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover {
+            color: #fff;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            color: var(--text-dark);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Main Workspace Grid */
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 2.25rem;
+            backdrop-filter: blur(20px);
+            transition: var(--transition);
+        }
+
+        .glass-card:hover {
+            border-color: var(--card-border);
+        }
+
+        .card-title {
+            font-family: var(--font-outfit);
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 0.75rem;
+        }
+
+        .card-title i {
+            color: var(--accent-primary);
+        }
+
+        /* Sliders / Inputs styling */
+        .sliders-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .slider-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .slider-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .slider-title {
+            color: var(--text-primary);
+        }
+
+        .slider-value {
+            color: var(--accent-primary);
+            font-family: var(--font-outfit);
+            font-size: 1.15rem;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 9999px;
+            outline: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            box-shadow: 0 0 12px var(--accent-primary);
+            transition: var(--transition);
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.25);
+        }
+
+        /* Owner Name input style */
+        .owner-input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 1.25rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .owner-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .owner-input-group label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .owner-input-group input {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 0.65rem 1rem;
+            border-radius: 10px;
+            font-family: var(--font-inter);
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .owner-input-group input:focus {
+            border-color: var(--accent-primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Results / Dashboard Panel */
+        .results-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .result-card {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .result-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--text-secondary);
+        }
+
+        .result-card.danger::before {
+            background: #ef4444;
+        }
+
+        .result-card.success::before {
+            background: #10b981;
+        }
+
+        .result-card.highlight::before {
+            background: var(--accent-primary);
+        }
+
+        .result-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 0.35rem;
+        }
+
+        .result-val {
+            font-family: var(--font-outfit);
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .result-card.danger .result-val {
+            color: #fca5a5;
+        }
+
+        .result-card.success .result-val {
+            color: #a7f3d0;
+        }
+
+        .result-card.highlight .result-val {
+            color: var(--accent-primary);
+            font-size: 2.2rem;
+        }
+
+        .result-sub {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        /* Pitch Script Generator Section */
+        .pitch-container {
+            margin-top: 2rem;
+        }
+
+        .pitch-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        .pitch-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 1rem;
+        }
+
+        .pitch-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-outfit);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .pitch-badge i {
+            color: var(--accent-primary);
+        }
+
+        .btn-copy {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.25rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            border-radius: 12px;
+            font-family: var(--font-inter);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-copy:hover {
+            background: var(--accent-primary);
+            color: var(--text-dark);
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+        }
+
+        .pitch-body {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 1.75rem;
+            font-family: var(--font-inter);
+            font-size: 1.05rem;
+            color: #e5e7eb;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            position: relative;
+        }
+
+        .pitch-body strong {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        .copy-tooltip {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: #10b981;
+            color: #fff;
+            padding: 0.35rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: var(--transition);
+            pointer-events: none;
+        }
+
+        .copy-tooltip.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Business arguments list */
+        .arguments-section {
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .arg-card {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            padding: 1.75rem;
+            transition: var(--transition);
+        }
+
+        .arg-card:hover {
+            background: rgba(255, 255, 255, 0.02);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .arg-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+            color: var(--accent-primary);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .arg-title {
+            font-family: var(--font-outfit);
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .arg-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 4rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 300;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 2rem;
+        }
+
+        .footer a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Responsive styling */
+        @media (max-width: 900px) {
+            .workspace-grid {
+                grid-template-columns: 1fr;
+            }
+            .arguments-section {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1.5rem 0;
+            }
+            h1 {
+                font-size: 1.9rem;
+            }
+            .glass-card {
+                padding: 1.5rem;
+            }
+            .owner-input-row {
+                grid-template-columns: 1fr;
+            }
+            .pitch-card {
+                padding: 1.5rem;
+            }
+            .pitch-body {
+                padding: 1rem;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body class="theme-salon"> <!-- theme-salon is beauty, theme-realty is real estate -->
+
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <div class="header">
+            <div class="badge" id="header-badge">
+                <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+                <span id="badge-text">Салон красоты / Сфера Услуг</span>
+            </div>
+            <h1 id="main-title">Сильная позиция: Расчёт упущенной выгоды</h1>
+            <p class="subtitle">Интерактивный инструмент для переговоров с собственниками. Показывай окупаемость в цифрах и боли клиента.</p>
+        </div>
+
+        <!-- Sector Switcher Tabs -->
+        <div class="sector-tabs">
+            <button class="tab-btn active" id="tab-salon" onclick="switchSector('salon')">
+                <i data-lucide="flower2" style="width: 18px; height: 18px;"></i>
+                <span>Салон красоты</span>
+            </button>
+            <button class="tab-btn" id="tab-school" onclick="switchSector('school')">
+                <i data-lucide="graduation-cap" style="width: 18px; height: 18px;"></i>
+                <span>IT-Школа</span>
+            </button>
+        </div>
+
+        <!-- Inputs and Live Metrics Dashboard Grid -->
+        <div class="workspace-grid">
+            
+            <!-- Left Card: Sliders and Owner Info -->
+            <div class="glass-card">
+                <h2 class="card-title">
+                    <i data-lucide="sliders-horizontal"></i>
+                    <span>Параметры бизнеса клиента</span>
+                </h2>
+
+                <!-- Owner & Client Info Inputs -->
+                <div class="owner-input-row">
+                    <div class="owner-input-group">
+                        <label for="owner-name">Имя собственника</label>
+                        <input type="text" id="owner-name" value="Ольга" oninput="calculate()">
+                    </div>
+                    <div class="owner-input-group">
+                        <label for="business-name">Название бизнеса</label>
+                        <input type="text" id="business-name" value="Эстетика" oninput="calculate()">
+                    </div>
+                </div>
+
+                <!-- Sliders for Salon -->
+                <div class="sliders-list" id="salon-sliders">
+                    <!-- Leads / month -->
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span class="slider-title">Заявок во внерабочее время / ночью (в месяц)</span>
+                            <span class="slider-value" id="s-leads-val">60</span>
+                        </div>
+                        <input type="range" id="s-leads" min="20" max="250" step="5" value="60" oninput="calculate()">
+                    </div>
+
+                    <!-- Avg Ticket -->
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span class="slider-title">Средний чек одного визита</span>
+                            <span class="slider-value" id="s-ticket-val">2 500 ₽</span>
+                        </div>
+                        <input type="range" id="s-ticket" min="1000" max="8000" step="100" value="2500" oninput="calculate()">
+                    </div>
+
+                    <!-- Repeat visits / year (LTV) -->
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span class="slider-title">Коэффициент возвращаемости (визитов в год на клиента)</span>
+                            <span class="slider-value" id="s-ltv-val">4</span>
+                        </div>
+                        <input type="range" id="s-ltv" min="1" max="12" step="1" value="4" oninput="calculate()">
+                    </div>
+
+                    <!-- Current Conversion Rate without AI -->
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span class="slider-title">Конверсия ночных заявок без ИИ (ручной ответ утром)</span>
+                            <span class="slider-value" id="s-conv-no-val">15%</span>
+                        </div>
+                        <input type="range" id="s-conv-no" min="5" max="30" step="1" value="15" oninput="calculate()">
+                    </div>
+
+                    <!-- Conversion Rate with AI -->
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span class="slider-title">Конверсия заявок с ИИ (автоматический ответ за 10 сек)</span>
+                            <span class="slider-value" id="s-conv-yes-val">45%</span>
+                        </div>
+                        <input type="range" id="s-conv-yes" min="30" max="80" step="5" value="45" oninput="calculate()">
+                    </div>
+                </div>
+
+                <!-- Sliders for School -->
+                <div class="sliders-list" id="school-sliders" style="display: none;">
+                    <!-- Leads / month -->
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span class="slider-title">Входящих заявок на пробные уроки (в месяц)</span>
+                            <span class="slider-value" id="sc-leads-val">100</span>
+                        </div>
+                        <input type="range" id="sc-leads" min="20" max="500" step="10" value="100" oninput="calculate()">
+                    </div>
+
+                    <!-- Avg Price -->
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span class="slider-title">Средняя стоимость абонемента за месяц</span>
+                            <span class="slider-value" id="sc-price-val">5 000 ₽</span>
+                        </div>
+                        <input type="range" id="sc-price" min="2000" max="15000" step="500" value="5000" oninput="calculate()">
+                    </div>
+
+                    <!-- Avg LTV (months) -->
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span class="slider-title">Средний срок обучения клиента (LTV в месяцах)</span>
+                            <span class="slider-value" id="sc-ltv-val">6 мес</span>
+                        </div>
+                        <input type="range" id="sc-ltv" min="1" max="24" step="1" value="6" oninput="calculate()">
+                    </div>
+
+                    <!-- Current closing rate without AI -->
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span class="slider-title">Конверсия лида в оплату без ИИ (ручной обзвон с задержкой)</span>
+                            <span class="slider-value" id="sc-conv-no-val">20%</span>
+                        </div>
+                        <input type="range" id="sc-conv-no" min="5" max="40" step="1" value="20" oninput="calculate()">
+                    </div>
+
+                    <!-- Closing rate with AI -->
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span class="slider-title">Конверсия лида в оплату с ИИ (мгновенный догрев и запись 24/7)</span>
+                            <span class="slider-value" id="sc-conv-yes-val">45%</span>
+                        </div>
+                        <input type="range" id="sc-conv-yes" min="30" max="80" step="5" value="45" oninput="calculate()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Card: Live Calculations Dashboard -->
+            <div class="results-panel">
+                <div class="glass-card" style="height: 100%;">
+                    <h2 class="card-title">
+                        <i data-lucide="bar-chart-3"></i>
+                        <span>Экономика потерь и выгоды</span>
+                    </h2>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+                        
+                        <!-- Metric 1: Monthly Loss (Danger) -->
+                        <div class="result-card danger">
+                            <div class="result-label">Упущено выручки прямо сейчас (в месяц)</div>
+                            <div class="result-val" id="monthly-loss">0 ₽</div>
+                            <div class="result-sub" id="monthly-loss-sub">Из-за долгого времени ожидания ответа</div>
+                        </div>
+
+                        <!-- Metric 2: Saved Revenue with AI (Success) -->
+                        <div class="result-card success">
+                            <div class="result-label">Сохранено прибыли с ИИ-Администратором (в месяц)</div>
+                            <div class="result-val" id="monthly-saved">0 ₽</div>
+                            <div class="result-sub" id="monthly-saved-sub">Чистый доход после внедрения системы</div>
+                        </div>
+
+                        <!-- Metric 3: Saved Admin Hours (Highlight) -->
+                        <div class="result-card highlight">
+                            <div class="result-label">Окупаемость инвестиций (ROI)</div>
+                            <div class="result-val" id="roi-ratio">0%</div>
+                            <div class="result-sub" id="roi-sub-text">При стоимости подписки ИИ: 15 000 ₽ / мес</div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Dynamic Pitch Script Generator (The "Strong Position" Pitch) -->
+        <div class="pitch-container">
+            <div class="pitch-card">
+                <div class="pitch-header">
+                    <div class="pitch-badge">
+                        <i data-lucide="message-square-quote"></i>
+                        <span>Скрипт для презентации («Даритель» / Сильная позиция)</span>
+                    </div>
+                    <button class="btn-copy" onclick="copyPitch()">
+                        <i data-lucide="copy" id="copy-icon" style="width: 15px; height: 15px;"></i>
+                        <span id="copy-btn-text">Копировать скрипт</span>
+                    </button>
+                    <div class="copy-tooltip" id="copy-tooltip">Скопировано! 👍</div>
+                </div>
+                <div class="pitch-body" id="pitch-output">
+                    <!-- Dynamic script generated via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Value Arguments Section -->
+        <div class="arguments-section" id="value-arguments">
+            <!-- Dynamically populated based on sector -->
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Панель ИИ-Администратора • Разработано для оцифровки продаж</p>
+            <p style="margin-top: 0.5rem;"><a href="business_case.html">← Вернуться к классическому бизнес-кейсу</a></p>
+        </div>
+
+    </div>
+
+    <script>
+        // Active sector
+        let activeSector = 'salon';
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Switch Sector handler
+        function switchSector(sector) {
+            activeSector = sector;
+            
+            // Toggle active tabs
+            document.getElementById('tab-salon').classList.toggle('active', sector === 'salon');
+            document.getElementById('tab-school').classList.toggle('active', sector === 'school');
+            
+            // Toggle active slider blocks
+            document.getElementById('salon-sliders').style.display = sector === 'salon' ? 'flex' : 'none';
+            document.getElementById('school-sliders').style.display = sector === 'school' ? 'flex' : 'none';
+            
+            // Change body theme class for CSS variables and background colors
+            if (sector === 'salon') {
+                document.body.className = 'theme-salon';
+                document.getElementById('header-badge').innerHTML = '<i data-lucide="flower2" style="width: 14px; height: 14px;"></i><span>Салон красоты / Сфера Услуг</span>';
+                document.getElementById('owner-name').value = 'Ольга';
+                document.getElementById('business-name').value = 'Эстетика';
+            } else {
+                document.body.className = 'theme-cyberschool';
+                document.getElementById('header-badge').innerHTML = '<i data-lucide="graduation-cap" style="width: 14px; height: 14px;"></i><span>IT-Школа программирования</span>';
+                document.getElementById('owner-name').value = 'Дмитрий';
+                document.getElementById('business-name').value = 'Новое Поколение';
+            }
+            
+            // Re-render lucide inside badge
+            lucide.createIcons();
+            
+            // Recalculate
+            calculate();
+        }
+
+        // Calculation logic
+        function calculate() {
+            const ownerName = document.getElementById('owner-name').value || 'Собственник';
+            const businessName = document.getElementById('business-name').value || 'Бизнес';
+            const subscriptionCost = 15000; // Fixed subscription price per month
+
+            let monthlyLoss = 0;
+            let monthlySaved = 0;
+            let roi = 0;
+            let pitchText = "";
+            let argumentsHtml = "";
+
+            if (activeSector === 'salon') {
+                const leads = parseInt(document.getElementById('s-leads').value);
+                const ticket = parseInt(document.getElementById('s-ticket').value);
+                const ltv = parseInt(document.getElementById('s-ltv').value);
+                const convNo = parseInt(document.getElementById('s-conv-no').value) / 100;
+                const convYes = parseInt(document.getElementById('s-conv-yes').value) / 100;
+
+                // Update slider indicators
+                document.getElementById('s-leads-val').textContent = leads;
+                document.getElementById('s-ticket-val').textContent = ticket.toLocaleString('ru-RU') + ' ₽';
+                document.getElementById('s-ltv-val').textContent = ltv + ' виз/год';
+                document.getElementById('s-conv-no-val').textContent = (convNo * 100).toFixed(0) + '%';
+                document.getElementById('s-conv-yes-val').textContent = (convYes * 100).toFixed(0) + '%';
+
+                // Math for Salon:
+                // We assume the LTV value shows how many times a client buys.
+                // Revenue of 1 lead without AI: ticket * ltv (actually it represents total future money)
+                // Let's calculate the monthly cash impact first or annual value.
+                // Let's say: Lost clients per month = leads * (convYes - convNo)
+                const lostClientsPerMonth = leads * (convYes - convNo);
+                
+                // Absolute loss per month based on initial check:
+                monthlyLoss = leads * (1 - convNo) * ticket;
+                
+                // saved monthly revenue (including LTV multiplier spread over months, or just immediately saved immediate revenue):
+                // To keep it tangible, let's say: Immediate Saved Revenue = lostClientsPerMonth * ticket.
+                // Let's show: Immediate saved revenue per month:
+                const immediateSaved = lostClientsPerMonth * ticket;
+                
+                // Let's calculate the total value of saved clients (LTV included):
+                const ltvSavedValue = lostClientsPerMonth * ticket * (ltv);
+                
+                monthlySaved = immediateSaved;
+                roi = ((immediateSaved) / subscriptionCost) * 100;
+
+                // Update metrics DOM
+                document.getElementById('monthly-loss').textContent = `${(leads * (1 - convNo) * ticket).toLocaleString('ru-RU')} ₽`;
+                document.getElementById('monthly-loss-sub').textContent = `Теряется на ${leads - Math.round(leads * convNo)} упущенных ночных заявках`;
+                
+                document.getElementById('monthly-saved').textContent = `+${immediateSaved.toLocaleString('ru-RU')} ₽`;
+                document.getElementById('monthly-saved-sub').textContent = `+${Math.round(lostClientsPerMonth)} сохраненных записей (без учета LTV в ${ltvSavedValue.toLocaleString('ru-RU')} ₽)`;
+                
+                document.getElementById('roi-ratio').textContent = `${Math.round(roi)}%`;
+                document.getElementById('roi-sub-text').textContent = `ИИ окупает себя в ${(immediateSaved / subscriptionCost).toFixed(1)} раз`;
+
+                // Pitch text generation
+                pitchText = `— Слушай, ${ownerName}, я проанализировал показатели твоего салона «${businessName}». Смотри на сухие цифры.
+
+У вас во внерабочее время и ночью приходит около <strong>${leads} заявок</strong> в месяц. Администраторы спят, и отвечают только утром. Из-за этой задержки вы закрываете всего ${Math.round(leads * convNo)} записей, а <strong>${leads - Math.round(leads * convNo)} клиентов</strong> уходят к конкурентам. 
+
+При вашем среднем чеке в <strong>${ticket.toLocaleString('ru-RU')} ₽</strong> и возвращаемости клиента в среднем <strong>${ltv} раза в год</strong>, вы прямо сейчас теряете <strong>${(leads * (1 - convNo) * ticket).toLocaleString('ru-RU')} ₽</strong> в месяц на первичных чеках. А с учетом LTV вы ежемесячно дарите конкурентам порядка <strong>${(leads * (1 - convNo) * ticket * ltv / 12).toLocaleString('ru-RU')} ₽</strong> долгосрочной прибыли.
+
+Я не предлагаю тебе «купить автоматизацию». Я пришел закрыть эту дыру в бюджете. 
+
+Я внедряю ИИ-администратора, который отвечает клиентам за 10 секунд в любое время дня и ночи. Мы поднимем конверсию ночных заявок до ${Math.round(convYes * 100)}%. Это сохранит тебе как минимум <strong>+${Math.round(lostClientsPerMonth)} клиентов</strong> в первый же месяц и принесет дополнительно <strong>+${immediateSaved.toLocaleString('ru-RU')} ₽</strong> чистыми. 
+
+Моя система стоит всего 15 000 ₽ в месяц. То есть ты окупаешь мои услуги уже в первые недели, а все остальное забираешь себе в карман. Подключаем?`;
+
+                // Arguments
+                argumentsHtml = `
+                    <div class="arg-card">
+                        <div class="arg-icon"><i data-lucide="moon" style="width: 20px; height: 20px;"></i></div>
+                        <h3 class="arg-title">Спокойный сон админов</h3>
+                        <p class="arg-desc">Администраторы не дергаются на сообщения в 23:00 или 6:00. Они спят и приходят на работу отдохнувшими. Сервис днем становится более искренним, клиенты это чувствуют.</p>
+                    </div>
+                    <div class="arg-card">
+                        <div class="arg-icon"><i data-lucide="refresh-cw" style="width: 20px; height: 20px;"></i></div>
+                        <h3 class="arg-title">Автоматический LTV</h3>
+                        <p class="arg-desc">ИИ-Администратор помнит историю каждого клиента, вовремя приглашает на повторный визит и отправляет бережные напоминания, снижая количество неявок (No-shows) на 75%.</p>
+                    </div>
+                `;
+
+            } else {
+                const leads = parseInt(document.getElementById('sc-leads').value);
+                const price = parseInt(document.getElementById('sc-price').value);
+                const ltv = parseInt(document.getElementById('sc-ltv').value);
+                const convNo = parseInt(document.getElementById('sc-conv-no').value) / 100;
+                const convYes = parseInt(document.getElementById('sc-conv-yes').value) / 100;
+
+                // Update slider indicators
+                document.getElementById('sc-leads-val').textContent = leads;
+                document.getElementById('sc-price-val').textContent = price.toLocaleString('ru-RU') + ' ₽';
+                document.getElementById('sc-ltv-val').textContent = ltv + ' мес';
+                document.getElementById('sc-conv-no-val').textContent = (convNo * 100).toFixed(0) + '%';
+                document.getElementById('sc-conv-yes-val').textContent = (convYes * 100).toFixed(0) + '%';
+
+                // Math for School:
+                const savedStudentsPerMonth = leads * (convYes - convNo);
+                const immediateSaved = savedStudentsPerMonth * price;
+                const ltvSavedValue = savedStudentsPerMonth * price * ltv;
+                
+                monthlyLoss = leads * (1 - convNo) * price;
+                monthlySaved = immediateSaved;
+                roi = (immediateSaved / subscriptionCost) * 100;
+
+                // Update metrics DOM
+                document.getElementById('monthly-loss').textContent = `${(leads * (1 - convNo) * price).toLocaleString('ru-RU')} ₽`;
+                document.getElementById('monthly-loss-sub').textContent = `Теряется на ${leads - Math.round(leads * convNo)} необработанных заявках`;
+                
+                document.getElementById('monthly-saved').textContent = `+${immediateSaved.toLocaleString('ru-RU')} ₽`;
+                document.getElementById('monthly-saved-sub').textContent = `+${Math.round(savedStudentsPerMonth)} учеников в первый месяц (LTV: ${ltvSavedValue.toLocaleString('ru-RU')} ₽ за цикл)`;
+                
+                document.getElementById('roi-ratio').textContent = `${Math.round(roi)}%`;
+                document.getElementById('roi-sub-text').textContent = `ИИ окупает себя в ${(immediateSaved / subscriptionCost).toFixed(1)} раз`;
+
+                // Pitch text generation
+                pitchText = `— ${ownerName}, я проанализировал показатели твоей IT-школы «${businessName}». Давай посмотрим на цифры.
+
+У вас приходит около <strong>${leads} заявок</strong> на пробные уроки в месяц. Администраторы не всегда могут ответить мгновенно (вечером, в выходные), из-за чего часть клиентов остывает. Сейчас ваша конверсия из заявки в покупку абонемента — около <strong>${Math.round(convNo * 100)}%</strong>.
+
+Если отвечать клиенту за 10 секунд, сразу квалифицировать его (узнавать имя и возраст ребенка, подбирать удобное время) и автоматически напоминать о занятии, конверсия вырастет до <strong>${Math.round(convYes * 100)}%</strong>. 
+
+Это принесет вам дополнительно <strong>+${Math.round(savedStudentsPerMonth)} купленных абонементов</strong> в первый же месяц. При стоимости обучения <strong>${price.toLocaleString('ru-RU')} ₽ в месяц</strong> и среднем цикле обучения в <strong>${ltv} месяцев</strong>, мгновенный ответ сохраняет вам <strong>+${immediateSaved.toLocaleString('ru-RU')} ₽</strong> в первый месяц, а на протяжении всего цикла обучения ребенка (LTV) это принесет <strong>+${ltvSavedValue.toLocaleString('ru-RU')} ₽</strong> дополнительной выручки!
+
+Я внедряю ИИ-ассистента, интегрированного с вашей AlfaCRM, который берет на себя весь первичный контакт 24/7 и запись на пробные. Стоимость системы — всего 15 000 ₽ в месяц. Вы окупаете ее уже с первых сохраненных учеников. Начнем интеграцию?`;
+
+                // Arguments
+                argumentsHtml = `
+                    <div class="arg-card">
+                        <div class="arg-icon"><i data-lucide="zap" style="width: 20px; height: 20px;"></i></div>
+                        <h3 class="arg-title">Мгновенная запись 24/7</h3>
+                        <p class="arg-desc">Когда родители ищут кружки ребенку, они оставляют заявки в 3-4 места одновременно. Тот, кто первый ответит и запишет на пробный — забирает клиента. ИИ делает это за 10 секунд.</p>
+                    </div>
+                    <div class="arg-card">
+                        <div class="arg-icon"><i data-lucide="bell" style="width: 20px; height: 20px;"></i></div>
+                        <h3 class="arg-title">Контроль доходимости</h3>
+                        <p class="arg-desc">Главная проблема пробных уроков — доходимость. ИИ-ассистент бережно напоминает родителям о занятии в WhatsApp, предлагая перенести время при необходимости, что повышает явку на 40%.</p>
+                    </div>
+                `;
+            }
+
+            document.getElementById('pitch-output').innerHTML = pitchText;
+            document.getElementById('value-arguments').innerHTML = argumentsHtml;
+            
+            // Re-render newly injected Lucide icons in arguments
+            lucide.createIcons();
+        }
+
+        // Copy script utility
+        function copyPitch() {
+            // Extract raw text without HTML tags for pasting
+            const pitchDiv = document.getElementById('pitch-output');
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = pitchDiv.innerText;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+
+            // Copy feedback animation
+            const tooltip = document.getElementById('copy-tooltip');
+            tooltip.classList.add('show');
+            
+            const btnText = document.getElementById('copy-btn-text');
+            const icon = document.getElementById('copy-icon');
+            btnText.textContent = "Скопировано!";
+            icon.setAttribute('data-lucide', 'check');
+            lucide.createIcons();
+
+            setTimeout(() => {
+                tooltip.classList.remove('show');
+                btnText.textContent = "Копировать скрипт";
+                icon.setAttribute('data-lucide', 'copy');
+                lucide.createIcons();
+            }, 2000);
+        }
+
+        // Initial Calculation run
+        calculate();
+    </script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Публичная оферта и Политика обработки данных — {{ partner_name }} | Платформа AIDA</title>
+    <meta name="description" content="Пользовательское соглашение платформы AIDA, оферта на оказание информационных услуг и согласие на обработку персональных данных для {{ partner_name }} (152-ФЗ, 38-ФЗ и 422-ФЗ РФ)">
+    <link rel="icon" href="/static/favicon.ico" type="image/x-icon">
+    <style>
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --card-bg: #21262d;
+            --accent: #58a6ff;
+            --accent-glow: rgba(88, 166, 255, 0.15);
+            --text-primary: #c9d1d9;
+            --text-heading: #f0f6fc;
+            --text-muted: #8b949e;
+            --border-color: #30363d;
+            --tag-bg: #1f6feb26;
+            --tag-text: #58a6ff;
+            --tag-border: #388bfd4d;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.65;
+            margin: 0;
+            padding: 24px 16px 60px;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 36px 32px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            border: 1px solid var(--tag-border);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            color: var(--text-heading);
+            font-size: 24px;
+            margin: 0 0 8px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .meta-info {
+            color: var(--text-muted);
+            font-size: 13px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            color: var(--text-heading);
+            font-size: 18px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-top: 28px;
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+
+        p, li {
+            font-size: 14px;
+            color: var(--text-primary);
+            margin: 0 0 10px;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 14px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .role-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        @media (max-width: 680px) {
+            .role-grid { grid-template-columns: 1fr; }
+            .container { padding: 24px 18px; }
+        }
+
+        .role-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .role-title {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .notice-box {
+            background: rgba(137, 87, 229, 0.1);
+            border-left: 4px solid #8957e5;
+            padding: 14px 18px;
+            border-radius: 6px;
+            margin: 18px 0;
+            font-size: 13.5px;
+            color: #d2a8ff;
+        }
+
+        .notice-box strong {
+            color: #f0f6fc;
+        }
+
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 16px 0 24px; 
+            font-size: 13.5px; 
+        }
+        
+        th, td { 
+            border: 1px solid var(--border-color); 
+            padding: 12px 14px; 
+            text-align: left; 
+            vertical-align: top;
+        }
+        
+        th { 
+            background: var(--card-bg); 
+            color: var(--text-heading); 
+            font-weight: 600; 
+        }
+        
+        td { 
+            color: var(--text-primary); 
+            background: rgba(22, 27, 34, 0.5);
+        }
+
+        .actions { 
+            margin-top: 36px; 
+            text-align: center; 
+            border-top: 1px solid var(--border-color); 
+            padding-top: 24px; 
+        }
+        
+        .btn-back { 
+            display: inline-block; 
+            background: var(--card-bg); 
+            color: var(--text-heading); 
+            padding: 9px 24px; 
+            border-radius: 6px; 
+            text-decoration: none; 
+            font-size: 13.5px; 
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+        
+        .btn-back:hover { 
+            background: #30363d; 
+            color: var(--accent); 
+            border-color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-badge">Multi-Tenant SaaS Platform — 152-ФЗ, 38-ФЗ и 422-ФЗ РФ</div>
+        <h1>Публичная оферта и Политика обработки персональных данных</h1>
+        <div class="meta-info">
+            <strong>Партнер филиала:</strong> {{ partner_name }} | <strong>Платформа:</strong> AIDA | <strong>Редакция:</strong> 2.0 | <strong>Ссылка:</strong> {{ canonical_url }}
+        </div>
+
+        <h2>1. Общие положения и архитектура сервиса</h2>
+        <p>1.1. Настоящий документ является публичной офертой в соответствии со ст. 435 и п. 2 ст. 437 Гражданского кодекса РФ и регулирует отношения между:</p>
+        
+        <div class="role-grid">
+            <div class="role-card">
+                <div class="role-title">⚙️ Провайдер Платформы (Обработчик по поручению)</div>
+                <p style="font-size: 13px; margin: 0;">
+                    <strong>Самозанятый Аньянов Владимир Сергеевич</strong> (ИНН 614317153888). 
+                    Предоставляет облачную инфраструктуру, CRM-систему, интеграционные мосты мессенджеров и алгоритмы ИИ для автоматизации сервиса <em>по поручению оператора</em> (ч. 3 ст. 6 152-ФЗ).
+                </p>
+            </div>
+            <div class="role-card">
+                <div class="role-title">🏢 Оператор персональных данных (Специалист / Партнер)</div>
+                <p style="font-size: 13px; margin: 0;">
+                    <strong>{{ partner_name }}</strong>{% if partner_inn %} (ИНН {{ partner_inn }}){% endif %}{% if partner_specialty %} — {{ partner_specialty }}{% endif %}. 
+                    Непосредственно оказывает услуги Пользователю, определяет цели сбора данных и ведет прием (ст. 3 п. 2 152-ФЗ).
+                </p>
+            </div>
+        </div>
+
+        <p>1.2. <strong>Пользователь (Клиент)</strong> — физическое лицо, использующее функционал чат-ботов (Telegram, WhatsApp, MAX), виджетов и веб-интерфейсов для консультаций, записи на визит или заказа товаров.</p>
+        <p>1.3. <strong>Акцепт оферты:</strong> отправка любого сообщения в чат-бот, отправка номера телефона через форму записи или нажатие кнопок «Старт» / «Записаться» означает полное и безоговорочное согласие Пользователя с условиями настоящего документа.</p>
+
+        <h2>2. Распределение ролей в рамках 152-ФЗ</h2>
+        <p>В соответствии с Федеральным законом РФ № 152-ФЗ «О персональных данных»:</p>
+        <ul>
+            <li><strong>Оператором персональных данных</strong> является Специалист / Партнер (<strong>{{ partner_name }}</strong>), к которому обращается Пользователь. Оператор несет ответственность перед субъектом персональных данных.</li>
+            <li><strong>Лицом, осуществляющим обработку персональных данных по поручению Оператора</strong>, является Платформа AIDA (Самозанятый Аньянов В.С.). Платформа обеспечивает техническую конфиденциальность, физическую изоляцию баз данных и криптографическую защиту каналов связи.</li>
+        </ul>
+
+        <h2>3. Использование искусственного интеллекта (ИИ-Администратор)</h2>
+        <div class="notice-box">
+            <strong>🤖 ИИ-Администратор:</strong> Первичное консультирование, подбор свободного времени для визита и консультации осуществляются в автоматическом режиме с применением технологий машинного обучения.
+        </div>
+        <p>Рекомендации нейросетевого ассистента носят предварительный информационный характер. Пользователь в любой момент диалога имеет право запросить переключение на живого администратора или мастера.</p>
+
+        <h2>4. Согласие на обработку персональных данных</h2>
+        <p>4.1. Принимая условия оферты, Пользователь предоставляет Оператору (<strong>{{ partner_name }}</strong>) и Платформе право на обработку следующих данных:</p>
+        <ul>
+            <li>Фамилия, имя, отчество;</li>
+            <li>Номер мобильного телефона;</li>
+            <li>Идентификаторы и профили в мессенджерах (Telegram ID, username, WhatsApp ID);</li>
+            <li>Текстовые и аудиосообщения (голосовые войсы), направляемые в чат;</li>
+            <li>Фотографии, отправляемые клиентом для консультации;</li>
+            <li>История записей, статус визитов, перечень оказанных услуг и купленных товаров.</li>
+        </ul>
+        <p>4.2. <strong>Цели обработки:</strong> оформление и перенос записей на прием, консультации по услугам, автоматическая отправка двухэтапных сервисных напоминаний о визите (за 24 ч и за 2 ч), напоминания о регулярном уходе.</p>
+        <p>4.3. <strong>Локализация данных:</strong> базы данных и сервера платформы размещены на территории Российской Федерации в соответствии с требованиями ч. 5 ст. 18 152-ФЗ. Персональные данные обезличиваются перед вызовами языковых моделей.</p>
+
+        <h2>5. Информационные и сервисные сообщения (38-ФЗ)</h2>
+        <p>5.1. Пользователь соглашается получать сервисные уведомления и персонализированные предложения от Специалиста и Платформы в мессенджерах и SMS.</p>
+        <p>5.2. <strong>Мгновенный отказ от рассылок:</strong> возможен в любой момент отправкой кодового слова «<strong>СТОП</strong>» или «<strong>ОТПИСАТЬСЯ</strong>» в чат-бот, либо направлением письма на email службы поддержки.</p>
+
+        <h2>6. Реквизиты сторон</h2>
+        <table>
+            <tr>
+                <th style="width: 50%;">⚙️ Провайдер Платформы AIDA (Обработчик по поручению)</th>
+                <th>🏢 Оператор данных (Партнер филиала)</th>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Самозанятый Аньянов Владимир Сергеевич</strong><br>
+                    <strong>ИНН:</strong> 614317153888<br>
+                    <strong>Специальный налоговый режим:</strong> Налог на профессиональный доход (Федеральный закон № 422-ФЗ)<br>
+                    <strong>Email поддержки:</strong> <a href="mailto:v.s.anyanov@gmail.com" style="color: var(--accent);">v.s.anyanov@gmail.com</a><br>
+                    <strong>Официальный сайт:</strong> <a href="https://aidaplatform.ru" style="color: var(--accent);">https://aidaplatform.ru</a>
+                </td>
+                <td>
+                    <strong>{{ partner_name }}</strong><br>
+                    {% if partner_inn %}<strong>ИНН:</strong> {{ partner_inn }}<br>{% endif %}
+                    <strong>Специализация:</strong> {{ partner_specialty }}<br>
+                    <strong>Адрес оказания услуг:</strong> {{ partner_address }}<br>
+                    {% if partner_phone %}<strong>Телефон:</strong> {{ partner_phone }}<br>{% endif %}
+                    <strong>Связь с оператором:</strong> через чат-бот ассистента или по контактам студии
+                </td>
+            </tr>
+        </table>
+
+        <div class="actions">
+            <a href="/" class="btn-back">← На главную</a>
+        </div>
+    </div>
+</body>
+</html>

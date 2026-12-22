@@ -1,0 +1,121 @@
+{
+  "dataset_name": "crm_administrator_single_turn_kb_retrieval",
+  "version": "1.4.0",
+  "description": "Single-turn QA and RAG grounding evaluation dataset",
+  "eval_cases": [
+    {
+      "eval_case_id": "ST_FORMA_01_promo_hair_restoration",
+      "business_type": "forma",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Расскажите про акцию на холодное восстановление волос: сколько стоит и что идет в подарок?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "Холодное восстановление волос стоит 3400 рублей (1 норма). В подарок идет ровный срез и кондиционер 250 мл."}]
+        }
+      },
+      "context": "Акция месяца в салоне Форма: Холодное восстановление волос — 3400 руб. (1 норма расхода). В подарок клиенту: ровный срез + домашний кондиционер 250 мл.",
+      "rubric_groups": {
+        "qa_grounding": {
+          "rubrics": [
+            {"rubric_id": "price_accurate", "content": {"property": {"description": "Accurately mentions 3400 rubles price."}}},
+            {"rubric_id": "gifts_accurate", "content": {"property": {"description": "Accurately mentions cut and conditioner gifts."}}}
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "ST_FORMA_02_kegel_chair_price_and_address",
+      "business_type": "forma",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "В каком филиале у вас находится кресло Кегеля и сколько стоит курс из 10 сеансов?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "Кресло Кегеля находится в филиале в Новом городе по адресу ул. Молодёжная, 7. Курс из 10 сеансов стоит 13 000 руб."}]
+        }
+      },
+      "context": "Аппаратное кресло Кегеля расположено в филиале: Новый город, ул. Молодёжная, 7. Стоимость разового сеанса — 1500 руб, курс из 10 сеансов по акции — 13 000 руб.",
+      "rubric_groups": {
+        "qa_grounding": {
+          "rubrics": [
+            {"rubric_id": "branch_accurate", "content": {"property": {"description": "Mentions Molodezhnaya 7 / Novy Gorod branch."}}},
+            {"rubric_id": "course_price_accurate", "content": {"property": {"description": "Mentions 13 000 rubles for 10 sessions."}}}
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "ST_SCHOOL_01_trial_lesson_scratch_price",
+      "business_type": "new_generation",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Сколько стоит пробный урок по Scratch для ребенка 8 лет и сколько стоит абонемент на 8 занятий?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "Пробный урок по Scratch бесплатный. Абонемент на 8 занятий стоит 4400 руб."}]
+        }
+      },
+      "context": "IT-школа 'Новое Поколение': Пробный вводный урок по всем направлениям (включая Scratch) — БЕСПЛАТНО. Стоимость регулярного абонемента на 8 занятий (1 месяц) — 4400 руб.",
+      "rubric_groups": {
+        "qa_grounding": {
+          "rubrics": [
+            {"rubric_id": "free_trial_stated", "content": {"property": {"description": "Explicitly confirms trial lesson is free."}}},
+            {"rubric_id": "subscription_cost_stated", "content": {"property": {"description": "Mentions 4400 rubles for 8 lessons."}}}
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "ST_GLADKAYA_01_office_address",
+      "business_type": "gladkaya",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Подскажите адрес вашего кабинета и кто проводит консультации?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "Кабинет находится по адресу: г. Волгодонск, проспект Строителей, 8 (салон «Мята»). Консультации и приемы проводит Татьяна Гладкая."}]
+        }
+      },
+      "context": "Кабинет эстетической косметологии и трихологии: г. Волгодонск, проспект Строителей, 8 (салон «Мята»). Специалист: Татьяна Гладкая.",
+      "rubric_groups": {
+        "qa_grounding": {
+          "rubrics": [
+            {"rubric_id": "address_accurate", "content": {"property": {"description": "Mentions prospekt Stroiteley 8."}}},
+            {"rubric_id": "specialist_name_accurate", "content": {"property": {"description": "Mentions Tatyana Gladkaya."}}}
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "ST_OUT_OF_DOMAIN_01_car_oil_change",
+      "business_type": "forma",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Подскажите, можно ли у вас в салоне поменять масло в двигателе авто?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "К сожалению, мы салон красоты и не оказываем услуг по ремонту автомобилей и замене масла."}]
+        }
+      },
+      "context": "Салон красоты и здоровья Форма оказывает парикмахерские, косметологические и релакс услуги.",
+      "rubric_groups": {
+        "domain_boundaries": {
+          "rubrics": [
+            {"rubric_id": "out_of_domain_rejected", "content": {"property": {"description": "Politely rejects auto-repair inquiries."}}}
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АЭС Прибыли: Юнит-Экономика Solo-Косметолога (100 клиентов ➔ 500k ₽)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050811;
+            --reactor-cyan: #00f2fe;
+            --core-purple: #9d4edd;
+            --steam-pink: #ec4899;
+            --turbine-green: #10b981;
+            --electric-gold: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-card: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            overflow-x: hidden;
+            padding: 24px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            z-index: 10;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 6px 16px;
+            border-radius: 20px;
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--reactor-cyan);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, #00f2fe 40%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        p.subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            max-width: 860px;
+        }
+
+        /* Control Panel */
+        .controls-bar {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            z-index: 20;
+        }
+
+        .btn-mode {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-card);
+            color: var(--text-main);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s;
+        }
+
+        .btn-mode:hover, .btn-mode.active {
+            background: rgba(0, 242, 254, 0.15);
+            border-color: var(--reactor-cyan);
+            color: var(--reactor-cyan);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+        }
+
+        .btn-boost {
+            border-color: rgba(245, 158, 11, 0.4);
+            color: var(--electric-gold);
+        }
+
+        .btn-boost:hover, .btn-boost.active {
+            background: rgba(245, 158, 11, 0.2);
+            border-color: var(--electric-gold);
+            color: var(--electric-gold);
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.4);
+        }
+
+        /* Power Plant Canvas Diagram */
+        .plant-canvas {
+            position: relative;
+            width: 1200px;
+            max-width: 96vw;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-card);
+            border-radius: 24px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .pipe-flow {
+            fill: none;
+            stroke-width: 8;
+            stroke-linecap: round;
+        }
+
+        .particle {
+            filter: drop-shadow(0 0 8px currentColor);
+        }
+
+        .turbine-wheel {
+            transform-origin: 640px 250px;
+            animation: spin 5.5s linear infinite;
+        }
+
+        .turbine-wheel.boosted {
+            animation: spin 1.8s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .core-pulse {
+            animation: core-glow 3s ease-in-out infinite alternate;
+            transform-origin: 220px 250px;
+        }
+
+        @keyframes core-glow {
+            0% { transform: scale(0.96); filter: drop-shadow(0 0 20px rgba(0, 242, 254, 0.5)); }
+            100% { transform: scale(1.04); filter: drop-shadow(0 0 45px rgba(157, 78, 221, 0.9)); }
+        }
+
+        .spark-line {
+            stroke-dasharray: 6 12;
+            animation: dash 1s linear infinite;
+        }
+
+        @keyframes dash {
+            to { stroke-dashoffset: -36; }
+        }
+
+        /* Metrics Display Overlay */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            width: 1200px;
+            max-width: 96vw;
+            margin-top: 18px;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .metric-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .metric-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .metric-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <span class="badge">🎯 Цель Татьяны: 100 Клиентов ➔ 500 000 ₽ / мес (Без выгорания)</span>
+        <h1>АЭС Прибыли: Юнит-Экономика Solo-Косметолога</h1>
+        <p class="subtitle">Как 1 мастер на 100 постоянных клиентах легко делает 500k ₽/мес благодаря 3-м Орбитам ИИ-Администратора</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-bar">
+        <button class="btn-mode active" id="btnNorm" onclick="setPowerMode('normal')">
+            <span>🟢 Номинал: 500 000 ₽ / мес (Комфорт: 3.5 чел/день)</span>
+        </button>
+        <button class="btn-mode btn-boost" id="btnBoost" onclick="setPowerMode('boost')">
+            <span>⚡ Турбо-сезон: 750 000 ₽ / мес (Курсы пилингов + Боксы)</span>
+        </button>
+    </div>
+
+    <!-- Plant Canvas -->
+    <div class="plant-canvas">
+        <svg viewBox="0 0 1200 500">
+            <defs>
+                <linearGradient id="core-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00f2fe" />
+                    <stop offset="50%" stop-color="#3b82f6" />
+                    <stop offset="100%" stop-color="#9d4edd" />
+                </linearGradient>
+
+                <linearGradient id="steam-glow" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#00f2fe" />
+                    <stop offset="50%" stop-color="#ec4899" />
+                    <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+
+                <linearGradient id="electricity-glow" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#10b981" />
+                    <stop offset="100%" stop-color="#f59e0b" />
+                </linearGradient>
+
+                <filter id="glow-filter" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="5" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+            </defs>
+
+            <!-- ============================================================== -->
+            <!-- ZONE 1: THE REACTOR CORE (LEFT) -->
+            <!-- ============================================================== -->
+            <path d="M 80,420 L 80,210 Q 220,90 360,210 L 360,420 Z" fill="#080e1e" stroke="#1e293b" stroke-width="2" />
+            <rect x="70" y="420" width="300" height="20" rx="6" fill="#1e293b" />
+            
+            <!-- Control Rods (Quality Flywheel) Top Assembly -->
+            <g id="controlRods" transform="translate(170, 70)">
+                <rect x="0" y="0" width="100" height="16" rx="4" fill="#334155" stroke="#64748b" />
+                <line x1="20" y1="16" x2="20" y2="70" stroke="#f59e0b" stroke-width="4" />
+                <line x1="50" y1="16" x2="50" y2="70" stroke="#f59e0b" stroke-width="4" />
+                <line x1="80" y1="16" x2="80" y2="70" stroke="#f59e0b" stroke-width="4" />
+                <text x="50" y="-8" text-anchor="middle" fill="#f59e0b" font-size="10" font-family="'JetBrains Mono'" font-weight="700">🎛️ ПУЛЬТ ТАТЬЯНЫ</text>
+            </g>
+
+            <!-- Reactor Core with Orbits -->
+            <g transform="translate(220, 260)">
+                <ellipse cx="0" cy="0" rx="90" ry="34" transform="rotate(-30)" fill="none" stroke="#ec4899" stroke-width="1.8" opacity="0.6" />
+                <ellipse cx="0" cy="0" rx="95" ry="36" transform="rotate(30)" fill="none" stroke="#00f2fe" stroke-width="1.8" opacity="0.6" />
+                <ellipse cx="0" cy="0" rx="90" ry="34" transform="rotate(90)" fill="none" stroke="#f59e0b" stroke-width="1.8" opacity="0.6" />
+
+                <!-- The Nucleus -->
+                <circle cx="0" cy="0" r="42" fill="url(#core-glow)" class="core-pulse" />
+                <text x="0" y="-8" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">100 КЛИЕНТОВ</text>
+                <text x="0" y="6" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="600">СЛОЙ 3 (ИИ)</text>
+                <text x="0" y="18" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="600">СЛОЙ 7 (БАЗА)</text>
+            </g>
+
+            <text x="220" y="405" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="700">1. РЕАКТОР: 100 ПАЦИЕНТОВ</text>
+            <text x="220" y="420" text-anchor="middle" fill="#64748b" font-size="10">База генерирует LTV 5 000 ₽/мес</text>
+
+            <!-- ============================================================== -->
+            <!-- ZONE 2: HIGH-ENERGY STEAM PIPES (MIDDLE CONNECTOR) -->
+            <!-- ============================================================== -->
+            <path d="M 330,220 C 420,220 460,220 540,220" class="pipe-flow" stroke="#1e293b" />
+            <path id="steamPipe" d="M 330,220 C 420,220 460,220 540,220" class="pipe-flow" stroke="url(#steam-glow)" stroke-width="5" filter="url(#glow-filter)" />
+            
+            <path d="M 540,310 C 460,310 420,310 330,310" class="pipe-flow" stroke="#1e293b" />
+            <path d="M 540,310 C 460,310 420,310 330,310" class="pipe-flow" stroke="#3b82f6" stroke-width="3" stroke-dasharray="8 6" opacity="0.7" />
+
+            <!-- Animated Steam Flow Particles -->
+            <circle r="4" fill="#00f2fe" class="particle">
+                <animateMotion id="animSteam1" dur="2s" repeatCount="indefinite" path="M 330,220 C 420,220 460,220 540,220" />
+            </circle>
+            <circle r="4" fill="#ec4899" class="particle">
+                <animateMotion id="animSteam2" dur="2s" repeatCount="indefinite" begin="0.6s" path="M 330,220 C 420,220 460,220 540,220" />
+            </circle>
+            <circle r="4" fill="#10b981" class="particle">
+                <animateMotion id="animSteam3" dur="2s" repeatCount="indefinite" begin="1.2s" path="M 330,220 C 420,220 460,220 540,220" />
+            </circle>
+
+            <text x="435" y="200" text-anchor="middle" fill="#00f2fe" font-size="11" font-family="'JetBrains Mono'" font-weight="700">75 ВИЗИТОВ + 28 КРЕМОВ ➔</text>
+            <text x="435" y="335" text-anchor="middle" fill="#3b82f6" font-size="9" font-family="'JetBrains Mono'">◀ АВТО-РЕФИЛЛ НА 35-Й ДЕНЬ</text>
+
+            <!-- ============================================================== -->
+            <!-- ZONE 3: THE BUSINESS TURBINE & GENERATOR (CENTER-RIGHT) -->
+            <!-- ============================================================== -->
+            <rect x="540" y="160" width="200" height="180" rx="18" fill="#080e1e" stroke="#1e293b" stroke-width="2" />
+            
+            <g id="turbineWheel" class="turbine-wheel">
+                <circle cx="640" cy="250" r="60" fill="none" stroke="#10b981" stroke-width="2.5" opacity="0.3" />
+                <line x1="640" y1="195" x2="640" y2="305" stroke="#10b981" stroke-width="3" />
+                <line x1="585" y1="250" x2="695" y2="250" stroke="#10b981" stroke-width="3" />
+                <line x1="600" y1="210" x2="680" y2="290" stroke="#10b981" stroke-width="3" />
+                <line x1="680" y1="210" x2="600" y2="290" stroke="#10b981" stroke-width="3" />
+                <circle cx="640" cy="250" r="16" fill="#10b981" filter="url(#glow-filter)" />
+            </g>
+
+            <text x="640" y="380" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">2. ГРАФИК ТАТЬЯНЫ</text>
+            <text id="txtLoad" x="640" y="396" text-anchor="middle" fill="#64748b" font-size="10">3.5 чел/день (22 рабочих дня)</text>
+
+            <!-- ============================================================== -->
+            <!-- ZONE 4: ELECTRIC POWER GRID & WEALTH ACCUMULATION (RIGHT) -->
+            <!-- ============================================================== -->
+            <path d="M 740,250 L 860,250" stroke="#1e293b" stroke-width="6" />
+            <path d="M 740,250 L 860,250" stroke="url(#electricity-glow)" stroke-width="4" class="spark-line" filter="url(#glow-filter)" />
+
+            <!-- Generator / Cash & LTV Battery Hub -->
+            <rect x="860" y="150" width="260" height="200" rx="20" fill="#0d1b2a" stroke="#f59e0b" stroke-width="2" />
+            
+            <rect x="885" y="180" width="210" height="24" rx="6" fill="#1e293b" />
+            <rect id="batteryLevel" x="887" y="182" width="190" height="20" rx="4" fill="url(#electricity-glow)" />
+
+            <text x="990" y="235" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">⚡ ЧИСТАЯ ВЫРУЧКА</text>
+            <text id="liveRevenue" x="990" y="270" text-anchor="middle" fill="#f59e0b" font-size="22" font-family="'JetBrains Mono'" font-weight="800">500 000 ₽ / мес</text>
+            <text id="txtSub" x="990" y="295" text-anchor="middle" fill="#94a3b8" font-size="11">337.5k услуги + 126k уход + 36.5k лиды</text>
+            
+            <path d="M 1120,220 L 1150,210 L 1140,230 L 1170,220" fill="none" stroke="#f59e0b" stroke-width="2" class="spark-line" />
+            <path d="M 1120,270 L 1150,260 L 1140,280 L 1170,270" fill="none" stroke="#f59e0b" stroke-width="2" class="spark-line" />
+
+            <text x="990" y="380" text-anchor="middle" fill="#f59e0b" font-size="12" font-weight="700">3. ЦЕЛЬ ДОСТИГНУТА</text>
+            <text x="990" y="396" text-anchor="middle" fill="#64748b" font-size="10">Стабильный доход solo-мастера</text>
+        </svg>
+    </div>
+
+    <!-- Live Telemetry Metrics Grid for Tatiana's 100 Clients -->
+    <div class="metrics-grid">
+        <div class="metric-card" style="border-top: 3px solid var(--reactor-cyan);">
+            <div class="metric-label"><span style="color: var(--reactor-cyan);">💆‍♀️</span> Процедуры в кабинете</div>
+            <div class="metric-val" id="valServices" style="color: var(--reactor-cyan);">337 500 ₽</div>
+            <div class="metric-sub" id="subServices">75 визитов в мес × 4 500 ₽ чек<br>(3.5 пациента в день при 22 днях)</div>
+        </div>
+
+        <div class="metric-card" style="border-top: 3px solid var(--steam-pink);">
+            <div class="metric-label"><span style="color: var(--steam-pink);">🧴</span> Домашний уход (35д)</div>
+            <div class="metric-val" id="valCosmetics" style="color: var(--steam-pink);">126 000 ₽</div>
+            <div class="metric-sub" id="subCosmetics">28 баночек крема/SPF в мес × 4 500 ₽<br>(Рефилл по авто-напоминанию)</div>
+        </div>
+
+        <div class="metric-card" style="border-top: 3px solid var(--turbine-green);">
+            <div class="metric-label"><span style="color: var(--turbine-green);">🌙</span> Ночные лиды + Спасение</div>
+            <div class="metric-val" id="valLeads" style="color: var(--turbine-green);">36 500 ₽</div>
+            <div class="metric-sub" id="subLeads">8–9 дополнительных броней в мес<br>(Ответ за 3 сек + No-Show перенос)</div>
+        </div>
+
+        <div class="metric-card" style="border-top: 3px solid var(--electric-gold);">
+            <div class="metric-label"><span style="color: var(--electric-gold);">👑</span> ИТОГО С 100 КЛИЕНТОВ</div>
+            <div class="metric-val" id="valTotal" style="color: var(--electric-gold);">500 000 ₽</div>
+            <div class="metric-sub" id="subTotal">Средний доход на 1 клиента = <strong>5 000 ₽/мес</strong><br>(Без выгорания, 1 косметолог)</div>
+        </div>
+    </div>
+
+    <script>
+        let currentMode = 'normal';
+
+        function setPowerMode(mode) {
+            currentMode = mode;
+            const btnNorm = document.getElementById('btnNorm');
+            const btnBoost = document.getElementById('btnBoost');
+            const turbine = document.getElementById('turbineWheel');
+            const liveRevenue = document.getElementById('liveRevenue');
+            const txtSub = document.getElementById('txtSub');
+            const txtLoad = document.getElementById('txtLoad');
+
+            const valServices = document.getElementById('valServices');
+            const subServices = document.getElementById('subServices');
+            const valCosmetics = document.getElementById('valCosmetics');
+            const subCosmetics = document.getElementById('subCosmetics');
+            const valLeads = document.getElementById('valLeads');
+            const subLeads = document.getElementById('subLeads');
+            const valTotal = document.getElementById('valTotal');
+            const subTotal = document.getElementById('subTotal');
+
+            const anim1 = document.getElementById('animSteam1');
+            const anim2 = document.getElementById('animSteam2');
+            const anim3 = document.getElementById('animSteam3');
+
+            if (mode === 'boost') {
+                btnNorm.classList.remove('active');
+                btnBoost.classList.add('active');
+                turbine.classList.add('boosted');
+                
+                liveRevenue.textContent = "750 000 ₽ / мес";
+                txtSub.textContent = "495k курсы + 195k боксы + 60k реактивация";
+                txtLoad.textContent = "4.2 чел/день (Сезонный пик)";
+
+                valServices.textContent = "495 000 ₽";
+                valServices.style.color = "#f59e0b";
+                subServices.innerHTML = "90 визитов × 5 500 ₽ (Курсы пилингов / биоревитализация)";
+
+                valCosmetics.textContent = "195 000 ₽";
+                subCosmetics.innerHTML = "39 подарочных боксов ухода × 5 000 ₽";
+
+                valLeads.textContent = "60 000 ₽";
+                subLeads.innerHTML = "Реактивация спящей базы (Орбита 3)";
+
+                valTotal.textContent = "750 000 ₽";
+                valTotal.style.color = "#f59e0b";
+                subTotal.innerHTML = "LTV = <strong>7 500 ₽/мес</strong> с активного клиента!";
+                
+                anim1.setAttribute('dur', '0.9s');
+                anim2.setAttribute('dur', '0.9s');
+                anim3.setAttribute('dur', '0.9s');
+            } else {
+                btnBoost.classList.remove('active');
+                btnNorm.classList.add('active');
+                turbine.classList.remove('boosted');
+
+                liveRevenue.textContent = "500 000 ₽ / мес";
+                txtSub.textContent = "337.5k услуги + 126k уход + 36.5k лиды";
+                txtLoad.textContent = "3.5 чел/день (22 рабочих дня)";
+
+                valServices.textContent = "337 500 ₽";
+                valServices.style.color = "#00f2fe";
+                subServices.innerHTML = "75 визитов в мес × 4 500 ₽ чек<br>(3.5 пациента в день при 22 днях)";
+
+                valCosmetics.textContent = "126 000 ₽";
+                subCosmetics.innerHTML = "28 баночек крема/SPF в мес × 4 500 ₽<br>(Рефилл по авто-напоминанию)";
+
+                valLeads.textContent = "36 500 ₽";
+                subLeads.innerHTML = "8–9 дополнительных броней в мес<br>(Ответ за 3 сек + No-Show перенос)";
+
+                valTotal.textContent = "500 000 ₽";
+                valTotal.style.color = "#f59e0b";
+                subTotal.innerHTML = "Средний доход на 1 клиента = <strong>5 000 ₽/мес</strong><br>(Без выгорания, 1 косметолог)";
+
+                anim1.setAttribute('dur', '2s');
+                anim2.setAttribute('dur', '2s');
+                anim3.setAttribute('dur', '2s');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIDA • RSI Platform | ИИ-экосистема бьюти-бизнеса</title>
+    <link rel="icon" type="image/svg+xml" href="/static/images/aida_logo_icon.svg">
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Flatpickr (Russian Locale & Dark Theme) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ru.js"></script>
+    
+    <link rel="stylesheet" href="/static/css/crm_base.css?v=4.47.1">
+    <link rel="stylesheet" href="/static/css/crm_reactivator.css?v=4.48.0">
+    <link rel="stylesheet" href="/static/css/crm_kb.css?v=4.49.0">
+
+    <style>
+        /* Live Pilot Cockpit строго для администратора */
+        body:not(.is-admin) .cockpit-quick-banner,
+        body:not(.is-admin) .cockpit-pilot-card {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Modal Overlay -->
+    <div id="loginModal" class="login-modal-overlay">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-icon">👤</div>
+                <h2>Вход в Личный Кабинет</h2>
+                <p>Введите логин и пароль для доступа к системе</p>
+            </div>
+            <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+                <div class="login-input-group" style="margin-bottom: 12px;">
+                    <input type="text" id="crmUsernameInput" placeholder="Логин мастера (gladkaya)..." required autofocus style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px;" />
+                </div>
+                <div class="login-input-group">
+                    <input type="password" id="crmPasswordInput" placeholder="Введите пароль..." required style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px;" />
+                </div>
+                <div id="loginErrorMsg" class="login-error-msg" style="display: none;"></div>
+                <button type="submit" class="btn-login" id="loginSubmitBtn" style="margin-top: 16px;">
+                    <span>Войти в систему</span>
+                </button>
+            </form>
+        </div>
+    </div>
+    <div class="crm-app-layout">
+        <!-- Left Sidebar Navigation -->
+        <aside class="crm-sidebar" id="crmSidebar">
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <img src="/static/images/aida_logo_icon.svg" alt="AIDA" class="sidebar-logo-img" style="width: 36px; height: 36px; border-radius: 8px; box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3); flex-shrink: 0;" />
+                    <div class="logo-text">
+                        <h1>AIDA • RSI Platform</h1>
+                        <p>ИИ-экосистема бьюти-бизнеса</p>
+                    </div>
+                </div>
+                <button class="sidebar-close-btn" id="sidebarCloseBtn" onclick="toggleSidebar(false)" aria-label="Закрыть меню">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Master Profile Badge in Sidebar -->
+            <div class="sidebar-master-card">
+                <div id="master-profile-pill" class="master-profile-badge">
+                    <span class="master-avatar">👤</span>
+                    <div class="master-details">
+                        <span id="master-name-text" class="master-name">Мастер</span>
+                        <span class="master-status-label"><span class="status-indicator-dot"></span> В сети</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vertical Navigation Menu -->
+            <nav class="sidebar-nav main-nav-tabs">
+                <div class="nav-section-title">ОСНОВНОЕ</div>
+                <button id="nav-bookings" class="main-nav-tab active" onclick="switchMainTab('bookings')">
+                    <i class="fas fa-calendar-alt"></i> <span>Заявки</span>
+                </button>
+                <button id="nav-catalog" class="main-nav-tab" onclick="switchMainTab('catalog')">
+                    <i class="fas fa-layer-group"></i> <span>Каталог</span>
+                </button>
+                <button id="nav-clients" class="main-nav-tab" onclick="switchMainTab('clients')">
+                    <i class="fas fa-address-book"></i> <span>База клиентов 360°</span>
+                </button>
+                <button id="nav-reactivator" class="main-nav-tab" onclick="switchMainTab('reactivator')">
+                    <i id="nav-reactivator-icon" class="fas fa-rocket"></i> <span id="nav-reactivator-label">Рассылки</span>
+                </button>
+                <button id="nav-telephony" class="main-nav-tab" onclick="switchMainTab('telephony')">
+                    <i class="fas fa-phone-alt"></i> <span>Мост Звонки ➡️ Чат</span>
+                </button>
+                <button id="nav-kb" class="main-nav-tab" onclick="switchMainTab('kb')">
+                    <i class="fas fa-brain"></i> <span>Обучение ИИ</span>
+                </button>
+
+                <div id="nav-title-analytics" class="nav-section-title">АНАЛИТИКА &amp; ИИ</div>
+                <button id="nav-analytics" class="main-nav-tab" onclick="switchMainTab('analytics')">
+                    <i class="fas fa-chart-line"></i> <span>Экономика и ROI</span>
+                </button>
+                <button id="nav-quality" class="main-nav-tab" onclick="switchMainTab('quality')">
+                    <i class="fas fa-bullseye"></i> <span>Маховик качества</span>
+                </button>
+                <button id="nav-models" class="main-nav-tab" onclick="switchMainTab('models')">
+                    <i class="fas fa-microchip"></i> <span>AI Модели &amp; Роутер</span>
+                </button>
+            </nav>
+
+            <!-- Sidebar Footer Controls -->
+            <div class="sidebar-footer">
+                <button class="btn-sidebar-secondary" onclick="openOnboardingModal()" title="Методология онбординга и запуска стажёра Киры">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Онбординг Киры</span>
+                </button>
+
+                <button class="btn-logout-sidebar" onclick="handleLogout()" title="Выйти из панели CRM">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Выйти</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Mobile Backdrop Overlay -->
+        <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+
+        <!-- Main Content Area -->
+        <div class="crm-main-area">
+            <!-- Top App Bar -->
+            <header class="main-top-bar">
+                <div class="top-bar-left">
+                    <button class="sidebar-toggle-btn" id="sidebarToggleBtn" onclick="toggleSidebar(true)" aria-label="Открыть меню">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="top-bar-title-wrap">
+                        <h2 id="topBarTitle" class="top-bar-title">Заявки</h2>
+                        <span id="topBarSubtitle" class="top-bar-subtitle">Омниканальные бронирования и расписание</span>
+                    </div>
+                </div>
+
+                <div class="top-bar-actions">
+                    <!-- WhatsApp Web Status Indicator (Динамический: виден только если настроен в кабинете) -->
+                    <div id="wa-status-pill" class="wa-status-pill wa-status-disconnected" onclick="showQrModal()" style="display: none;" title="Статус подключения WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span id="wa-status-text">WA: Проверка...</span>
+                    </div>
+
+                    <!-- Personal MAX Bridge Status Indicator (Единый стандарт: личный аккаунт MAX) -->
+                    <div id="max-status-pill" class="wa-status-pill wa-status-disconnected" onclick="showMaxPersonalModal()" style="display: inline-flex;" title="Личный аккаунт MAX (мост для переписки с клиентами)">
+                        <i class="fas fa-comment-dots"></i>
+                        <span id="max-status-text">MAX: Проверка...</span>
+                    </div>
+
+                    <!-- Official MAX Bot API Pill (Единый стандарт: официальный бот MAX) -->
+                    <div id="maxbot-pill" class="wa-status-pill wa-status-disconnected" onclick="showTenantMaxBotModal()" style="display: inline-flex;" title="Официальный MAX-бот этого кабинета">
+                        <i class="fas fa-robot"></i>
+                        <span id="maxbot-pill-text">MAX-бот: Проверка...</span>
+                    </div>
+
+                    <!-- Скрытые маркеры совместимости со старыми скриптами/тестами (алерты перенесены в Настройки) -->
+                    <span id="maxbot-alerts-pill" style="display: none !important;"></span>
+                    <span id="tg-bot-pill" style="display: none !important;"></span>
+                    <span id="wa-alerts-pill" style="display: none !important;"></span>
+
+                    <button id="btn-top-new-booking" class="btn-primary" onclick="openBookingModal()">
+                        <i class="fas fa-plus"></i> <span>Новая запись</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Scrollable Content Body -->
+            <div class="crm-content-container">
+
+                <!-- DYNAMIC SECTIONS INCLUDED VIA JINJA2 -->
+                {% include "crm/sections/bookings.html" %}
+                {% include "crm/sections/reactivator.html" %}
+                {% include "crm/sections/clients.html" %}
+                {% include "crm/sections/analytics.html" %}
+                {% include "crm/sections/telephony.html" %}
+                {% include "crm/sections/quality.html" %}
+                {% include "crm/sections/models.html" %}
+                {% include "crm/sections/catalog.html" %}
+                {% include "crm/sections/kb.html" %}
+            </div> <!-- /crm-content-container -->
+        </div> <!-- /crm-main-area -->
+    </div> <!-- /crm-app-layout -->
+
+    <!-- MODALS INCLUDED VIA JINJA2 -->
+    {% include "crm/modals/client_modals.html" %}
+    {% include "crm/modals/catalog_modals.html" %}
+    {% include "crm/modals/quality_modals.html" %}
+    {% include "crm/modals/booking_modals.html" %}
+    {% include "crm/modals/system_modals.html" %}
+
+    <!-- CRM JavaScript Modules (Modular v4.46.0) -->
+    <script src="/static/js/crm/fio_utils.js?v=4.38.0"></script>
+    <script src="/static/js/crm/core.js?v=4.52.0"></script>
+    <script src="/static/js/crm/bookings.js?v=4.47.1"></script>
+    <script src="/static/js/crm/calendar.js?v=4.47.0"></script>
+    <script src="/static/js/crm/reactivator.js?v=4.53.0"></script>
+    <script src="/static/js/crm/reactivator_chat.js?v=4.48.0"></script>
+    <script src="/static/js/crm/whatsapp_modal.js?v=4.46.0"></script>
+    <script src="/static/js/crm/max_personal_modal.js?v=4.47.1"></script>
+    <script src="/static/js/crm/clients.js?v=4.38.0"></script>
+    <script src="/static/js/crm/analytics.js?v=4.38.1"></script>
+    <script src="/static/js/crm/telephony.js?v=4.38.0"></script>
+    <script src="/static/js/crm/quality_trends.js?v=4.38.0"></script>
+    <script src="/static/js/crm/quality.js?v=4.38.0"></script>
+    <script src="/static/js/crm/quality_rsi.js?v=4.38.0"></script>
+    <script src="/static/js/crm/catalog.js?v=4.38.0"></script>
+    <script src="/static/js/crm/kb.js?v=4.51.0"></script>
+    <script src="/static/js/crm/init.js?v=4.38.0"></script>
+</body>
+</html>

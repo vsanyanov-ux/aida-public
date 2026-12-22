@@ -1,0 +1,43 @@
+        <!-- ==================================================================== -->
+        <!-- SECTION 3: CLIENTS DATABASE & 360 DOSSIER MODULE                    -->
+        <!-- ==================================================================== -->
+        <div id="section-clients" class="view-section">
+            <div class="controls-panel" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem;">
+                <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                    <h2 style="font-size: 1.3rem; font-family: 'Outfit', sans-serif; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-address-book" style="color: var(--accent-pink);"></i> База клиентов & Картотека 360°
+                    </h2>
+                    <span id="clientsCountBadge" class="catalog-badge pink">0 контактов</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+                    <button class="btn-primary" onclick="openAddClientModal()" style="padding: 0.5rem 1rem;">
+                        <i class="fas fa-user-plus"></i> Добавить клиента
+                    </button>
+                    <button class="btn-secondary" onclick="syncClientsFromKnowledgeBase()" title="Синхронизировать анкеты и профили кожи из оцифрованной базы знаний">
+                        <i class="fas fa-sync-alt"></i> Синхронизировать с базой знаний
+                    </button>
+                    <div class="search-box" style="margin: 0; min-width: 250px;">
+                        <span class="search-icon"><i class="fas fa-search"></i></span>
+                        <input type="text" id="fullClientsSearchInput" placeholder="Поиск по имени, телефону, типу кожи..." oninput="filterFullClientsTable()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive" style="background: var(--glass-bg); border-radius: 16px; border: 1px solid var(--glass-border);">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 60px;">ID</th>
+                            <th style="width: 34%;">Клиент & Профиль кожи</th>
+                            <th style="width: 180px;">Телефон</th>
+                            <th style="width: 130px;">Депозит / Баланс</th>
+                            <th style="text-align: right; width: 280px;">Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fullClientsTbody">
+                        <tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 2rem;">Загрузка клиентов...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+

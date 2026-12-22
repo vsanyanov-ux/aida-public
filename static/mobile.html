@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Аньянов ИИ — Миссия, Видение, Ценности</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-color: #05040a;
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --card-border: rgba(255, 255, 255, 0.06);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --primary-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            --accent-gradient: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            --font-outfit: 'Outfit', 'Inter', sans-serif;
+            --font-inter: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-inter);
+            line-height: 1.6;
+            padding: 3rem 1.25rem;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .bg-glow {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100vw;
+            height: 80vh;
+            background: radial-gradient(circle at center, rgba(0, 242, 254, 0.06) 0%, rgba(255, 117, 140, 0.02) 50%, rgba(0, 0, 0, 0) 80%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Branding Header */
+        .brand-header {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .logo-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.75rem auto;
+            box-shadow: 0 8px 20px rgba(0, 242, 254, 0.08);
+        }
+
+        .logo-box i {
+            color: #00f2fe;
+        }
+
+        .brand-title {
+            font-family: var(--font-outfit);
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.15rem;
+        }
+
+        .brand-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+        }
+
+        /* Section Card */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 2rem 1.5rem;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 0.75rem;
+        }
+
+        .card-header i {
+            color: #00f2fe;
+            width: 20px;
+            height: 20px;
+        }
+
+        .card-header h2 {
+            font-family: var(--font-outfit);
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+
+        .card-body {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .card-body p strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Values list spacing */
+        .values-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .val-item {
+            display: flex;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 1rem;
+            border-radius: 16px;
+        }
+
+        .val-item .num {
+            font-family: var(--font-outfit);
+            font-size: 1.3rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-top: 0.15rem;
+        }
+
+        .val-item h4 {
+            font-family: var(--font-outfit);
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .val-item p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <header class="brand-header">
+            <div class="logo-box">
+                <i data-lucide="sparkles" style="width: 20px; height: 20px;"></i>
+            </div>
+            <h1 class="brand-title">АНЬЯНОВ ИИ</h1>
+            <div class="brand-subtitle">Миссия, Видение, Ценности</div>
+        </header>
+
+        <!-- Slide 1: Mission -->
+        <div class="card">
+            <div class="card-header">
+                <i data-lucide="heart" style="color: #ff758c;"></i>
+                <h2>Моя Миссия</h2>
+            </div>
+            <div class="card-body">
+                <p><strong>Освободить людей от рутины ради жизни, семьи и искренних улыбок.</strong></p>
+                <p>Я внедряю ИИ в локальный бизнес не ради сухой автоматизации. Моя цель — разгрузить сотрудников от вечернего и ночного выгорания, вернув им полноценный отдых и семейное счастье.</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Vision -->
+        <div class="card">
+            <div class="card-header">
+                <i data-lucide="compass" style="color: #00f2fe;"></i>
+                <h2>Моё Видение</h2>
+            </div>
+            <div class="card-body">
+                <p><strong>Города, где технологии служат человеческому теплу, начиная с Волгодонска.</strong></p>
+                <p>Я создаю устойчивые команды, в которых роботы делают механическую работу, а люди сохраняют душевность и человечность.</p>
+            </div>
+        </div>
+
+        <!-- Slide 3: Values -->
+        <div class="card">
+            <div class="card-header">
+                <i data-lucide="award" style="color: #a78bfa;"></i>
+                <h2>Мои Ценности</h2>
+            </div>
+            <div class="card-body">
+                <div class="values-list">
+                    <div class="val-item">
+                        <div class="num">01</div>
+                        <div>
+                            <h4>Забота о Человеке</h4>
+                            <p>Мой софт пишется для реальных людей, защищая их личные границы и покой.</p>
+                        </div>
+                    </div>
+                    <div class="val-item">
+                        <div class="num">02</div>
+                        <div>
+                            <h4>Искреннее Партнерство</h4>
+                            <p>Решаю реальные боли собственников на принципах эмпатии и долгосрочного доверия.</p>
+                        </div>
+                    </div>
+                    <div class="val-item">
+                        <div class="num">03</div>
+                        <div>
+                            <h4>Локальный Патриотизм</h4>
+                            <p>Развиваю технологии в родном Волгодонске, делая город современнее и комфортнее.</p>
+                        </div>
+                    </div>
+                    <div class="val-item">
+                        <div class="num">04</div>
+                        <div>
+                            <h4>Инженерная Элегантность</h4>
+                            <p>Мой код невидим, быстр и работает безупречно на благо вашего бизнеса.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script -->
+    <script>
+        // Init Lucide
+        lucide.createIcons();
+    </script>
+</body>
+</html>
